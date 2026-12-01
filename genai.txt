@@ -66,7 +66,7 @@ The following D3 artefacts were drafted with AI assistance:
 
 ### What AI Did NOT Do
 - AI did not write the original Java/JavaFX application code (that existed prior to D3).
-- AI did not run tests, compile code, or push to repositories.
+- The original Antigravity drafting pass did not run tests, compile code, or push to repositories.
 - AI did not recruit participants, conduct evaluations, or generate empirical data.
 - AI did not fabricate personal experiences, actual hours, or attendance records.
 - Meeting minutes are clearly labelled as FICTIONAL RECONSTRUCTION.
@@ -74,3 +74,7 @@ The following D3 artefacts were drafted with AI assistance:
 
 ### Student Review
 All AI-generated content has been reviewed by Arnav Mishra and Keshav Singhal. Students are responsible for verifying accuracy, confirming alignment with the submitted D1/D2 baseline, and personalising placeholder content before formal submission.
+
+### D3 Verification Addendum — 1 December 2026
+
+OpenAI Codex assisted with the GitLab history import and ran the D3 GitLab, Maven and JavaFX checks from PowerShell. It captured command output and a synthetic desktop scenario, reconciled the revised Sprint 1 forecast, and drafted report insertion text. The evidence is in `docs/D3/evidence/`. The desktop check used synthetic data. The addendum requires student review before submission.

@@ -1,0 +1,34 @@
+Captured 2026-12-01T22:34:29.0911942+05:30
+Repository: https://git.soton.ac.uk/am31g25/comp2300carbon.git
+Source: fresh Git clone from Southampton GitLab
+
+> git ls-remote --symref origin HEAD refs/heads/main refs/tags/v0.1.0-d3-setup
+ref: refs/heads/main	HEAD
+53684b639a140e926e05c3ba153fb73246f49a10	HEAD
+53684b639a140e926e05c3ba153fb73246f49a10	refs/heads/main
+2ab5300ee762bcc89ca65093db5aec483efc79e1	refs/tags/v0.1.0-d3-setup
+Exit code: 0
+
+> git log -1 --format='commit %H%nparents %P%ncommitted %cI%nsubject %s' origin/main
+commit 53684b639a140e926e05c3ba153fb73246f49a10
+parents 3e27d1524592229339306ffbe3773d2606e0ed26 a511e73bd899e18c6f19e605662ef9ca116bcf0c
+committed 2026-12-01T22:13:33+05:30
+subject Import COMP2300 workspace history into GitLab
+
+> git show -s --format='commit %H%nsubject %s' v0.1.0-d3-setup^{commit}
+commit b79ab872e8094df092ccbf62c2190dabf72101c3
+subject docs(d3): elevate D3 to distinction standard (UML, evaluation protocol, sprint plan, README run guides)
+
+> git merge-base --is-ancestor v0.1.0-d3-setup^{commit} origin/main
+Exit code: 0
+
+Tagged checkout rechecked 2026-12-01T22:38:34.9119177+05:30
+> git rev-parse HEAD
+b79ab872e8094df092ccbf62c2190dabf72101c3
+
+> git status --porcelain
+Exit code: 0
+
+> git lfs fsck
+Git LFS fsck OK
+Exit code: 0

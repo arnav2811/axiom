@@ -1,0 +1,52 @@
+D3 report edits and evidence
+
+Use the Rev 6.1 PDF as the content reference if the Rev 4.3 Word file is the editable master. Rev 6.1, §4.3, plans 24 points and 56 person-hours. Rev 4.3 still has a 28-point forecast. If adopting the later forecast in Word, replace its backlog, allocation, capacity and burndown together. The ideal line runs from 24 to 0 over ten working days, at 2.4 points per day.
+
+Abstract replacement for the old verification sentences
+
+On 1 December 2026, we verified the tagged D3 baseline from the University of Southampton GitLab repository. A clean Maven build under Java 21 passed all 14 JUnit tests and the separate smoke harness passed all 10 checks. An automated JavaFX check also verified a protected household record from entry through CSV reload and the action guard. Team-member access and formal peer review remain open evidence items. The D7 user-centred evaluation remains planned.
+
+Section 5.3 replacement text
+
+On 1 December 2026, we cloned the University of Southampton GitLab project and checked out tag v0.1.0-d3-setup at commit b79ab872e8094df092ccbf62c2190dabf72101c3. GitLab main pointed to import merge 53684b639a140e926e05c3ba153fb73246f49a10, and git merge-base confirmed that the tested D3 commit is an ancestor of main. The import preserved the university repository’s existing history. The oversized project-guide PDF copies are stored using Git LFS, and git lfs fsck passed on the tagged checkout. This establishes repository read access in the verification environment. A separate teammate pull is still required to verify team access.
+
+We built the application from a fresh copy of the tagged source in New/application using Windows 11, Temurin Java 21.0.13.1 and Apache Maven 3.9.16. The command mvn -B clean verify finished with BUILD SUCCESS and exit code 0. Surefire ran 14 JUnit tests with zero failures, errors or skips. JaCoCo generated its report, and a separate run of CoreSmoke passed all 10 checks. The tests cover calculation and factor provenance, unavailable estimates, protected comparisons, metric and scope boundaries, and CSV validation and round-tripping.
+
+The JavaFX engineering check used a temporary CSV and synthetic data. We entered a protected household electricity record of 120 kWh with a user-supplied test factor of 0.820 kg CO₂e/kWh. The application calculated 98.40 kg CO₂e and reloaded one record with the household scope and protection flag intact. The actions view explained the protection and disabled the action and comparison controls. This exercised DP1, DP2 and DP4 in the engineering baseline. The separate D7 protocol still requires its predeclared evaluation fixture and observations from eligible peers.
+
+Evidence to include with Section 5.3
+
+GitLab repository and tagged checkout — d3-gitlab-verification.txt
+Clean build, JUnit and CoreSmoke results — d3-clean-build.txt
+JavaFX verification and observed UI text — d3-desktop-verification.txt
+
+Figure caption
+
+Protected household record after reopening the D3 application, 1 December 2026. The application reloaded the synthetic 120 kWh record and explained why it withheld advice. Choosing an action and comparing electricity are disabled. Source: d3-protected-record.png, captured from the tagged JavaFX application during the automated engineering check.
+
+Replacement status rows for the Section 5.3 table and Appendix B
+
+Assessed GitLab repository | Verified from this account | Fresh clone, tagged checkout, LFS integrity check and ancestry to GitLab main.
+Clean build and JUnit | Verified on Windows with Java 21 | BUILD SUCCESS, 14 tests passed, exit code 0.
+CoreSmoke | Verified on the same baseline | 10 checks passed in a separate harness run.
+Desktop engineering check | Verified for the tested path | Synthetic protected household electricity record saved, reopened and withheld advice and comparison.
+Sprint 1 tracking | Backlog and workflow documented | Eight work items and the planned completion criteria are recorded in sprint-1-tracker.md. Live GitLab issue-board activity and formal peer review remain unverified.
+Teammate access and build | Open | Obtain a dated confirmation that a second team member can pull the D3 tag and reproduce the build.
+
+Section 5.4 risk update
+
+The Windows Java 21 build and desktop check provide evidence for R02 on one machine. The fresh GitLab clone, tagged checkout and LFS integrity check provide evidence for R03 from one account. Keep the second-machine and second-account checks open and review them at the sprint handover.
+
+Consistency edits elsewhere
+
+In §5.1, list the University GitLab project and verified D3 tag in the Assessed SCM row. In §5.5 and §6.3–6.4, mark the clean build, desktop engineering check and repository access from this account verified. Leave second-account access, cross-machine reproduction and formal review open. In §7.2, replace the statement that the source was never executed with the scope of the actual run: one Windows environment, one GitLab account and one synthetic desktop path. Keep the D7 evidence limits. Replace any remaining build or GitLab screenshot placeholders with the terminal evidence above.
+
+Stable GitLab links for the references
+
+Project — https://git.soton.ac.uk/am31g25/comp2300carbon
+D3 tagged source — https://git.soton.ac.uk/am31g25/comp2300carbon/-/tree/v0.1.0-d3-setup
+Import merge — https://git.soton.ac.uk/am31g25/comp2300carbon/-/commit/53684b639a140e926e05c3ba153fb73246f49a10
+
+AI disclosure addition
+
+OpenAI Codex was used to compare the supplied D3 report revisions, run and capture the GitLab, Maven and JavaFX verification, and draft this setup-evidence addendum. The terminal logs and JavaFX capture were produced during those runs. The desktop fixture used synthetic data.

@@ -1,0 +1,18 @@
+Captured 2026-12-01T22:37:01.8546713+05:30
+Snapshot: v0.1.0-d3-setup (b79ab872e8094df092ccbf62c2190dabf72101c3)
+Synthetic fixture, isolated CSV; automated engineering check.
+
+> javac --release 21 --module-path <JavaFX 23.0.1 Windows modules> --add-modules javafx.controls -cp target/classes -d <probe classes> D3DesktopProbe.java
+Exit code: 0
+
+> java --module-path <JavaFX 23.0.1 Windows modules> --add-modules javafx.controls -cp "target/classes;<probe classes>" D3DesktopProbe d3-protected-record.png
+PASS: The JavaFX window opened
+Window: Footprint Lens � understand, compare, choose
+PASS: The form saved a record to the isolated CSV
+PASS: A fresh application instance reloaded exactly one record
+PASS: Household scope and the protected-choice flag survived reload
+PASS: 120 kWh at the synthetic 0.820 rate produced 98.40 kg CO2e with user-supplied provenance
+PASS: The JavaFX actions view explained protection and disabled advice and comparison
+UI response: This activity is protected. The record remains visible, but Footprint Lens does not produce punitive or discretionary advice for it.
+Desktop verification: PASS
+Exit code: 0
