@@ -410,3 +410,6 @@ This architecture is designed to score in the **80+ Distinction** band by provid
 ---
 
 *Authors: Arnav Mishra (architecture design, ADRs, traceability), Keshav Singhal (class diagram, build verification, test mapping)*
+
+## ADR-06: Pure Java 21 Composition Root (`AppContext`) over Spring Boot
+Rejects Spring Boot in favour of pure Java 21 constructor wiring (`AppContext`) to preserve sub-second offline startup (`DP3`) and avoid fat-JAR vs JavaFX native-module packaging hazards.
