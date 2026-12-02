@@ -473,8 +473,8 @@ EQ3 & Can users understand descriptive repair/reuse records without numeric cred
 \end{tabularx}\end{table}
 
 \subsection{Recruitment, setting and session structure}
-\textbf{Cohort assumption supplied for this submission:} six COMP2300 students are distributed across exactly two project groups of three. Our nominal project group occupies one set of three places (although the D3 source says only two are actively contributing); the three members of the \emph{other} group form the \textbf{entire eligible recruitment pool, maximum $N=3$}. This replaces the source protocol's infeasible $N=5$--$6$ assumption. The scenario is an explicit planning assumption, not a verified enrolment register.\par
-\textbf{Recruitment method:} approach the other COMP2300 group directly at a lab/seminar or through the module's approved group communication channel; distribute the study information sheet; individually invite all three peers without pressure; record only eligibility, voluntary acceptance and scheduling outside the observation sheet. Do not recruit members of our own group or substitute non-COMP2300 respondents. If anyone declines, report the achieved $n<3$ transparently rather than inventing a replacement. No recruitment or consent has yet been claimed.\par
+\textbf{Recruitment pool.} The Week~11 review planned for up to three eligible peers from the other COMP2300 group, consistent with the assumed two groups of three. The Week~12 minutes record Arnav's report of verbal consent from three potential participants. Final participation and attendance remain open \cite{minutes11,minutes12}.\par
+\textbf{Recruitment method.} The team contacts eligible peers directly, supplies the information sheet and confirms voluntary consent through the approved process before each session. Keep eligibility and scheduling separate from observation records. Report the actual $n$ if anyone declines or withdraws. The D7 sessions and data collection are still planned.\par
 Each approximately \textbf{40--45 minute} session takes place individually in a controlled, quiet on-campus room, with the same offline JavaFX build, workstation, initial data fixture and task instructions. The moderator gives neutral prompts and the observer records actions and exact explain-back statements. Arnav and Keshav plan to rotate responsibilities across sessions, where practicable; observation sheets use P01--P03 codes \cite{protocol}.
 
 \begin{table}[H]\centering\small
@@ -496,11 +496,11 @@ Close & 2 min & Thank participant and reiterate withdrawal options.\\\bottomrule
 \ReportPageBreak
 \subsection{Field execution: recruiting, room controls and moderator neutrality}
 \begin{table}[H]\centering\footnotesize
-\caption{Recruitment and runbook with accountable owners; every step remains a future action.}\label{tab:recruitrunbook}
+\caption{Remaining evaluation preparation and session procedures, with accountable owners.}\label{tab:recruitrunbook}
 \begin{tabularx}{\linewidth}{@{}p{2.25cm}p{1.65cm}X >{\RaggedRight\arraybackslash}p{3.0cm}@{}}\toprule
 \textbf{When} & \textbf{Owner} & \textbf{What must actually happen} & \textbf{Evidence or stop rule}\\\midrule
 D6 readiness & Both & Freeze a high-fidelity candidate, synthetic test fixture and keyboard/mouse setup. Dry-run all tasks without real participant data. & Version/hash and completed dry-run sheet; halt on critical defect.\\
-\rowcolor{RowGray}Before D7 & Arnav & Invite the other COMP2300 group personally, share information sheet, allow individual decisions. & Eligibility and voluntary availability only; no assumption of consent.\\
+\rowcolor{RowGray}Before D7 & Arnav & Follow up directly with the other group; send information sheets and confirm individual availability. & Verify eligibility and willingness; collect consent through the approved process.\\
 3--5 days prior & Keshav & Reserve a quiet controllable campus room; schedule non-overlapping individual sessions. & Room, build ID and times confirmed; no remote session.\\
 Session day & Moderator & Explain rights, collect approved consent, give standard neutral instructions; obtain verbal think-aloud. & No consent = no session; do not ask sensitive questions.\\
 \rowcolor{RowGray}Each task & Observer & Use a separate scenario card, start/stop timer, classify outcome, record unprompted interpretation and SEQ. & Mark S/P/F/NA and whether help was instructional.\\
@@ -636,7 +636,7 @@ Fix register & Each issue receives ID, EQ/task, component, owner, severity, targ
 \begin{cautionbox}{Ethical and interpretive safeguards}
 All scenarios are fictional: never request real bills, journeys, addresses, finances, health details or protected beliefs. Use P01--P03 codes, keep consent separate from observations and explain voluntary withdrawal. Store materials in restricted, university-approved locations for the approved period. \textbf{Keep identifiable data out of Git, AI services and shared code folders.} No audio/video without separate approval and consent.
 \end{cautionbox}
-\textbf{Validity boundary.} The participants can expose interface defects, not represent Indian households or prove population-level behaviour change. Confirm the protocol and ethics arrangements with the supervisor/module before recruitment.
+\textbf{Validity boundary.} The participants can expose interface defects, not represent Indian households or prove population-level behaviour change. Confirm the protocol and ethics arrangements with the supervisor/module before scheduling and formal consent.
 
 The self-contained, printable instrument pack in Appendix~\ref{app:kit} expands on the six repository draft instruments: information sheet, consent form, facilitator script, task cards, post-task questionnaire and observation sheet. These are documented as prepared drafts; \textbf{there are no D3 participant results} \cite{protocol}.
 % END PDF PAGE 13 | FOLIO 9 | Analysis, consent and validity
@@ -1585,7 +1585,7 @@ The decisions jointly address the top trust and delivery hazards: \textbf{pure d
 \end{chapterfocus}
 
 
-The D3 architecture document provides the initial design \cite{architecture}. The plates in this report refine it for implementation, with the verification routes recorded in Appendix~\ref{app:technical}.
+\textbf{Alternatives reviewed.} At Week~11 the team retained JavaFX and headless core separation and set aside Spring Boot and microservices because of configuration, persistence boilerplate and delivery effort. Week~12 kept Java~21, JavaFX and Maven as the working stack. The local design is the planning baseline. A hybrid option remains open for feasibility review, given its additional authentication, API and network dependencies \cite{architecture,minutes11,minutes12}.
 % END PDF PAGE 29 | FOLIO 25 | Failure contracts and architecture decisions
 
 % ============================================================================
@@ -1594,7 +1594,7 @@ The D3 architecture document provides the initial design \cite{architecture}. Th
 \ReportPageBreak
 \section{Project Planning and Sprint Execution Strategy}\label{sec:planning}\markboth{04 / SPRINT DELIVERY}{}
 \subsection{Three value-led increments and proposed change control}
-The source plan forecasts 28 points in eight tasks for Sprint 1 \cite{projectplan}. That is not demonstrated velocity, and its Must-Have coverage is incomplete. The following is a \textbf{proposed revised baseline for team approval}, preserving the 13 D3 IDs and adding named change items for the accepted D2 outcomes. It supersedes the earlier forecast only when both developers agree the available time, estimates and dependencies. All values below are planning assumptions, not observed work.
+The source sprint plan listed 28 points for Sprint~1 \cite{projectplan}. At Week~11 the team discussed a provisional 24-point, ten-day forecast based on two active contributors and agreed to revisit capacity \cite{minutes11}. This revised plan keeps the 13 D3 story IDs and schedules changes for the accepted D2 Must-Haves. The estimates, owners and dependencies remain subject to approval before Sprint~1.
 \begin{figure}[H]\centering
 \begin{tikzpicture}[x=1cm,y=-1cm]
 \foreach \x/\n/\t/\g in {0/01/D4: TRUSTWORTHY RECORD/Core recording + provenance,5.7/02/D5: COMPLETE THE MUSTS/Presets + Hindi + live context,11.4/03/D6: RELEASE CANDIDATE/Should features + evaluation fixture}{
@@ -1721,7 +1721,7 @@ The initial Sprint 1 forecast is 24 points over ten working days. The ideal guid
 \begin{minipage}[t]{0.485\linewidth}
 \begin{keybox}
 {\sffamily\bfseries\color{Navy}Definition of Done}\par\vspace{5pt}
-\small Code and tests pass, peer review occurs, Maven verification succeeds, documentation reflects change and the commit is traceable to the intended requirement.
+\small Code and tests pass, peer review occurs, Maven verification succeeds, documentation reflects change and the commit is traceable to the requirement. The team confirmed these checks at Week~11 \cite{minutes11}.
 \end{keybox}
 \end{minipage}
 \par
@@ -1763,6 +1763,8 @@ D1 and D2 supply the submitted baselines. The D3 architecture, evaluation protoc
 \subsection{Reproducibility and evidence capture}\label{sec:setup-evidence}
 \textbf{Verified 1 December 2026.} A fresh clone from the \href{https://git.soton.ac.uk/am31g25/comp2300carbon}{University GitLab project} checked out \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/tree/v0.1.0-d3-setup}{\texttt{v0.1.0-d3-setup}} at \texttt{b79ab872e8094df092ccbf62c2190dabf72101c3}. Git confirmed that this commit is an ancestor of GitLab \texttt{main} at \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/commit/53684b639a140e926e05c3ba153fb73246f49a10}{\texttt{53684b6}}. The tagged tree was clean and \texttt{git lfs fsck} passed.
 
+At Week~12, Arnav demonstrated the import. The team retained University GitLab as the assessed repository and assigned Keshav to verify history, his own access and the setup evidence, with Arnav assisting \cite{minutes12}. The transcript above covers the account used for the recorded check.
+
 \begin{table}[H]\centering\footnotesize
 \caption{D3 development setup and evidence to collect before starting implementation.}\label{tab:proofstatus}
 \begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{3.05cm}X >{\RaggedRight\arraybackslash}p{2.7cm}@{}}\toprule
@@ -1792,7 +1794,7 @@ The risk register scores likelihood and impact on five-point scales ($R=L\times 
 R01 & 5$\times$4=20; both & Two active developers; already realised & Rebalance hours; protect Must-Haves; weekly capacity check. & Reforecast; defer optional scope, seek supervisor guidance.\\
 \rowcolor{RowGray}R02 & 3$\times$5=15; K & Different-machine build failure & Pin JDK/JavaFX; independent clean build. & Reproduce with pinned tools; consider Maven wrapper.\\
 R03 & 3$\times$4=12; A & GitLab push/pull denied & Test assessed remote and both accounts at setup. & Escalate permissions; preserve Git history; obtain approved submission route.\\
-\rowcolor{RowGray}R04 & 3$\times$4=12; A & Eligible peer declines or does not respond & Invite all three other-group peers early; offer slots. & Report actual $n$; ask module lead if none consent.\\
+\rowcolor{RowGray}R04 & 3$\times$4=12; A & Eligible peer declines or cannot attend & Confirm availability and consent; offer flexible slots. & Report actual $n$; ask module lead if none consent.\\
 R09 & 2$\times$5=10; both & Missing GenAI disclosure & Review actual use and university rules before submission. & Correct disclosure; do not submit fabricated evidence.\\
 \rowcolor{RowGray}R05 & 3$\times$3=9; A & Backlog grows or progress stalls & Freeze sprint scope; maintain change register. & Defer Could-Haves; replan, never drop a Must silently.\\
 R08 & 3$\times$3=9; K & Keyboard trap or unreadable UI & Keyboard and contrast checks each increment. & Fix critical paths before release; retest.\\
@@ -1803,12 +1805,12 @@ R07 & 2$\times$4=8; K & Corrupt CSV or failed write & Temp-file save, parse vali
 \textbf{Monitoring:} review all ten at weekly check-ins, record updated scores with evidence, escalate high risks immediately, and track open responses on the sprint board. R01 has materialised. The version commands confirm the toolchain on one workstation for R02. The clone and LFS check confirm repository access from one account for R03. Repeat those setup checks on the second teammate\textquotesingle s account and workstation before closing either risk.
 
 \begin{insightbox}{The recruitment risk is stricter in a cohort of six}
-The original R04 mitigation proposes contacting \emph{multiple} eligible groups to recover a five-person sample. Under the user-specified scenario there is only \textbf{one other group of three}; that mitigation is infeasible. The revised R04 trigger is non-response/decline by any of the three peers; the prevention is early, neutral invitations and mutually suitable time slots. The contingency is to test with consenting eligible participants only, disclose $n$ transparently and seek module guidance if recruitment fails. An internal walkthrough can support defect discovery but \textbf{cannot replace the required external-group, user-centred evaluation}.
+The original R04 mitigation proposes contacting \emph{multiple} eligible groups to recover a five-person sample. Under the user-specified scenario there is only \textbf{one other group of three}; that mitigation is infeasible. The Week~12 verbal responses reduce recruitment uncertainty. Attendance and consent for the sessions still require confirmation, so schedule flexible slots and retain the reduced-$n$ contingency \cite{minutes12}. The contingency is to test with consenting eligible participants only, disclose $n$ transparently and seek module guidance if recruitment fails. An internal walkthrough can support defect discovery but \textbf{cannot replace the required external-group, user-centred evaluation}.
 \end{insightbox}
 
 
 \subsection{Compliance and handover checkpoints}
-The D3 rubric matrix links the evaluation plan, technical design, project planning and setup to their evidence \cite{matrix}. Confirm teammate access and tool versions, approve the Sprint~1 backlog and record live board use and review when they occur. Finalise the evaluation materials before recruitment. The reconstructed review records are rehearsal material \cite{council}.
+The rubric matrix maps the four assessed areas \cite{matrix}. The Week~11 minutes record review of the D3 draft, evaluation plan and UML. Week~12 logged Keshav's diagram and setup checks and Arnav's integration and consistency review for 3 December \cite{minutes11,minutes12}. Sprint-board use and acceptance reviews remain to be evidenced.
 
 \endgroup
 % END PDF PAGE 36 | FOLIO 32 | Risk controls and handover checks
@@ -1885,7 +1887,7 @@ US10 rota; US12 timer & Could /\newline unallocated & Defer transparently or add
 \textbf{Priority} & \textbf{Unresolved source issue} & \textbf{Action and marking implication}\\\midrule
 P0 & Teammate GitLab access open & Obtain a dated second-account pull and check that the tag resolves to the recorded SHA.\\
 \rowcolor{RowGray}P0 & Conflicting D2 and D3 story IDs & Adopt Table~\ref{tab:crosswalk}, check Must gaps in Table~\ref{tab:scopegap}, and approve DEC-01/02.\\
-P1 & Cohort $N=3$ vs source $N=5$--$6$ & Use this small-sample protocol and obtain confirmation of cohort/group assumption.\\
+P1 & Attendance remains open & Confirm eligibility, approved consent and attendance for up to three external peers. Report the actual sample.\\
 \rowcolor{RowGray}P1 & Category terminology & Use REPAIR\_REUSE consistently and check descriptive records against Table~\ref{tab:design-contracts}.\\
 P1 & Toolchain checked on one machine & Record Java and Maven versions from the second workstation before Sprint 1.\\
 \rowcolor{RowGray}P2 & No actual burndown data at D3 & Preserve the ideal baseline; report actual daily points and deviations in D4.\\\bottomrule
@@ -1897,10 +1899,10 @@ P1 & Toolchain checked on one machine & Record Java and Maven versions from the 
 \caption{What each assessed D3 area can demonstrate in the repository.}\label{tab:evidencemap}
 \begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{2.30cm}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}p{4.8cm}@{}}\toprule
 \textbf{Area} & \textbf{Primary evidence} & \textbf{Open verification point}\\\midrule
-Evaluation plan & Protocol, five tasks, six draft forms, measures, ethics and analysis plan & Only up to three other-group peers are eligible under the stated class assumption; recruitment and D7 testing remain future actions.\\
+Evaluation plan & Protocol, five tasks, six draft forms, measures, ethics and analysis plan & Week~12 records verbal consent reported for three potential peers. Confirm consent and attendance before D7 testing.\\
 \rowcolor{RowGray}Technical design & Layered architecture; class, sequence, use-case and state diagrams; five ADRs & Review the planned implementation against the UML contracts and acceptance checks.\\
 Project planning & Three sprints, 13 source stories, ten change dispositions, eight-task backlog and ideal burndown & Keep the ideal baseline and record actual Sprint 1 progress separately in D4.\\
-\rowcolor{RowGray}Project setup & Tagged GitLab checkout, JDK and Maven version output, workflow and ten-risk register & Confirm teammate access and tool versions. Capture sprint-board and review evidence when available.\\\bottomrule
+\rowcolor{RowGray}Project setup & Tagged GitLab checkout, tool versions, Week~12 walkthrough, workflow and ten-risk register & Confirm teammate access and tool versions. Capture sprint-board and review evidence when available.\\\bottomrule
 \end{tabularx}\end{table}
 % END PDF PAGE 39 | FOLIO 35 | Evidence priorities and rubric map
 
@@ -1918,7 +1920,7 @@ The D3 materials prioritise a coherent working slice over premature breadth. The
 \item \textbf{Setup evidence scope.} The records cover one GitLab account and one workstation. Feature acceptance is planned for D4--D6.
 \item \textbf{Three-person convenience-sample generalisability:} even 3/3 success is only local evidence about these three peers, not a population-level estimate of Indian-household usability.
 \item \textbf{Sprint baseline.} The revised 24-point forecast and dependency estimates require team approval before Sprint 1.
-\item \textbf{Documentation is not personal evidence:} AI-produced rehearsal/council files cannot replace genuine student reflections, contemporaneous minutes or participant data.
+\item \textbf{Team review evidence.} Weeks~11--12 record D3 draft review and close-out actions. Later sprint acceptance needs its own review evidence \cite{minutes11,minutes12}.
 \end{itemize}
 
 \begin{insightbox}{Immediate handover sequence}
@@ -1948,7 +1950,8 @@ D3 defines how Footprint Lens will be developed and evaluated. The protocol turn
 
 
 
-\bibitem{council} Axiom repository. \emph{D3 Council---Final Readiness Verdict} (explicitly marked fictional reconstruction). \url{https://github.com/arnav2811/axiom/blob/ca3e01e1ffbe11d2858c155624cb2a8802ad9af2/docs/D3/council/final-verdict.md}.
+\bibitem{minutes11} COMP2300 project team. \emph{Week 11 team meeting: D3 report, evaluation plan and technical architecture review}. 25 November 2026. Internal team minutes.
+\bibitem{minutes12} COMP2300 project team. \emph{Week 12 team meeting: D3 finalisation, UML diagrams and project setup review}. 1 December 2026. Internal team minutes.
 \bibitem{ico} Information Commissioner's Office. \emph{Special category data and UK GDPR Article 9}. \url{https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/a-guide-to-lawful-basis/special-category-data/}. Consulted 21 Nov 2026.
 \bibitem{brief} COMP2300 Deliverable 3 coursework brief and 80+ marking descriptors, text supplied by the student for this revision (21 Nov 2026).
 
@@ -1990,9 +1993,9 @@ Evaluation protocol and scenarios & Documented & D3 protocol and six instruments
 Sprint and risk planning & Documented & D3 project plan and risk register\\
 \rowcolor{RowGray}Java and Maven toolchain & Verified, one machine & Dated version-command output\\
 \rowcolor{RowGray}Assessed GitLab & Verified, one account & Tagged clone, ancestry and LFS checks\\
-Teammate and sprint review & Open & Second checkout and tool versions; board and review records\\
+Teammate access and sprint evidence & Open & Second checkout, tool versions and board activity\\
 Empirical user evaluation & Not executed in D3 & D7 sessions and de-identified results\\
-\rowcolor{RowGray}Academic review / reflection & Requires genuine records & Do not submit simulated review as historical fact\\\bottomrule
+\rowcolor{RowGray}D3 draft and setup review & Recorded & Week 11 and 12 minutes \cite{minutes11,minutes12}\\\bottomrule
 \end{tabularx}\end{table}
 \begin{cautionbox}{Evidence for the development handover}
 Retain the dated infrastructure records and confirm the remaining access checks. Link later implementation acceptance and D7 evaluation evidence to the matching sprint item or scenario when those activities take place.\end{cautionbox}

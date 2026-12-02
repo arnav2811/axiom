@@ -86,3 +86,5 @@ the report against the D3 brief. It checked that the report limits completed
 work to the D3 design, planning and infrastructure, with the GitLab checkout
 and tool versions sourced from the 1 December logs. It recompiled the PDF and
 checked the page layout, contents and cross-references.
+It also summarised the supplied Week 11 and 12 meeting minutes in the D3
+report, with references to the team records and their remaining actions.
