@@ -413,3 +413,7 @@ This architecture is designed to score in the **80+ Distinction** band by provid
 
 ## ADR-06: Pure Java 21 Composition Root (`AppContext`) over Spring Boot
 Rejects Spring Boot in favour of pure Java 21 constructor wiring (`AppContext`) to preserve sub-second offline startup (`DP3`) and avoid fat-JAR vs JavaFX native-module packaging hazards.
+
+## Planned D5-D6 Architectural Extensibility Seams
+- **Presentation (`in.carbon.ui`):** What-If Trade-Off Sandbox (`D2-US06`) and English/Plain Hindi `ResourceBundle` switching (`D2-US05b`).
+- **Core & Storage (`in.carbon.core`):** Offline versioned `FactorCatalogue`, `UnitEquivalencyConverter`, and read-only `AuditExporter`.
