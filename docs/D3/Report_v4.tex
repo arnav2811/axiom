@@ -320,7 +320,7 @@ flowarrow/.style={thick,-{Stealth[length=2mm]},draw=Teal},backarrow/.style={thic
 \pagenumbering{roman}
 \section*{Abstract}\markboth{ABSTRACT / READER ORIENTATION}{}
 \addcontentsline{toc}{section}{Abstract}
-Footprint Lens is a proposed desktop application for Indian households designed to make carbon estimates inspectable, lifestyle recommendations constraint-aware and shared-household emissions appropriately bounded. This Deliverable 3 (D3) report turns the selected D2 \emph{Contextual Choice Coach} into four coordinated development artefacts: a proposed user-centred evaluation, a layered technical design, a three-sprint implementation plan and a reproducible project setup with managed risks. The evaluation specifies moderated think-aloud sessions with five synthetic tasks and a feasible maximum of three eligible participants under the stated six-student, two-group assumption; the small-sample analysis is explicitly predeclared. Technical design resolves the D2 architecture handover with a P0--P6 contract map, a package dependency model and a local deployment model, alongside expanded domain, service, sequence and guarded state-machine views. Java 21, JavaFX, immutable records, deterministic rules, decimal arithmetic and local CSV preserve the five D2 principles. The delivery plan allocates 13 D3-listed stories to D4--D6 and details an eight-task, 24-point revised first-sprint forecast plus explicit change items for the D2 Must-Haves. D3 setup records confirm the University GitLab checkout and identify the Java and Maven toolchain on one workstation. Both active team members used GitLab and cross-reviewed the D3 materials. The team tracker contains eight assigned Sprint~1 issues, and a clean build of the archived D3 repository snapshot verified the toolchain. Implementation is scheduled for D4--D6 and user evaluation for D7.\par
+Footprint Lens is a proposed desktop application for Indian households designed to make carbon estimates inspectable, lifestyle recommendations constraint-aware and shared-household emissions appropriately bounded. This Deliverable 3 (D3) report turns the selected D2 \emph{Contextual Choice Coach} into four coordinated development artefacts: a proposed user-centred evaluation, a layered technical design, a three-sprint implementation plan and a reproducible project setup with managed risks. The evaluation specifies moderated think-aloud sessions with five synthetic tasks and a feasible maximum of three eligible participants under the stated six-student, two-group assumption; the small-sample analysis is explicitly predeclared. Technical design resolves the D2 architecture handover with a P0--P6 contract map, a package dependency model and a local deployment model, alongside expanded domain, service, sequence and guarded state-machine views. Java 21, JavaFX, immutable records, deterministic rules, decimal arithmetic and local CSV preserve the five D2 principles. The delivery plan allocates 13 D3-listed stories to D4--D6 and details an eight-task, 24-point revised first-sprint forecast plus explicit change items for the D2 Must-Haves. D3 setup records confirm the University GitLab checkout and identify the Java and Maven toolchain on one workstation. Both active team members used GitLab and cross-reviewed the D3 materials. The team tracker contains eight assigned Sprint~1 issues, and setup was exercised on both team laptops. Arnav recorded a successful Windows build on 1 December; the team also reports a successful build on Keshav's Mac. Implementation is scheduled for D4--D6 and user evaluation for D7.\par
 \vspace{0.39cm}
 \smallhead{Report at a glance}\par\vspace{0.21cm}
 \noindent
@@ -1764,7 +1764,7 @@ Assessed baseline & \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/tree/
 \end{tabularx}\end{table}
 
 \begin{keybox}
-\textbf{Verification scope.} Arnav recorded the tagged GitLab checkout and Windows tool versions. Keshav used the assessed GitLab project to merge his D3 branch. In the Cloud workspace, the archived D3 source passed a separate clean Maven build. The sprint tracker evidence is linked in Section~\ref{sec:setup-evidence}.
+\textbf{Verification scope.} Arnav carried out setup and build verification on his Windows laptop through 1 December. The team reports that Keshav also built the project on his Mac. A separate Cloud run verified a build of the archived D3 source. Section~\ref{sec:setup-evidence} records the evidence for each run.
 \end{keybox}
 
 \subsection{Repository layout and source authority}
@@ -1785,7 +1785,8 @@ The team cross-reviewed the D3 setup in Week~12 \cite{minutes12}. Keshav's \href
 \begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{3.05cm}X >{\RaggedRight\arraybackslash}p{2.7cm}@{}}\toprule
 \textbf{Setup item} & \textbf{Evidence or procedure} & \textbf{Status}\\\midrule
 GitLab source control & Fresh clone, tag resolution, ancestry and LFS integrity checks exited 0. \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/evidence/d3-gitlab-verification.txt}{Git transcript}. & Tagged checkout verified\\
-\rowcolor{RowGray}Repository build & On 2 December, archived \codepath{New/application/} at the D3 source snapshot \texttt{ca3e01e} passed \texttt{mvn -B clean verify} under JDK~21 and Maven~3.9.16 in the Cloud workspace. See the \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/evidence/d3-repository-build.txt}{build transcript and exact revision}. & Build passed; exit~0\\
+\rowcolor{RowGray}Team laptop builds & Arnav's Windows laptop ran \texttt{mvn -B clean verify} on the tagged revision on 1 December (exit~0). See the \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/evidence/d3-clean-build.txt}{Windows build transcript}. The team reports a successful macOS build by Keshav. & Windows logged; macOS team-confirmed\\
+Additional Cloud check & On 2 December, archived \codepath{New/application/} at \texttt{ca3e01e} passed \texttt{mvn -B clean verify} with JDK~21 and Maven~3.9.16. See the \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/evidence/d3-repository-build.txt}{Cloud build transcript}. & Build passed; exit~0\\
 Sprint tracking & The milestone tracks eight assigned items. T1.8 links its repository build transcript and a pull request for D3 setup review. See the \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/evidence/d3-sprint-1-tracker.md}{dated tracker export}. & 7 To do; 1 Review\\
 \rowcolor{RowGray}Team GitLab access & Arnav checked out the tag. Keshav accessed the project and merged the D3 branch, as recorded in the GitLab history. & Both active contributors\\\bottomrule
 \end{tabularx}\end{table}
@@ -1800,7 +1801,7 @@ Keshav Singhal & \#8 (T1.8), build linked to review & Review pending\\\bottomrul
 \end{tabularx}\par}
 \textbf{Sprint workflow.} The tracker uses To do, In progress, Review and Done. T1.8 moved to Review with the build transcript attached. University GitLab records the \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/commit/9f6eb008}{setup evidence merge into \texttt{main} (\texttt{9f6eb008})} on 2 December, with Keshav assigned to the merge request. Teammate approval remains pending.
 
-\textbf{Evidence location.} \url{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/evidence/d3-sprint-1-tracker.md} lists the milestone, issue and review identifiers. The clean build establishes setup readiness. Application launch and increment acceptance are scheduled for delivery.
+\textbf{Evidence location.} \url{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/evidence/d3-sprint-1-tracker.md} lists the milestone, issue and review identifiers. The Windows and Cloud transcripts are dated. The macOS result is team testimony. Feature acceptance is scheduled for delivery.
 % END PDF PAGE 35 | FOLIO 31 | Tagged setup verification and reproduction
 
 % ============================================================================
@@ -1825,7 +1826,7 @@ R08 & 3$\times$3=9; K & Keyboard trap or unreadable UI & Keyboard and contrast c
 R07 & 2$\times$4=8; K & Corrupt CSV or failed write & Temp-file save, parse validation, rollback test. & Preserve file; recover validated copy if available; never imply guaranteed backup.\\
 \rowcolor{RowGray}R10 & 2$\times$3=6; K & Conflicting changes or lost commits & Small branches, peer review, frequent commits. & Resolve together; restore from Git history.\\\bottomrule
 \end{tabularx}\end{table}
-\textbf{Monitoring:} review all ten at weekly check-ins, record updated scores with evidence, escalate high risks immediately, and track open responses in the milestone issues. R01 has materialised. The version logs and clean repository-snapshot build provide setup evidence for R02. Arnav's checkout and Keshav's GitLab contribution address the initial access check for R03. Continue monitoring repository permissions and build reproducibility during the sprints.
+\textbf{Monitoring:} review all ten at weekly check-ins, record updated scores with evidence, escalate high risks immediately, and track open responses in the milestone issues. R01 has materialised. Arnav's Windows log and Keshav's reported macOS build reduce the cross-platform setup risk in R02. The separate Cloud build verifies the archived D3 snapshot. Arnav's checkout and Keshav's GitLab contribution address the initial access check for R03. Continue monitoring repository permissions and build reproducibility during the sprints.
 
 \begin{insightbox}{The recruitment risk is stricter in a cohort of six}
 The original R04 mitigation proposes contacting \emph{multiple} eligible groups to recover a five-person sample. Under the user-specified scenario there is only \textbf{one other group of three}; that mitigation is infeasible. The Week~12 verbal responses reduce recruitment uncertainty. Attendance and consent for the sessions still require confirmation, so schedule flexible slots and retain the reduced-$n$ contingency \cite{minutes12}. The contingency is to test with consenting eligible participants only, disclose $n$ transparently and seek module guidance if recruitment fails. An internal walkthrough can support defect discovery but \textbf{cannot replace the required external-group, user-centred evaluation}.
@@ -1925,7 +1926,7 @@ P1 & Attendance remains open & Confirm eligibility, approved consent and attenda
 Evaluation plan & Protocol, five tasks, six draft forms, measures, ethics and analysis plan & Week~12 records verbal consent reported for three potential peers. Confirm consent and attendance before D7 testing.\\
 \rowcolor{RowGray}Technical design & Layered architecture; class, sequence, use-case and state diagrams; six ADRs & Review the planned implementation against the UML contracts and acceptance checks.\\
 Project planning & Three sprints, 13 source stories, ten change dispositions, eight-task backlog and ideal burndown & Keep the ideal baseline and record actual Sprint 1 progress separately in D4.\\
-\rowcolor{RowGray}Project setup & Tagged checkout, both contributors, clean repository build, live milestone and ten-risk register & Record implementation checks and issue acceptance during delivery.\\\bottomrule
+\rowcolor{RowGray}Project setup & Tagged checkout, both contributors, Windows and macOS build evidence, live milestone and ten-risk register & Record implementation checks and issue acceptance during delivery.\\\bottomrule
 \end{tabularx}\end{table}
 % END PDF PAGE 39 | FOLIO 35 | Evidence priorities and rubric map
 
@@ -1940,7 +1941,7 @@ The D3 materials prioritise a coherent working slice over premature breadth. The
 \subsection{Evidence limits}
 \begin{itemize}
 \item \textbf{No participant findings:} the D3 evaluation is a protocol; thresholds are predeclared, not results.
-\item \textbf{Setup evidence scope.} Both active contributors used GitLab. The logs record workstation versions and a successful repository-snapshot build. Feature acceptance is planned for D4--D6.
+\item \textbf{Setup evidence scope.} Both contributors used GitLab. Arnav's Windows build and the additional Cloud build have transcripts. The macOS result is reported by the team. Feature acceptance is planned for D4--D6.
 \item \textbf{Three-person convenience-sample generalisability:} even 3/3 success is only local evidence about these three peers, not a population-level estimate of Indian-household usability.
 \item \textbf{Sprint baseline.} The revised 24-point forecast and dependency estimates require team approval before Sprint 1.
 \item \textbf{Team review evidence.} Weeks~11--12 record D3 draft review and close-out actions. Later sprint acceptance needs its own review evidence \cite{minutes11,minutes12}.
@@ -2015,7 +2016,7 @@ All six are linked from \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/t
 Evaluation protocol and scenarios & Documented & D3 protocol and six instruments\\
 \rowcolor{RowGray}Architecture and ADRs & Documented & D3 architecture source; use planned acceptance checks\\
 Sprint and risk planning & Documented & D3 project plan and risk register\\
-\rowcolor{RowGray}Java and Maven toolchain & Verified & Versions and clean build of archived D3 source\\
+\rowcolor{RowGray}Java and Maven setup & Checked & Windows and Cloud logs; macOS team-confirmed\\
 \rowcolor{RowGray}Assessed GitLab & Both contributors & Arnav's tagged checkout and Keshav's GitLab merge\\
 Sprint issue tracking & In use & Eight assigned issues; T1.8 in Review\\
 Empirical user evaluation & Not executed in D3 & D7 sessions and de-identified results\\
@@ -2140,7 +2141,7 @@ CSV round-trip & DP3 / US-12 & Records maintain category, exact quantity, scope 
 \rowcolor{RowGray}Mixed-scope total & DP4 / US-05 & Personal and household entries remain separated, even with three fictional occupants.\\
 Repair / reuse & DP5 / US-07 & Descriptive entry without numerical negative emissions credit.\\
 \rowcolor{RowGray}Unsupported unit & DP1 / US-01 & Mismatched denominator rejected; quantity retained for correction.\\
-Toolchain and future build & Project setup / Sprint 1 & D3 repository build passed. Capture the first implementation increment build at acceptance.\\
+Toolchain and future build & Project setup / Sprint 1 & Windows and Cloud builds passed; macOS success reported by the team. Capture the increment build at acceptance.\\
 \rowcolor{RowGray}Assessed repository & Project setup & Arnav checked out the tag. Keshav contributed and merged the D3 branch on GitLab.\\\bottomrule
 \end{tabularx}\end{table}
 \begin{table}[H]\centering\footnotesize

@@ -16,4 +16,6 @@ The D3 forecast window is 25 January–5 February 2027, ending on the published 
 
 T1.8 moved from In progress to Review after the [D3 repository build](d3-repository-build.txt) and review request were linked. Teammate acceptance and the D4 implementation checks remain open.
 
-The supplied University GitLab merge-request screenshot records that Arnav merged the T1.8 evidence into \`main\` on 2 December 2026, with Keshav assigned. See [GitLab merge \`9f6eb008\`](https://git.soton.ac.uk/am31g25/comp2300carbon/-/commit/9f6eb008). Teammate approval remains pending.
+The supplied University GitLab merge-request screenshot records that Arnav merged the T1.8 evidence into `main` on 2 December 2026, with Keshav assigned. See [GitLab merge `9f6eb008`](https://git.soton.ac.uk/am31g25/comp2300carbon/-/commit/9f6eb008). Teammate approval remains pending.
+
+Local setup record: Arnav used his Windows laptop through 1 December. The [1 December Windows transcript](d3-clean-build.txt) records a successful build of the GitLab tag. The team reports that Keshav also built the project on macOS. The linked Cloud run is a separate verification of the archived D3 source.
