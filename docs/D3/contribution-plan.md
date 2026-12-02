@@ -44,3 +44,6 @@ Each team member has at least **3 meaningful, distinct work packages** for D3. T
 ---
 
 *Authors: Arnav Mishra, Keshav Singhal*
+
+### D3 Engineering & Architecture Verification (Keshav Singhal - @Soulandsigma)
+- Formalised headless `in.carbon.core` / `in.carbon.ui` layer boundaries, `ADR-01` to `ADR-06`, and Sprint 1 vertical-slice tasks (`T1.1`, `T1.2`, `T1.3`, `T1.6`, `T1.8`).
