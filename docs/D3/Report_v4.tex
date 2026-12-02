@@ -1,6 +1,6 @@
 % ============================================================================
 % FOOTPRINT LENS | COMP2300 D3 | REPOSITORY-GROUNDED EDITORIAL REPORT
-% Source basis: https://github.com/arnav2811/axiom (D3 design documents and dated setup records)
+% Source basis: https://git.soton.ac.uk/am31g25/comp2300carbon (D3 design documents and dated setup records)
 % Complete self-contained LaTeX source, including all vector graphics.
 % Compiler: pdfLaTeX via latexmk -pdf, or rerun pdfLaTeX for cross-references.
 % Search for "BEGIN PDF PAGE" to jump to a page and its local TikZ source.
@@ -1743,8 +1743,8 @@ Language & Java 21 LTS; immutable record-based domain model\\
 Build & Apache Maven 3.9+ with \texttt{pom.xml}\\
 \rowcolor{RowGray}Automated tests & JUnit Jupiter 5.11.4; JaCoCo 0.8.12 recorded for coverage\\
 Persistence & Local CSV at \texttt{\~{}/.footprint-lens/records.csv}\\
-\rowcolor{RowGray}Working SCM & GitHub, \texttt{arnav2811/axiom}, \texttt{main}\\
-Assessed SCM & \href{https://git.soton.ac.uk/am31g25/comp2300carbon}{University GitLab project}, verified tag \texttt{v0.1.0-d3-setup}\\
+\rowcolor{RowGray}Repository sources & \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/tree/main/docs/D3}{D3 materials on University GitLab \texttt{main}}\\
+Assessed baseline & \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/tree/v0.1.0-d3-setup}{Verified GitLab tag \texttt{v0.1.0-d3-setup}}\\
 \rowcolor{RowGray}First increment gate & Planned Maven verification and a local launch check when Sprint 1 is ready\\\bottomrule
 \end{tabularx}\end{table}
 
@@ -1769,8 +1769,8 @@ At Week~12, Arnav demonstrated the import. The team retained University GitLab a
 \caption{D3 development setup and evidence to collect before starting implementation.}\label{tab:proofstatus}
 \begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{3.05cm}X >{\RaggedRight\arraybackslash}p{2.7cm}@{}}\toprule
 \textbf{Setup item} & \textbf{Evidence or procedure} & \textbf{Status}\\\midrule
-GitLab source control & Fresh clone, tag resolution, ancestry and LFS integrity checks exited 0. \href{https://github.com/arnav2811/axiom/blob/07d58c5fe80844b9c0696adfd638034367e5c42e/docs/D3/evidence/d3-gitlab-verification.txt}{Git transcript}. & One account verified\\
-\rowcolor{RowGray}Development toolchain & \texttt{java -version} and \texttt{mvn -version} report Temurin Java 21.0.13.1 and Apache Maven 3.9.16 on Windows 11. See the \href{https://github.com/arnav2811/axiom/blob/07d58c5fe80844b9c0696adfd638034367e5c42e/docs/D3/evidence/d3-clean-build.txt\#L6-L16}{version-command output}. & One workstation verified\\
+GitLab source control & Fresh clone, tag resolution, ancestry and LFS integrity checks exited 0. \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/evidence/d3-gitlab-verification.txt}{Git transcript}. & One account verified\\
+\rowcolor{RowGray}Development toolchain & \texttt{java -version} and \texttt{mvn -version} report Temurin Java 21.0.13.1 and Apache Maven 3.9.16 on Windows 11. See the \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/evidence/d3-clean-build.txt\#L6-L16}{version-command output}. & One workstation verified\\
 Sprint tracking & The eight items in Table~\ref{tab:backlog} specify the story, owner, estimate, prerequisite and acceptance check. The agreed workflow is to be recorded at sprint planning. & Backlog and workflow drafted\\
 \rowcolor{RowGray}Teammate access & A second teammate uses their own account to clone the assessed repository, resolves the tag, and records the tool versions on their machine. & Evidence open\\\bottomrule
 \end{tabularx}\end{table}
@@ -1939,14 +1939,14 @@ D3 defines how Footprint Lens will be developed and evaluated. The protocol turn
 \begingroup\footnotesize
 \renewcommand{\refname}{}\begin{thebibliography}{99}\setlength{\itemsep}{0.04em}
 \bibitem{d2source} Student-supplied accepted D2 LaTeX report source. \emph{Footprint Lens: Conceptual Design Report}, Section 5, parent register D2-US01--US14 (including D2-US13/14 Won't-Have release guards). D2 source uploaded for report-template preparation, 20 Nov 2026.
-\bibitem{d3report} Axiom repository. \emph{D3 Deliverable Report---Evaluation Plan, Architectural Design and Technical Setup}. \url{https://github.com/arnav2811/axiom/blob/ca3e01e1ffbe11d2858c155624cb2a8802ad9af2/docs/D3/d3-report.md}.
-\bibitem{protocol} Axiom repository. \emph{D3 Evaluation Plan---User-Centred Usability Testing Protocol}. \url{https://github.com/arnav2811/axiom/blob/ca3e01e1ffbe11d2858c155624cb2a8802ad9af2/docs/D3/evaluation-protocol.md}.
+\bibitem{d3report} University GitLab repository. \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/d3-report.md}{\emph{D3 Deliverable Report---Evaluation Plan, Architectural Design and Technical Setup}}.
+\bibitem{protocol} University GitLab repository. \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/evaluation-protocol.md}{\emph{D3 Evaluation Plan---User-Centred Usability Testing Protocol}}.
 \bibitem{umlspec} Object Management Group (2017). \emph{OMG Unified Modeling Language, Version 2.5.1}, formal/2017-12-05. \url{https://www.omg.org/spec/UML/2.5.1/PDF}.
 
-\bibitem{architecture} Axiom repository. \emph{D3 Technical Architecture and System Design}. \url{https://github.com/arnav2811/axiom/blob/ca3e01e1ffbe11d2858c155624cb2a8802ad9af2/docs/D3/architecture.md}.
-\bibitem{projectplan} Axiom repository. \emph{D3 Project Plan and Sprint Roadmap}. \url{https://github.com/arnav2811/axiom/blob/ca3e01e1ffbe11d2858c155624cb2a8802ad9af2/docs/D3/project-plan.md}.
-\bibitem{risks} Axiom repository. \emph{D3 Risk Register} (20 Nov 2026). \url{https://github.com/arnav2811/axiom/blob/ca3e01e1ffbe11d2858c155624cb2a8802ad9af2/docs/D3/risk-register.md}.
-\bibitem{matrix} Axiom repository. \emph{D3 Rubric Evidence Matrix}. \url{https://github.com/arnav2811/axiom/blob/ca3e01e1ffbe11d2858c155624cb2a8802ad9af2/docs/D3/rubric-evidence-matrix.md}.
+\bibitem{architecture} University GitLab repository. \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/architecture.md}{\emph{D3 Technical Architecture and System Design}}.
+\bibitem{projectplan} University GitLab repository. \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/project-plan.md}{\emph{D3 Project Plan and Sprint Roadmap}}.
+\bibitem{risks} University GitLab repository. \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/risk-register.md}{\emph{D3 Risk Register}} (20 Nov 2026).
+\bibitem{matrix} University GitLab repository. \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/rubric-evidence-matrix.md}{\emph{D3 Rubric Evidence Matrix}}.
 
 
 
@@ -1981,7 +1981,7 @@ E5 & \codepath{post-task-questionnaire.md} & SEQ, SUS and debrief prompts\\
 \rowcolor{RowGray}E6 & \codepath{observation-sheet.md} & Consistent task-level event logging\\\bottomrule
 \end{tabularx}
 \end{table}
-All six are linked from \href{https://github.com/arnav2811/axiom/tree/ca3e01e1ffbe11d2858c155624cb2a8802ad9af2/docs/D3/evaluation-materials}{\texttt{docs/D3/evaluation-materials/}}. Their existence does not imply completed consent forms or user responses.
+All six are linked from \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/tree/main/docs/D3/evaluation-materials}{\texttt{docs/D3/evaluation-materials/}}. Their existence does not imply completed consent forms or user responses.
 
 \section{D3 Completion and Evidence Checklist}\label{app:checklist}\markboth{APPENDIX B / COMPLETION CHECKLIST}{}
 \begin{table}[H]\centering\small
