@@ -95,3 +95,5 @@ using the supplied commit-history screenshot and meeting minutes.
 Codex also audited the rubric feedback, revised the evaluation and proposed
 architecture, set up the sprint issues and recorded their status, and ran a
 standalone Java/Maven toolchain check. The probe used no application code.
+Codex then verified a build of the archived D3 application source, checked the
+published sprint deadlines, and recorded the setup review handover in the tracker.

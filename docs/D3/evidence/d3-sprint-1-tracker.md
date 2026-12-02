@@ -1,8 +1,7 @@
 # D3 Sprint 1 tracker evidence
 
-Captured 2026-12-02T15:49:41+05:30 from the live repository tracker. [Sprint 1 milestone](https://github.com/arnav2811/axiom/milestone/1).
-
-The milestone covers ten working days from the agreed sprint start. The work items record D3 planning and one active setup task. Sprint implementation and teammate acceptance are future activities.
+GitHub tracker capture on 2026-12-02T16:02:20+05:30. [Sprint 1 milestone](https://github.com/arnav2811/axiom/milestone/1) · [D3 setup review 9](https://github.com/arnav2811/axiom/pull/9).
+The D3 forecast window is 25 January–5 February 2027, ending on the published D4 deadline.
 
 | Issue | Work item | Assigned account | Stage at capture | Last updated (UTC) |
 | --- | --- | --- | --- | --- |
@@ -13,6 +12,6 @@ The milestone covers ten working days from the agreed sprint start. The work ite
 | [#5](https://github.com/arnav2811/axiom/issues/5) | T1.5 — Record repair and reuse descriptively | arnav2811 | To do | 2026-12-02T10:18:31Z |
 | [#6](https://github.com/arnav2811/axiom/issues/6) | T1.6 — Persist local records and recover from write failures | soulandsigma | To do | 2026-12-02T10:18:33Z |
 | [#7](https://github.com/arnav2811/axiom/issues/7) | T1.7 — Check boundary conditions and keyboard use | arnav2811 | To do | 2026-12-02T10:18:35Z |
-| [#8](https://github.com/arnav2811/axiom/issues/8) | T1.8 — Record reproducible build setup | soulandsigma | In progress | 2026-12-02T10:19:39Z |
+| [#8](https://github.com/arnav2811/axiom/issues/8) | T1.8 — Record reproducible build setup | soulandsigma | Review | 2026-12-02T10:30:23Z |
 
-T1.8 tracks the [toolchain probe](d3-toolchain-probe.txt). The issue records the result and keeps the first implementation build and acceptance review open.
+T1.8 moved from In progress to Review after the [D3 repository build](d3-repository-build.txt) and review request were linked. Teammate acceptance and the D4 implementation checks remain open.
