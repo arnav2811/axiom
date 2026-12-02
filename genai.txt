@@ -78,3 +78,10 @@ All AI-generated content has been reviewed by Arnav Mishra and Keshav Singhal. S
 ### D3 Verification Addendum — 1 December 2026
 
 OpenAI Codex assisted with the GitLab history import and ran the D3 GitLab, Maven and JavaFX checks from PowerShell. It captured command output and a synthetic desktop scenario, reconciled the revised Sprint 1 forecast, and drafted report insertion text. The evidence is in `docs/D3/evidence/`. The desktop check used synthetic data. The addendum requires student review before submission.
+
+### D3 LaTeX Revision — 2 December 2026
+
+OpenAI Codex (GPT-6) integrated the existing dated GitLab, Maven and JavaFX
+verification evidence into the D3 LaTeX report, reorganised the source by
+rendered page and checked the compiled PDF, contents and cross-references.
+The engineering results cited in the report come from the 1 December logs.

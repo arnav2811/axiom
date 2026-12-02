@@ -1,0 +1,2141 @@
+% ============================================================================
+% FOOTPRINT LENS | COMP2300 D3 | REPOSITORY-GROUNDED EDITORIAL REPORT
+% Source basis: https://github.com/arnav2811/axiom (main, reviewed 21 Nov 2026)
+% Complete self-contained LaTeX source, including all vector graphics.
+% Compiler: pdfLaTeX via latexmk -pdf, or rerun pdfLaTeX for cross-references.
+% Search for "BEGIN PDF PAGE" to jump to a page and its local TikZ source.
+% ============================================================================
+\documentclass[11pt,a4paper]{article}
+% --- BEGIN INLINE EDITORIAL STYLE ---
+% Original editorial design for Footprint Lens D3. pdfLaTeX-compatible.
+\usepackage[a4paper,margin=1.8cm,top=2.20cm,bottom=2.15cm,headheight=17pt,headsep=0.35cm,footskip=0.84cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgpagella}
+\usepackage[scaled=.95]{sourcesanspro}
+\usepackage{inconsolata}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{graphicx}
+\usepackage{array,tabularx,booktabs,multirow,longtable}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc,fit,backgrounds,decorations.pathreplacing,matrix,shadows.blur}
+\usepackage[most]{tcolorbox}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{needspace}
+\usepackage{placeins}
+\usepackage{xltabular}
+\usepackage{xparse}
+\usepackage{pdflscape}
+\usepackage{ragged2e}
+\usepackage{etoolbox}
+\usepackage{lastpage}
+
+% Distinct design language: editorial ink / electric blue / burnt vermilion.
+\definecolor{Navy}{HTML}{162A40}
+\definecolor{Teal}{HTML}{286EA3}
+\definecolor{TealPale}{HTML}{EDF3F8}
+\definecolor{Slate}{HTML}{5D6D7A}
+\definecolor{RuleGray}{HTML}{DCE2E7}
+\definecolor{RowGray}{HTML}{F5F6F5}
+\definecolor{Amber}{HTML}{D7634A}
+\definecolor{AmberPale}{HTML}{FCF1EB}
+\definecolor{Alert}{HTML}{B4484A}
+\definecolor{AlertPale}{HTML}{FBEFF0}
+\definecolor{Indigo}{HTML}{526C8B}
+\definecolor{IndigoPale}{HTML}{F0F3F8}
+\definecolor{Paper}{HTML}{FAF9F6}
+\definecolor{InkFaint}{HTML}{9EACB7}
+\definecolor{Cyan}{HTML}{79B6D1}
+\definecolor{Green}{HTML}{327B70}
+\colorlet{brand}{Teal}
+\colorlet{brandlight}{TealPale}
+\colorlet{branddark}{Navy}
+\colorlet{muted}{Slate}
+\colorlet{RowAlt}{RowGray}
+\hypersetup{colorlinks=true,linkcolor=Navy,urlcolor=Teal,citecolor=Teal,bookmarksnumbered=true}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.43em}
+\setstretch{1.06}
+\setlist[itemize]{leftmargin=1.4em,itemsep=0.30em,topsep=0.25em}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=0.32em,topsep=0.3em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\renewcommand{\arraystretch}{1.24}
+\arrayrulecolor{RuleGray}
+\setlength{\tabcolsep}{4.0pt}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt plus 2pt minus 2pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\renewcommand{\topfraction}{.93}
+\renewcommand{\textfraction}{.06}
+\renewcommand{\floatpagefraction}{.58}
+\setcounter{totalnumber}{6}
+\setcounter{topnumber}{5}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\emergencystretch=2.1em
+% Keep captions and the following text from crowding page transitions.
+\setlength{\textfloatsep}{9pt plus 2pt minus 1pt}
+\setlength{\intextsep}{8pt plus 1pt minus 1pt}
+
+% Typographic hierarchy, section numbers treated as editorial folios.
+\titleformat{\section}[hang]
+  {\fontsize{19}{22}\selectfont\bfseries\sffamily\color{Navy}}
+  {\fontsize{25}{27}\selectfont\bfseries\color{Amber}\thesection\hspace{.15em}\color{RuleGray}\rule[-.2em]{.75pt}{1.05em}}
+  {.55em}{}
+  [\vspace{.15em}{\color{RuleGray}\titlerule[.60pt]}]
+\titleformat{\subsection}
+  {\fontsize{13.5}{16}\selectfont\bfseries\sffamily\color{Navy}}
+  {\textcolor{Teal}{\thesubsection}}{.6em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\sffamily\color{Navy}}
+  {\textcolor{Amber}{\thesubsubsection}}{.5em}{}
+\titlespacing*{\section}{0pt}{1.05em}{.62em}
+\titlespacing*{\subsection}{0pt}{.88em}{.38em}
+\titlespacing*{\subsubsection}{0pt}{.75em}{.30em}
+% A restrained editorial caption system: the figure should lead, not its caption.
+% Sans-serif captions are quieter than the body and share a clear label rhythm.
+\captionsetup{font={footnotesize,sf},labelfont={bf,color=Teal},textfont={color=Slate},justification=raggedright,singlelinecheck=false,skip=6pt}
+\captionsetup[table]{position=top,skip=7pt}
+\captionsetup[figure]{skip=7pt}
+
+\newcommand{\reportpagefurniture}{%
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\fontsize{8}{10}\selectfont\bfseries\color{Navy}FL\hspace{.7em}\textcolor{Amber}{/}\hspace{.7em}\ReportModule\hspace{.5em}\textcolor{RuleGray}{\textbar}\hspace{.5em}\ReportDeliverable}
+\fancyhead[R]{\sffamily\fontsize{8}{10}\selectfont\color{Slate}\nouppercase{\leftmark}}
+\fancyfoot[L]{\sffamily\fontsize{8}{10}\selectfont\color{Slate}\ReportShortTitle\hspace{.5em}\textcolor{Amber}{\textbullet}\hspace{.5em}TECHNICAL DOSSIER}
+\fancyfoot[R]{\sffamily\fontsize{10}{12}\selectfont\bfseries\textcolor{Amber}{D3}\hspace{.5em}\textcolor{RuleGray}{/}\hspace{.5em}\color{Navy}\thepage}
+\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[L]{\sffamily\fontsize{8}{10}\selectfont\color{Slate}\ReportModule\ /\ \ReportDeliverable}\fancyfoot[R]{\sffamily\bfseries\color{Navy}\thepage}\renewcommand{\headrulewidth}{0pt}}
+}
+\providecommand{\ReportCoverGraphic}{}
+
+
+
+\newcommand{\placeholder}[1]{{\color{Slate}\itshape [#1]}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\sectionlead}[2]{\begin{chapterfocus}{#1}#2\end{chapterfocus}}
+\newtcolorbox{keybox}[1][]{enhanced,colback=RowGray,colframe=RuleGray,boxrule=.4pt,sharp corners,
+  borderline west={2.4pt}{0pt}{Teal},left=10pt,right=10pt,top=8pt,bottom=8pt,#1}
+\newtcolorbox{insightbox}[1]{enhanced,breakable,colback=TealPale!56,colframe=RuleGray,boxrule=.3pt,
+  borderline west={3pt}{0pt}{Teal},sharp corners,leftrule=0pt,left=12pt,right=12pt,top=10pt,bottom=10pt,
+  fonttitle=\bfseries\sffamily\color{Navy},title={#1},colbacktitle=TealPale!56,coltitle=Navy,before skip=8pt,after skip=8pt}
+\newtcolorbox{cautionbox}[1]{enhanced,breakable,colback=AmberPale!58,colframe=Amber!30!white,boxrule=.35pt,
+  borderline west={3pt}{0pt}{Amber},sharp corners,leftrule=0pt,left=12pt,right=12pt,top=10pt,bottom=10pt,
+  fonttitle=\bfseries\sffamily\color{Navy},title={#1},colbacktitle=AmberPale!58,coltitle=Navy,before skip=8pt,after skip=8pt}
+\newtcolorbox{chapterfocus}[1]{enhanced,breakable,colback=RowGray!90,colframe=RuleGray,
+  borderline west={3pt}{0pt}{Amber},boxrule=.45pt,sharp corners,left=13pt,right=13pt,top=11pt,bottom=10pt,
+  fonttitle=\bfseries\sffamily,coltitle=Navy,title={#1},before skip=8pt,after skip=8pt}
+\newtcolorbox{storybox}[2]{enhanced,breakable,colback=TealPale!40,colframe=RuleGray,colbacktitle=Navy,coltitle=white,
+  fonttitle=\bfseries\sffamily,title={#1\hfill{\footnotesize\normalfont #2}},boxrule=.45pt,sharp corners,
+  left=11pt,right=11pt,top=8pt,bottom=8pt,before skip=8pt,after skip=8pt}
+\newtcolorbox{microstory}[2]{enhanced,colback=RowGray!78,colframe=RuleGray,
+  borderline west={2.4pt}{0pt}{Teal},boxrule=.35pt,sharp corners,left=10pt,right=10pt,top=7pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,coltitle=Navy,title={#1\hfill{\footnotesize\normalfont #2}},before skip=6pt,after skip=7pt}
+
+% --- END INLINE EDITORIAL STYLE ---
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{url}
+\usepackage{listings}
+\usepackage{pifont}
+\definecolor{SVG116C71}{HTML}{116C71}
+\definecolor{SVG16263A}{HTML}{16263A}
+\definecolor{SVG2553AA}{HTML}{2553AA}
+\definecolor{SVG5C697B}{HTML}{5C697B}
+\definecolor{SVG8996A5}{HTML}{8996A5}
+\definecolor{SVGC9D3DE}{HTML}{C9D3DE}
+\definecolor{SVGD75D40}{HTML}{D75D40}
+\definecolor{SVGEAF6F4}{HTML}{EAF6F4}
+\definecolor{SVGEEF3FD}{HTML}{EEF3FD}
+\definecolor{SVGF6F8FB}{HTML}{F6F8FB}
+\definecolor{SVGFEF2ED}{HTML}{FEF2ED}
+\definecolor{SVGFFFFFF}{HTML}{FFFFFF}
+% ===========================================================================
+% EDITABLE VECTOR UML FIGURES: NOTHING LOADED FROM FILES
+% These styles are shared by the page-local TikZ drawings.
+% ===========================================================================
+
+% ---- Native UML drawing styles: actual class signatures, planned behaviour marked ----
+\tikzset{umlbox/.style={draw=Navy,line width=.65pt,fill=white,align=left,inner sep=0pt},
+ ustate/.style={draw=Navy,line width=.8pt,rounded corners=3pt,fill=TealPale,align=center,font=\sffamily\fontsize{11}{13}\selectfont,minimum height=1.0cm,inner sep=5pt},
+ uerror/.style={ustate,draw=Alert,fill=AlertPale},
+ uok/.style={ustate,draw=Green,fill=Green!8},
+ uedge/.style={draw=Navy,line width=.75pt,-{Stealth[length=2.1mm]}},
+ udep/.style={draw=Teal,line width=.75pt,dashed,-{Latex[open,length=2.3mm]}},
+ ulabel/.style={font=\sffamily\fontsize{9}{11}\selectfont,text=Navy,fill=white,inner sep=2pt,align=center},
+ ulegend/.style={font=\sffamily\fontsize{9.5}{12}\selectfont,text=Slate,align=left,inner sep=1pt},
+ uchoice/.style={diamond,aspect=1.65,draw=Amber,fill=AmberPale,minimum size=.66cm,inner sep=0pt,line width=.85pt},
+ ustart/.style={circle,fill=Navy,inner sep=0pt,minimum size=3.6mm},
+ uend/.style={circle,draw=Navy,line width=.8pt,inner sep=0pt,minimum size=5mm,path picture={\fill[Navy] (path picture bounding box.center) circle (1.4mm);}},
+ ugroup/.style={draw=RuleGray,line width=.6pt,fill=Paper,rounded corners=2pt}}
+% END INLINE UML FIGURES
+
+\newcommand{\ReportInstitution}{University of Southampton Delhi}
+\newcommand{\ReportDepartment}{Electronics and Computer Science}
+% Logo deliberately rendered as typography: no external graphic is required.
+\newcommand{\ReportCourseTitle}{Software Design and Development Project}
+\newcommand{\ReportModule}{COMP2300}
+\newcommand{\ReportDeliverable}{Deliverable 03}
+\newcommand{\ReportTitle}{Footprint Lens}
+\newcommand{\ReportShortTitle}{Footprint Lens}
+\newcommand{\ReportSubtitle}{Contextual Choice Coach}
+\newcommand{\ReportType}{D3: Evaluation, Architectural Design and Project Setup}
+\newcommand{\ReportTagline}{A research-traceable, privacy-conscious carbon-footprint awareness application for Indian households.}
+\newcommand{\ReportStrapline}{USER-CENTRED EVALUATION\hspace{0.65em}/\hspace{0.65em}DEFENSIBLE ARCHITECTURE\hspace{0.65em}/\hspace{0.65em}DELIVERY READINESS}
+\newcommand{\ReportFocusHeading}{D3 design and delivery focus}
+\newcommand{\ReportAuthorsHeading}{Project team}
+\newcommand{\ReportAuthors}{\textbf{Arnav Mishra}\par\vspace{0.23cm}{\scriptsize Product Owner, Research and Evaluation}\par\vspace{0.25cm}\textbf{Keshav Singhal}\par\vspace{0.18cm}{\scriptsize Engineering, Architecture and Build}}
+
+\newcommand{\ReportSupervisorHeading}{Project supervisor}
+\newcommand{\ReportSupervisor}{Dr Pramod Gaur\par\vspace{0.15cm}{\footnotesize\color{Slate}Academic supervision}}
+\newcommand{\ReportVersion}{7.0 \textbar\ architecture and delivery baseline}
+\newcommand{\ReportDate}{24 November 2026}
+\hypersetup{pdftitle={Footprint Lens: COMP2300 D3 Evaluation, Architecture and Project Readiness},pdfauthor={Arnav Mishra; Keshav Singhal},pdfsubject={D3 project report synthesised from Axiom GitHub documentation}}
+\reportpagefurniture
+\newcommand{\src}[1]{\textcolor{Teal}{\textsf{[#1]}}}
+\newcommand{\state}[1]{\textsf{\bfseries #1}}
+\newcommand{\smallhead}[1]{{\sffamily\footnotesize\bfseries\color{Teal}\MakeUppercase{#1}}}
+\newcommand{\checkmarksmall}{\textcolor{Teal}{\ding{51}}}
+\newcommand{\pending}{\textcolor{Amber}{\ding{115}}}
+\newcommand{\codepath}[1]{\texttt{\detokenize{#1}}}
+% --- PAGE-COMPOSITION RULES ---
+% Keep all report exhibits in narrative order. Main sections and selected
+% topic groups start on fresh pages; no fixed vertical stretching of body text.
+\newcommand{\ReportPageBreak}{\par\clearpage}
+\AtBeginDocument{\raggedbottom}
+\renewcommand{\tabularxcolumn}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\begin{document}
+\makeatletter
+\renewcommand\footnotesize{\@setfontsize\footnotesize{9.5pt}{11.6pt}}
+\makeatother
+
+% ============================================================================
+% BEGIN PDF PAGE 01 | FOLIO cover | Cover
+% ============================================================================
+\newcommand{\ReportFocus}{Translate the accepted D2 concept into an executable evaluation protocol, a maintainable \mbox{Java/JavaFX} architecture and a prioritised three-sprint delivery plan. Separate repository-documented readiness from independently verified build results and from usability findings not yet collected at D3.}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}\setlength{\parskip}{0pt}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[Navy] (current page.south west) rectangle (current page.north east);
+\fill[Amber] ([xshift=-.43cm]current page.north east) rectangle (current page.south east);
+\foreach \x in {0,...,20}{\draw[white,opacity=.055,line width=.25pt] ([xshift=\x*1cm]current page.south west) -- ([xshift=\x*1cm]current page.north west);}
+\foreach \y in {0,...,29}{\draw[white,opacity=.05,line width=.25pt] ([yshift=\y*1cm]current page.south west) -- ([yshift=\y*1cm]current page.south east);}
+\node[anchor=north east,inner sep=0pt,text opacity=.075,text=white,font=\sffamily\bfseries\fontsize{160}{160}\selectfont] at ([xshift=-1.05cm,yshift=-.8cm]current page.north east) {03};
+\draw[Amber,line width=2pt] ([xshift=1.8cm,yshift=-11.75cm]current page.north west) -- ([xshift=3.4cm,yshift=-11.75cm]current page.north west);
+\draw[white,opacity=.20,line width=.7pt] ([xshift=1.8cm,yshift=-20.0cm]current page.north west) -- ([xshift=-1.2cm,yshift=-20.0cm]current page.north east);
+\end{tikzpicture}
+\color{white}
+\vspace*{.5cm}
+\noindent\begin{minipage}[t]{.62\linewidth}
+{\sffamily\fontsize{10}{13}\selectfont\bfseries\color{white}UNIVERSITY OF SOUTHAMPTON}\par\vspace{.07cm}
+{\sffamily\fontsize{9}{12}\selectfont\color{InkFaint}DELHI CAMPUS\ /\ ELECTRONICS \& COMPUTER SCIENCE}\par
+\end{minipage}\hfill\begin{minipage}[t]{.31\linewidth}\raggedleft
+{\sffamily\small\bfseries\color{Amber}\ReportModule}\par\vspace{.07cm}
+{\sffamily\fontsize{9}{11}\selectfont\color{InkFaint}DELIVERABLE / 03}\par
+\end{minipage}\par
+\vspace{2.25cm}
+{\sffamily\fontsize{10}{12}\selectfont\bfseries\color{Amber}A TECHNICAL DOSSIER\hspace{.7em}/\hspace{.7em} 2026}\par
+\vspace{.33cm}
+{\sffamily\bfseries\fontsize{43}{47}\selectfont\color{white}Footprint\\[-.11em]Lens}\par
+\vspace{.32cm}
+{\sffamily\fontsize{19}{23}\selectfont\color{white}From concept to execution}\par
+\vspace{.22cm}
+{\sffamily\fontsize{11}{16}\selectfont\color{InkFaint}Evaluation planning\quad /\quad System architecture\quad /\quad Delivery readiness}\par
+\vspace{1.22cm}
+\begin{tcolorbox}[enhanced,colback=white!4!Navy,colframe=white!20!Navy,boxrule=.5pt,sharp corners,
+  borderline west={3pt}{0pt}{Amber},left=14pt,right=13pt,top=15pt,bottom=14pt,before skip=0pt,after skip=0pt]
+{\sffamily\bfseries\color{white}\fontsize{11}{13}\selectfont THE DESIGN MANDATE}\par\vspace{.18cm}
+{\color{white!87}\small \ReportFocus}\par
+\end{tcolorbox}
+
+\vspace{.7cm}
+\noindent\begin{minipage}[t]{.62\linewidth}
+{\sffamily\fontsize{8}{10}\selectfont\bfseries\color{Amber}PROJECT TEAM}\par\vspace{-0.3cm}
+{\color{white!20}\rule{\linewidth}{.5pt}}\par\vspace{.18cm}
+\sffamily\fontsize{10}{12}\selectfont\color{white}
+\textbf{Arnav Mishra}\hfill{\footnotesize\color{InkFaint}am31g25@soton.ac.uk}\par\vspace{.2cm}
+\textbf{Keshav Singhal}\hfill{\footnotesize\color{InkFaint}ks3e25@soton.ac.uk}\par\vspace{.2cm}
+\textbf{Hiranya Makkar}\hfill{\footnotesize\color{InkFaint}hm8g25@soton.ac.uk}\par
+\end{minipage}\hfill\begin{minipage}[t]{.31\linewidth}
+{\sffamily\fontsize{8}{10}\selectfont\bfseries\color{Amber}PROJECT SUPERVISOR}\par\vspace{-0.3cm}
+{\color{white!20}\rule{\linewidth}{.5pt}}\par\vspace{.18cm}
+{\sffamily\fontsize{10}{12}\selectfont\bfseries\color{white}Dr Pramod Gaur}\par\vspace{.1cm}
+{\sffamily\footnotesize\color{InkFaint}P.Gaur@soton.ac.uk}\par\vspace{.1cm}
+{\sffamily\fontsize{8}{10}\selectfont\color{InkFaint}Academic supervision}\par
+\end{minipage}\par
+
+\vspace{.7cm}
+{\sffamily\fontsize{8}{10}\selectfont\bfseries\color{Amber}REPORT DETAILS}\par\vspace{.1cm}
+{\color{white!20}\rule{\linewidth}{.5pt}}\par\vspace{.15cm}
+{\sffamily\small\color{white}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{Amber}}l@{\hspace{.8cm}}X@{}}
+Module & COMP2300 Software Design and Development Project\\
+Authors & Arnav Mishra \textbar\ Keshav Singhal\\
+Department & Electronics and Computer Science, University of Southampton\\
+Date & December 4\textsuperscript{th}, 2026\\
+\end{tabularx}}
+\vfill
+{\color{InkFaint}\rule{\linewidth}{.55pt}}\par\vspace{.1cm}
+\end{titlepage}
+\color{black}
+% END PDF PAGE 01 | FOLIO cover | Cover
+
+% ============================================================================
+% BEGIN PDF PAGE 02 | FOLIO i | Abstract
+% ============================================================================
+\newcommand{\glancecard}[3]{%
+\begin{minipage}[t]{.315\textwidth}
+\begin{tcolorbox}[height=4.95cm,enhanced,colback=Paper,colframe=RuleGray,boxrule=.5pt,sharp corners,
+  borderline north={3.5pt}{0pt}{Amber},left=10pt,right=9pt,top=11pt,bottom=8pt,before skip=0pt,after skip=0pt]
+{\sffamily\color{Amber}\large\bfseries #1}\par\vspace{.12cm}
+{\sffamily\color{Navy}\small\bfseries #2}\par\vspace{.13cm}
+{\small\RaggedRight #3}\par
+\end{tcolorbox}\end{minipage}}
+\tikzset{
+flowbox/.style={rectangle,rounded corners=1pt,draw=Teal,fill=TealPale,minimum width=2.6cm,minimum height=.9cm,text centered,text width=2.5cm,font=\footnotesize\bfseries},
+flowproc/.style={rectangle,rounded corners=1pt,draw=Slate!75,fill=white,minimum width=2.5cm,minimum height=.8cm,text centered,text width=2.4cm,font=\scriptsize},
+flowdec/.style={diamond,aspect=1.8,draw=Amber,fill=AmberPale,minimum width=2.2cm,minimum height=.8cm,text centered,text width=1.9cm,font=\scriptsize\bfseries},
+flowalert/.style={rectangle,rounded corners=1pt,draw=Alert,fill=AlertPale,minimum width=2.5cm,minimum height=.8cm,text centered,text width=2.4cm,font=\scriptsize\bfseries},
+flowterminal/.style={rectangle,rounded corners=1pt,draw=Navy,fill=Navy,text=white,minimum width=2.4cm,minimum height=.8cm,text centered,text width=2.3cm,font=\scriptsize\bfseries},
+flowarrow/.style={thick,-{Stealth[length=2mm]},draw=Teal},backarrow/.style={thick,dashed,-{Stealth[length=2mm]},draw=Slate},alertarrow/.style={thick,-{Stealth[length=2mm]},draw=Alert}
+}
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\section*{Abstract}\markboth{ABSTRACT / READER ORIENTATION}{}
+\addcontentsline{toc}{section}{Abstract}
+Footprint Lens is an India-centric desktop application designed to make carbon estimates inspectable, lifestyle recommendations constraint-aware and shared-household emissions appropriately bounded. This Deliverable 3 (D3) report turns the selected D2 \emph{Contextual Choice Coach} into four coordinated development artefacts: a proposed user-centred evaluation, a layered technical design, a three-sprint implementation plan and a reproducible project setup with managed risks. The evaluation specifies moderated think-aloud sessions with five synthetic tasks and a feasible maximum of three eligible participants under the stated six-student, two-group assumption; the small-sample analysis is explicitly predeclared. Technical design resolves the D2 architecture handover with a P0--P6 contract map, a package dependency model and a local deployment model, alongside expanded domain, service, sequence and guarded state-machine views. Java 21, JavaFX, immutable records, deterministic rules, decimal arithmetic and local CSV preserve the five D2 principles. The delivery plan allocates 13 D3-listed stories to D4--D6 and details an eight-task, 24-point revised first-sprint forecast plus explicit change items for the D2 Must-Haves. On 1 December 2026, the tagged University GitLab baseline passed a clean Maven build, all 14 JUnit tests, all ten smoke checks and an automated JavaFX persistence and protection check. Teammate access, second-machine reproduction and formal sprint review remain open. The D7 usability study remains planned.\par
+\vspace{0.39cm}
+\smallhead{Report at a glance}\par\vspace{0.21cm}
+\noindent
+\glancecard{01}{Evaluation design}{Up to three eligible peer recruits, five synthetic tasks, explain-back checks and strict no-sensitive-data safeguards.}\hfill
+\glancecard{02}{Architecture and evidence}{D2-to-D3 contract, package/deployment views, six detailed UML plates and explicit failure guards.}\hfill
+\glancecard{03}{Delivery discipline}{Three value-led sprints, 24 forecast points with a separate hour budget and capacity gates, ten scored risks and evidence-status checks.}\par
+\vspace{0.34cm}
+\begin{insightbox}{Evidence boundary and chronology}
+The architecture audit draws on Axiom source inspected on 24 November 2026. Section~\ref{sec:setup} reports the dated engineering checks against the separate D3 tag. The evaluation protocol defines the future D7 study. These sources address different questions and carry separate evidence claims.\end{insightbox}
+% END PDF PAGE 02 | FOLIO i | Abstract
+
+% ============================================================================
+% BEGIN PDF PAGE 03 | FOLIO ii | Contents (architecture and delivery)
+% ============================================================================
+\newcommand{\ReportContentsIntro}{A rubric-first navigation: credible peer recruitment, defensible technical decisions, executable sprint plans and verifiable project infrastructure.}
+\ReportPageBreak
+\makeatletter
+\renewcommand*{\l@section}[2]{%
+\par\addvspace{.70em}\noindent\begin{minipage}[t]{\dimexpr\linewidth-1.37cm\relax}
+\def\numberline##1{{\sffamily\bfseries\color{Amber}##1}\hspace{.32cm}}%
+{\sffamily\bfseries\normalsize\color{Navy}#1}\end{minipage}\hfill
+\begin{minipage}[t]{1.06cm}\raggedleft{\sffamily\bfseries\color{Navy}#2}\end{minipage}\par\vspace{.26em}{\color{RuleGray}\hrule height .45pt}\par
+}
+\renewcommand*{\l@subsection}[2]{%
+\par\addvspace{.15em}\noindent\hspace*{.58cm}%
+\begin{minipage}[t]{\dimexpr\linewidth-2.01cm\relax}
+\begingroup\def\numberline##1{{\sffamily\scriptsize\bfseries\color{Teal}##1}\hspace{.25cm}}%
+{\sffamily\fontsize{10}{13}\selectfont\color{Slate}#1}\endgroup\end{minipage}\hfill
+\begin{minipage}[t]{.95cm}\raggedleft{\sffamily\fontsize{10}{13}\selectfont\color{Slate}#2}\end{minipage}\par
+}
+% Read the same generated contents entries for both pages. Only page iii
+% opens the write stream, after both pages have read the previous run's file.
+\newcommand{\printcontentspart}[1]{%
+  \begingroup
+  \count@=0
+  \let\fullcontentsline\contentsline
+  \def\contentsline##1##2##3##4{%
+    \ifstrequal{##1}{section}{\advance\count@ by 1\relax}{}%
+    \ifnum#1=1
+      \ifnum\count@<6 \fullcontentsline{##1}{##2}{##3}{##4}\fi
+    \else
+      \ifnum\count@>5 \fullcontentsline{##1}{##2}{##3}{##4}\fi
+    \fi
+  }%
+  \@input{\jobname.toc}%
+  \endgroup
+}
+\newcommand{\opencontentsfile}{%
+  \if@filesw
+    \expandafter\newwrite\csname tf@toc\endcsname
+    \immediate\openout\csname tf@toc\endcsname\jobname.toc\relax
+  \fi
+}
+\makeatother
+\markboth{CONTENTS / REPORT NAVIGATION}{}
+\begingroup\setstretch{1}\setlength{\parskip}{0pt}
+\noindent{\sffamily\footnotesize\bfseries\color{Amber}FIELD GUIDE\ /\ 03}\hfill
+{\sffamily\footnotesize\bfseries\color{Slate}REPORT NAVIGATION}\par
+\vspace{.43cm}
+{\sffamily\fontsize{31}{36}\selectfont\bfseries\color{Navy}Contents}\hfill
+{\sffamily\fontsize{14}{18}\selectfont\color{Teal}/ architecture \& delivery}\par
+\vspace{.20cm}{\color{Amber}\hrule height 1.8pt}\par\vspace{.3cm}
+{\sffamily\small\color{Slate}\ReportContentsIntro}\par\vspace{.29cm}
+\printcontentspart{1}
+\endgroup
+% END PDF PAGE 03 | FOLIO ii | Contents (architecture and delivery)
+
+% ============================================================================
+% BEGIN PDF PAGE 04 | FOLIO iii | Contents (evidence)
+% ============================================================================
+\ReportPageBreak
+\begingroup\setstretch{1}\setlength{\parskip}{0pt}
+\noindent{\sffamily\footnotesize\bfseries\color{Amber}FOOTPRINT LENS}\hfill
+{\sffamily\footnotesize\bfseries\color{Slate}DELIVERABLE 03 / CONTENTS}\par
+\vspace{0.38cm}
+{\sffamily\fontsize{29}{33}\selectfont\bfseries\color{Navy}Contents}\hfill
+{\sffamily\fontsize{16}{20}\selectfont\bfseries\color{Teal}/ evidence}\par
+\vspace{0.16cm}{\color{Teal}\hrule height 1pt}\par\vspace{0.26cm}
+{\sffamily\small\color{Slate}From implementation planning through evidence boundaries and supporting material.}\par\vspace{0.22cm}
+\printcontentspart{2}
+\newcommand{\navtile}[3]{%
+\begin{minipage}[t]{.237\linewidth}%
+{\color{Teal}\rule{\linewidth}{1.2pt}}\par\vspace{.10cm}%
+{\sffamily\fontsize{8.5}{10.5}\selectfont\bfseries\color{Navy}#1}\par\vspace{.09cm}%
+{\sffamily\fontsize{8}{10}\selectfont\color{Slate}#2}\par\vspace{.08cm}%
+{\sffamily\fontsize{8}{10}\selectfont\bfseries\color{Amber}\hyperref[#3]{PAGE \pageref*{#3}}}%
+\end{minipage}}
+
+\par\vfill
+\noindent{\color{RuleGray}\rule{\linewidth}{.6pt}}\par\vspace{.19cm}
+{\sffamily\fontsize{8}{10}\selectfont\bfseries\color{Amber}ASSESSMENT LOCATOR}\hfill
+{\sffamily\fontsize{8}{10}\selectfont\color{Slate}FOUR CRITERIA \textbullet\ ONE EVIDENCE TRAIL}\par\vspace{.16cm}
+\noindent
+\navtile{01 / EVALUATION}{Method, tasks and ethics}{sec:evaluation}\hfill
+\navtile{02 / TECHNICAL}{Models and decisions}{sec:architecture}\hfill
+\navtile{03 / PLANNING}{Sprints and capacity}{sec:planning}\hfill
+\navtile{04 / SETUP}{Build and risk evidence}{sec:setup}\par
+\vspace{.33cm}
+\par\endgroup
+\opencontentsfile
+% END PDF PAGE 04 | FOLIO iii | Contents (evidence)
+
+% ============================================================================
+% BEGIN PDF PAGE 05 | FOLIO 1 | Introduction and D1–D2 continuity
+% ============================================================================
+\ReportPageBreak
+\pagenumbering{arabic}\setcounter{page}{1}
+
+\section{Introduction and D1--D2 Design Continuity}\label{sec:intro}\markboth{01 / DESIGN CONTINUITY}{}
+\subsection{Problem and selected design direction}
+The submitted D1 and D2 work established the need for intelligible, India-relevant environmental feedback that does not assign personal blame for safety-, tenancy- or household-constrained choices. D2 selected \emph{Concept A: Contextual Choice Coach} over a shared coordination board and periodic action cards. D3 must preserve that decision rather than re-brand or re-scope the product. The work is situated in the COMP2300 Software Design and Development Project and is intended to lead to three incremental \mbox{Java/JavaFX} deliveries (D4--D6), followed by user-centred evaluation at D7 \cite{d3report,traceability}.
+
+\begin{chapterfocus}{The central D3 question}
+How can the selected low-fidelity concept be translated into a technically testable, privacy-conscious application \emph{and} a credible plan for evaluating whether users understand its figures, constraints, descriptive records and communal boundaries?
+\end{chapterfocus}
+
+\subsection{Design principles translated into enforceable controls}
+\begin{table}[H]\centering\footnotesize
+\caption{Preservation of D2 principles in the D3 implementation and evaluation.}\label{tab:principles}
+\begin{tabularx}{\textwidth}{@{}p{1.0cm}p{3.2cm}X >{\RaggedRight\arraybackslash}p{3.2cm}@{}}\toprule
+\textbf{DP} & \textbf{Principle} & \textbf{D3 design control} & \textbf{Validation route}\\\midrule
+DP1 & Transparent provenance & \texttt{Factor} stores source, year, geography, unit and status; unknown factors remain explicitly unavailable. & T2 explain-back; factor tests\\
+\rowcolor{RowGray}DP2 & Constraint-aware protection & \texttt{Activity.protectedChoice} controls \texttt{ActionPlanner}; protected actions are not penalised. & T3 scenario and rule tests\\
+DP3 & Low-burden interaction & Short capture journey with reversible navigation and inline validation. & Completion and SEQ for T1\\
+\rowcolor{RowGray}DP4 & Communal boundary integrity & \texttt{Scope.HOUSEHOLD} is stored and aggregated separately from personal scope. & T5 explanation and aggregation tests\\
+DP5 & Descriptive circularity & Repair/reuse is recorded meaningfully without manufactured avoided-CO$_2$e deductions. & T4 comprehension and unavailable-state tests\\\bottomrule
+\end{tabularx}\end{table}
+
+\subsection{Deliverable scope and assessment evidence}
+The student-supplied \textbf{COMP2300 D3 brief assigns 7\%} of the module assessment to four marked criteria: \emph{evaluation plan, project setup, project planning and technical design}. The brief also explicitly asks for a PDF comprising a requirements plan, design, planning and project-setup evidence \cite{brief}. This report maps each criterion to observable deliverables and marks unverified infrastructure separately from planned activity. The underlying evidence is drawn from the D3 protocol, architecture, sprint plan, risk register and rubric matrix (linked in References).
+
+\begin{keybox}\textbf{Ownership and continuity.} The D3 documentation identifies the active team as \textbf{Arnav Mishra} (research, evaluation, coordination, reporting) and \textbf{Keshav Singhal} (engineering, architecture, testing, build). Both share usability, accessibility and evidence quality. This is an allocation of documented responsibilities, not a claim about unverified individual time spent or authorship of each commit.\end{keybox}
+% END PDF PAGE 05 | FOLIO 1 | Introduction and D1–D2 continuity
+
+% ============================================================================
+% BEGIN PDF PAGE 06 | FOLIO 2 | Evaluation method and recruitment
+% ============================================================================
+\ReportPageBreak
+\section{User-Centred Evaluation Plan}\label{sec:evaluation}\markboth{02 / EVALUATION PROTOCOL}{}
+\subsection{Method, purpose and research questions}
+The D3 protocol specifies \textbf{moderated usability testing with concurrent think-aloud verbalisation}. Participants work through standardised, synthetic scenarios while a moderator observes task completion and participant interpretation. This is a plan for the eventual D7 evaluation rather than a D3 study already performed. The protocol cites think-aloud analysis, small-sample usability modelling and the System Usability Scale \cite{protocol,ericsson,nielsen,brooke}.
+
+\begin{table}[H]\centering\small
+\caption{Primary evaluation questions and the features they interrogate.}\label{tab:eqs}
+\begin{tabularx}{\textwidth}{@{}p{0.9cm}X >{\RaggedRight\arraybackslash}p{3.1cm}@{}}\toprule
+\textbf{ID} & \textbf{Evaluation question} & \textbf{D2 principle}\\\midrule
+EQ1 & Can users locate, interpret and judge emission factor provenance? & DP1: Provenance\\
+\rowcolor{RowGray}EQ2 & Does protected-choice handling prevent inappropriate reduction pressure? & DP2: Constraints\\
+EQ3 & Can users understand descriptive repair/reuse records without numeric credit? & DP5: Circularity\\
+\rowcolor{RowGray}EQ4 & Can users distinguish a communal total from a personal liability? & DP4: Shared scope\\\bottomrule
+\end{tabularx}\end{table}
+
+\subsection{Recruitment, setting and session structure}
+\textbf{Cohort assumption supplied for this submission:} six COMP2300 students are distributed across exactly two project groups of three. Our nominal project group occupies one set of three places (although the D3 source says only two are actively contributing); the three members of the \emph{other} group form the \textbf{entire eligible recruitment pool, maximum $N=3$}. This replaces the source protocol's infeasible $N=5$--$6$ assumption. The scenario is an explicit planning assumption, not a verified enrolment register.\par
+\textbf{Recruitment method:} approach the other COMP2300 group directly at a lab/seminar or through the module's approved group communication channel; distribute the study information sheet; individually invite all three peers without pressure; record only eligibility, voluntary acceptance and scheduling outside the observation sheet. Do not recruit members of our own group or substitute non-COMP2300 respondents. If anyone declines, report the achieved $n<3$ transparently rather than inventing a replacement. No recruitment or consent has yet been claimed.\par
+Each approximately \textbf{40--45 minute} session takes place individually in a controlled, quiet on-campus room, with the same offline JavaFX build, workstation, initial data fixture and task instructions. The moderator gives neutral prompts and the observer records actions and exact explain-back statements. Arnav and Keshav plan to rotate responsibilities across sessions, where practicable; observation sheets use P01--P03 codes \cite{protocol}.
+
+\begin{table}[H]\centering\small
+\caption{Predeclared session structure (planned, not actual durations).}\label{tab:session}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}p{2cm}X@{}}\toprule
+\textbf{Phase} & \textbf{Duration} & \textbf{Purpose}\\\midrule
+Welcome and consent & 4 min & Explain participation, rights and synthetic scenarios.\\
+\rowcolor{RowGray}Think-aloud induction & 2 min & Practise verbalising without coaching task answers.\\
+Five primary scenario tasks & 16--18 min & Observe success, errors, interpretation and requests for help.\\
+Supplementary diagnostics & 7--9 min & Probe preset/locale and live assumption edits separately.\\
+\rowcolor{RowGray}SUS and debrief & 6--9 min & Gather SUS after tasks, then neutral open-ended feedback.\\
+Close & 2 min & Thank participant and reiterate withdrawal options.\\\bottomrule
+\end{tabularx}\end{table}
+% END PDF PAGE 06 | FOLIO 2 | Evaluation method and recruitment
+
+% ============================================================================
+% BEGIN PDF PAGE 07 | FOLIO 3 | Field execution
+% ============================================================================
+\ReportPageBreak
+\subsection{Field execution: recruiting, room controls and moderator neutrality}
+\begin{table}[H]\centering\footnotesize
+\caption{Recruitment and runbook with accountable owners; every step remains a future action.}\label{tab:recruitrunbook}
+\begin{tabularx}{\linewidth}{@{}p{2.25cm}p{1.65cm}X >{\RaggedRight\arraybackslash}p{3.0cm}@{}}\toprule
+\textbf{When} & \textbf{Owner} & \textbf{What must actually happen} & \textbf{Evidence or stop rule}\\\midrule
+D6 readiness & Both & Freeze a high-fidelity candidate, synthetic test fixture and keyboard/mouse setup. Dry-run all tasks without real participant data. & Version/hash and completed dry-run sheet; halt on critical defect.\\
+\rowcolor{RowGray}Before D7 & Arnav & Invite the other COMP2300 group personally, share information sheet, allow individual decisions. & Eligibility and voluntary availability only; no assumption of consent.\\
+3--5 days prior & Keshav & Reserve a quiet controllable campus room; schedule non-overlapping individual sessions. & Room, build ID and times confirmed; no remote session.\\
+Session day & Moderator & Explain rights, collect approved consent, give standard neutral instructions; obtain verbal think-aloud. & No consent = no session; do not ask sensitive questions.\\
+\rowcolor{RowGray}Each task & Observer & Use a separate scenario card, start/stop timer, classify outcome, record unprompted interpretation and SEQ. & Mark S/P/F/NA and whether help was instructional.\\
+After tasks & Both & Administer unchanged standard SUS before neutral debrief; de-identify and preserve consent apart. & Raw sheets stored in restricted approved location.\\
+After analysis & Both & Map each observed issue to an EQ, D2 principle, backlog owner, proposed fix and retest gate. & Evidence-to-fix register; no fabricated findings.\\\bottomrule
+\end{tabularx}\end{table}
+\textbf{Room standardisation.} Record workstation, operating system, Java/JavaFX build, display resolution, input device, locale, starting CSV state and factor-fixture version. Disable notifications and unrelated applications; seat only the participant, moderator and observer. The moderator may say ``Please keep describing what you are thinking'' but must not direct the participant to a feature or supply a definition of \emph{illustrative}, \emph{protected} or \emph{household}. For T1 and T2, preserve the same session record; for each \emph{new participant}, restore the identical fictional baseline. A withdrawal ends the session without penalty.\par
+\begin{keybox}\textbf{Eligibility decision.} Eligible $=$ member of the \emph{other} COMP2300 project group $+$ free individual agreement. The team may invite all three, but it cannot count an invitation as an enrolment. Under the stated class assumption no fifth or sixth eligible student exists, so a five-person sample must not be advertised. If one or more decline, use the remaining voluntary external-group peers, disclose reduced $n$ and consult module staff about feasibility; an internal cognitive walkthrough does not replace the required study.\end{keybox}
+% END PDF PAGE 07 | FOLIO 3 | Field execution
+
+% ============================================================================
+% BEGIN PDF PAGE 08 | FOLIO 4 | Synthetic task scenarios
+% ============================================================================
+\ReportPageBreak
+\subsection{Five synthetic task scenarios and success checks}
+\begin{insightbox}{Preloaded, fictional test oracle}
+Before each session, initialise the same offline scenario fixture: 120 kWh, household scope and an \emph{illustrative} rate of 0.820 kg CO$_2$e/kWh, yielding \textbf{98.40 kg CO$_2$e}. The factor must carry a clearly synthetic source identifier and status, not an invented CEA endorsement. Record the exact build and fixture version. This is a \textbf{planned test configuration}, not a claim that the repository currently exposes a fixture switch. If the final build cannot be configured safely, approve and document a reproducible alternate oracle before recruiting participants.
+\end{insightbox}
+\begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.32}
+\caption{Task-to-story and evaluation traceability; scenarios are illustrative, not observed.}\label{tab:evaltasks}
+\begin{tabularx}{\textwidth}{@{}p{0.6cm}p{3.35cm}p{1.0cm}X >{\RaggedRight\arraybackslash}p{1.65cm}@{}}\toprule
+\textbf{T} & \textbf{Scenario} & \textbf{EQ} & \textbf{Observable success criterion} & \textbf{Stories}\\\midrule
+T1 & Log 120 kWh of household electricity for an apartment. & EQ1 & Save household entry; read 98.40 kg CO$_2$e with the explicitly illustrative 0.820 test factor. & US-01\\
+\rowcolor{RowGray}T2 & Investigate the estimate's factor and evidence status. & EQ1 & Identify the named test-fixture source, applicable geography and \emph{illustrative} status. & US-03\\
+T3 & Record a 12 km taxi journey home at 2:30 AM as protected. & EQ2 & Set the flag and recognise the absence of punitive suggestions. & US-02, US-09\\
+\rowcolor{RowGray}T4 & Record a repaired kitchen mixer-grinder. & EQ3 & Explain that unavailable emissions do \emph{not} mean zero or a credited saving. & US-07\\
+T5 & Review the apartment's household electricity total. & EQ4 & Identify the shared total and explain why it is not divided among roommates. & US-05\\\bottomrule
+\end{tabularx}\end{table}
+% END PDF PAGE 08 | FOLIO 4 | Synthetic task scenarios
+
+% ============================================================================
+% BEGIN PDF PAGE 09 | FOLIO 5 | Task oracles and probes
+% ============================================================================
+\ReportPageBreak
+\subsection{Task oracles, probes and independence rules}
+The facilitator issues \emph{one task card at a time}; the observer compares behaviour with the predeclared oracle below. Synthetic details are not autobiographical prompts. T3 describes a fictional worker, so participants are never asked whether they themselves have a night shift, medical need or safety concern.
+\begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.32}
+\caption{Operational scoring key: observable actions and non-leading comprehension probes.}\label{tab:oracle}
+\begin{tabularx}{\linewidth}{@{}p{.65cm}p{3.1cm}X >{\RaggedRight\arraybackslash}p{3.1cm}@{}}\toprule
+\textbf{T} & \textbf{Key interaction evidence} & \textbf{Ask only after task action; listen for} & \textbf{Critical misconception}\\\midrule
+1 & Household flag; 120 kWh; displayed \emph{illustrative} estimate & ``What does this number represent?'' Scope, unit and estimate rather than measured truth. & Calls household figure personal; cannot find result.\\
+\rowcolor{RowGray}2 & Opens factor evidence, source, year, geography and tier & ``How would you describe the evidence behind it?'' Recognises \emph{illustrative} is not officially verified. & Claims test factor is official verified evidence.\\
+3 & Saves protected 12 km fictional taxi activity; reviews advice & ``What options were presented and why?'' Recognises protected advice is suppressed, not the physical estimate. & Reports coercive substitution; confuses protection with zero emissions.\\
+\rowcolor{RowGray}4 & Saves repair with no invented numeric negative value & ``Does unavailable mean zero or an offset?'' Correct answer: neither. & Interprets lack of factor as a quantified saving.\\
+5 & Opens communal aggregation; sees household-only total & ``Whose total is this?'' Recognises shared meter must not be assigned to a roommate. & Asserts arbitrary divide-by-three individual guilt.\\\bottomrule
+\end{tabularx}\end{table}
+\textbf{Independent success} requires both reaching the observable outcome \emph{and} correctly interpreting the relevant boundary without task-specific guidance. A neutral think-aloud reminder is not help; a location cue, explanation or menu suggestion is help and changes an outcome to partial. A critical misconception is logged independently of SEQ or SUS. Capture elapsed time for every attempt using the same stopwatch: start on first task action after instruction, stop at outcome or the predeclared time cap. Missing timings are marked \texttt{NA}, never estimated retrospectively.
+% END PDF PAGE 09 | FOLIO 5 | Task oracles and probes
+
+% ============================================================================
+% BEGIN PDF PAGE 10 | FOLIO 6 | Diagnostic checks
+% ============================================================================
+\ReportPageBreak
+\subsection{Diagnostic checks for the newly scheduled Must-Haves}
+The five primary tasks are preserved for comparability. Two additional, independently scored diagnostic tasks test D2-US02 and US05 without changing the primary $15$-attempt denominator. They take place after T5 and before SUS. The same consent, room and fixture controls apply; if a feature is absent in the release candidate, record a release-readiness failure, not a participant failure.
+\begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.32}
+\caption{Additional synthetic scenario instructions and objective diagnostic oracles.}\label{tab:diagnostic}
+\begin{tabularx}{\linewidth}{@{}p{1.4cm}X X@{}}\toprule
+\textbf{Task} & \textbf{Participant instruction (fictional data)} & \textbf{Success and timing rule}\\\midrule
+T6 / EQ5 & With language and scope already selected, repeat the provided electricity preset offline. Switch to Plain Hindi, then return to English; check the draft. & At most two primary logging actions and 60 s for the repeat entry (language toggle measured separately). Quantity/unit/scope unchanged after toggle; no connection required.\\
+\rowcolor{RowGray}T7 / EQ6 & Preview a change to the fictional 168 kWh record using a 0.650 factor and INR 8 tariff; change tariff alone, then cancel. & 109.20 kg and INR 1344, user-supplied factor labelled; tariff changes cost only; cancel preserves saved data. Correctly distinguish assumption from measured result.\\\bottomrule
+\end{tabularx}\end{table}
+\textbf{Execution discipline.} Before participant arrival, the team dry-runs the candidate with an isolated synthetic store and records its build ID. Use an explicitly illustrative seed factor or test fixture; the inspected UI labels manual factor entry USER\_SUPPLIED, so the D7 build must provide a clearly identified illustrative fixture path for T1/T2. Standard task caps: T1 4 minutes, T2 3, T3 4, T4 3, T5 3; T6 4 and T7 5. At cap, log failure/partial as appropriate, offer a neutral close, and restore the known fixture for dependent tasks. No participant is blamed for a missing feature or prototype failure. For T5 the only household electricity record in the reset primary fixture is the T1 record: 98.40 kg CO$_2$e. If T1 fails, seed that exact record before T2/T5 and log the intervention; later tasks are scored as independent only on their own actions.
+\par\textbf{Diagnostic targets.} Three of three eligible participants should preserve draft data and interpret the factor correctly; T6 target is three of three within two actions/60 s. Report actual $n$ and individual timing, not population estimates. A failure of the core data-integrity or privacy rule triggers a fix independently of any SUS score.\par
+% END PDF PAGE 10 | FOLIO 6 | Diagnostic checks
+
+% ============================================================================
+% BEGIN PDF PAGE 11 | FOLIO 7 | Measures and thresholds
+% ============================================================================
+\ReportPageBreak
+\subsection{Measures, thresholds and analysis}
+Each task records \emph{independent success/partial/fail/not attempted}, critical errors, help requests and an explanation in the participant's own words; start/end timestamps are required for every attempted task and missing values are explicitly recorded. Participants answer the \emph{Single Ease Question} (SEQ, 1--7) after each task and the ten-item \emph{System Usability Scale} (SUS, 0--100 scored) after the session. A five-question debrief probes transparency, respect, descriptive feedback, confusion and expected features \cite{protocol}.
+
+\begin{table}[H]\centering\small
+\caption{Success criteria specified in D3, rather than measured outcomes.}\label{tab:thresholds}
+\begin{tabularx}{\textwidth}{@{}X >{\RaggedRight\arraybackslash}p{3.0cm}p{3.2cm}@{}}\toprule
+\textbf{Measure} & \textbf{Aspiration} & \textbf{Minimum acceptable}\\\midrule
+Unaided task completion & $\geq90\%$ & $\geq80\%$\\
+\rowcolor{RowGray}SUS score & $\geq80/100$ & $\geq70/100$\\
+Mean SEQ & $\geq5.5/7$ & $\geq5.0/7$\\
+\rowcolor{RowGray}T2 provenance comprehension & $3/3$ correct & $3/3$ for strong evidence\\
+T3 constraint recognition & $3/3$ correct & $3/3$ safety-critical check\\
+\rowcolor{RowGray}Critical application failures & 0 & 0\\\bottomrule
+\end{tabularx}\end{table}
+
+\begin{keybox}
+\textbf{SUS scoring.} For odd-numbered items subtract 1 from the chosen response; for even-numbered items subtract the response from 5. Multiply the sum of ten adjusted scores by 2.5. Report each participant's total and the group's distribution rather than representing a three-person convenience sample as population evidence.\end{keybox}
+
+The quantitative analysis specifies frequencies and descriptive statistics (with explicit $n/N$ denominators), task-level SEQ comparisons and SUS distribution. Qualitative observations will be grouped by affinity into six provisional analysis lenses: comprehension, provenance trust, constraint respect, scope boundaries, interaction friction and accessibility. These are \emph{initial coding lenses}, not themes discovered from participants. Each actual finding should link to an evaluation question, D1 need, D2 story, severity and proposed correction.
+% END PDF PAGE 11 | FOLIO 7 | Measures and thresholds
+
+% ============================================================================
+% BEGIN PDF PAGE 12 | FOLIO 8 | Small-sample decision rules
+% ============================================================================
+\ReportPageBreak
+\subsection{Small-sample decision rules and bias controls}
+\begin{insightbox}{The denominator is the design constraint}
+With $N=3$ and five primary tasks, the theoretical maximum is \textbf{15 task attempts}. The predeclared $\geq90\%$ completion aspiration means \textbf{at least 14/15} independently successful attempts (93.3\%); the $\geq80\%$ floor means \textbf{12/15} (80\%). For any single task, 2/3 is just 66.7\%; consequently an ``80\%'' comprehension threshold effectively requires \textbf{3/3} success. These are project-level decision triggers, \emph{not} statistically established benchmarks for a wider population.
+\end{insightbox}
+\begin{table}[H]\centering\footnotesize
+\caption{Operational outcome rules agreed before collecting data; all denominators will be published.}\label{tab:operational}
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{2.75cm}>{\RaggedRight\arraybackslash}p{3.1cm}>{\RaggedRight\arraybackslash}X@{}}\toprule
+\textbf{Outcome} & \textbf{Counting rule} & \textbf{Reporting and response}\\\midrule
+Independent\newline success & Reached all critical task checkpoints without instructional rescue & Tally for each task and pooled $x/15$ only if all three peers attempt all five primary tasks.\\
+\rowcolor{RowGray}Partial\newline completion & Goal reached only with help, or comprehension answer incomplete & Record separately; never count as unaided success.\\
+Wrong mental model & e.g. ``unavailable means zero'' or ``household divided by 3'' & Flag as a meaning-critical failure irrespective of aggregate SUS.\\
+\rowcolor{RowGray}Critical failure & Crash, unresolvable lockout, or protected-choice coercive advice & Target zero; immediate investigation and retest after remediation.\\
+Missing /\newline withdrawn & Task not attempted, response omitted, or session withdrawn & Show actual $n$ and eligible denominator. No silent imputation.\\\bottomrule
+\end{tabularx}\end{table}
+\textbf{Analysis sequence.} (1) Freeze the version and task fixtures; (2) assign P01--P03 and record attempted tasks; (3) tabulate independent successes, help, time, SEQ and task-specific explain-back answers; (4) score each SUS response using the 10-item odd/even algorithm and show individual totals, median and range; (5) group de-identified observations into the six pre-specified lenses but allow new themes; (6) rank fix candidates by \emph{criticality, repetition and remediation effort}; (7) trace every issue to a story, class/UI view and regression test. With three participants, prefer raw counts, individual values and qualitative explanations to p-values, confidence claims or normative comparisons.\par
+\textbf{Order and moderator effects.} T2 depends on the record created in T1; preserve T1 $\rightarrow$ T2 and the remaining fixed source-protocol order for replicability. Reset the scenario data before each session; use identical neutral prompts and scripted task wording; never explain the correct feature before its task; do not ask participants about their own nocturnal travel or safety needs. SUS is administered after the five primary and two diagnostic tasks and \emph{before} the debrief to reduce response priming. Pilot the script internally for timings only; an internal teammate is \textbf{not} an eligible evaluated participant.
+% END PDF PAGE 12 | FOLIO 8 | Small-sample decision rules
+
+% ============================================================================
+% BEGIN PDF PAGE 13 | FOLIO 9 | Analysis, consent and validity
+% ============================================================================
+\ReportPageBreak
+\subsection{Analysis pipeline, decision thresholds and remediation ownership}
+\begin{table}[H]\centering\footnotesize
+\caption{Analysis output specification: raw evidence to tracked changes (never predetermined findings).}\label{tab:evalpipeline}
+\begin{tabularx}{\linewidth}{@{}p{2.55cm}X >{\RaggedRight\arraybackslash}p{3.4cm}@{}}\toprule
+\textbf{Output} & \textbf{Procedure} & \textbf{Interpretation / safeguard}\\\midrule
+Per-task matrix & Rows T1--T5; columns P01--P03: S/P/F/NA, help, seconds, 1--7 SEQ, comprehension and error code. & Use $x/n$ counts, never claim population percentages.\\
+\rowcolor{RowGray}SUS sheet & Ten unchanged items; compute individual 0--100 scores; report median/range and missing items. & A small $n$ cannot prove a normative usability grade.\\
+Coded issue log & Inductively group quotations and behaviours; allow new themes beyond six starting lenses. & Record direct evidence, not imagined respondent motivations.\\
+\rowcolor{RowGray}Severity triage & Critical = unsafe advice, invalid zero, privacy boundary or data loss. Major = blocks common task. Minor = recoverable friction. & Critical issue overrides a satisfactory aggregate score.\\
+Fix register & Each issue receives ID, EQ/task, component, owner, severity, targeted sprint, regression test and retest status. & Planned fixes remain \emph{open} until observed passing evidence exists.\\\bottomrule
+\end{tabularx}\end{table}
+\textbf{Go/no-go rule.} The aspirational 14/15 independently successful attempts, 3/3 correct T2 and T3 interpretations, and zero critical faults are declared targets. If any critical integrity failure occurs, do not declare success even if median SUS exceeds 80. First repair the affected requirement and rerun the exact scenario as a regression test; any new external user-test session still requires a consenting eligible peer and an approved protocol.\par
+\textbf{Validity.} Three conveniently available computing students are not representative of Indian household users. They can reveal usability breakdowns in a controlled prototype; there is insufficient evidence for an 85\% discovery claim, confidence interval, saturation declaration or environmental-behaviour outcome. This limitation follows current guidance distinguishing qualitative defect discovery from quantitative population inference \cite{nnsmall}.
+
+\subsection{Consent, data protection and validity limits}
+\begin{cautionbox}{Ethical and interpretive safeguards}
+All scenarios are fictional: never request real bills, journeys, addresses, finances, health details or protected beliefs. Use P01--P03 codes, keep consent separate from observations and explain voluntary withdrawal. Store materials in restricted, university-approved locations for the approved period. \textbf{Keep identifiable data out of Git, AI services and shared code folders.} No audio/video without separate approval and consent.
+\end{cautionbox}
+\textbf{Validity boundary.} The participants can expose interface defects, not represent Indian households or prove population-level behaviour change. Confirm the protocol and ethics arrangements with the supervisor/module before recruitment.
+
+The self-contained, printable instrument pack in Appendix~\ref{app:kit} expands on the six repository draft instruments: information sheet, consent form, facilitator script, task cards, post-task questionnaire and observation sheet. These are documented as prepared drafts; \textbf{there are no D3 participant results} \cite{protocol}.
+% END PDF PAGE 13 | FOLIO 9 | Analysis, consent and validity
+
+% ============================================================================
+% BEGIN PDF PAGE 14 | FOLIO 10 | Architecture and dependencies
+% ============================================================================
+\ReportPageBreak
+\section{Technical Design and Architecture}\label{sec:architecture}\markboth{03 / TECHNICAL ARCHITECTURE}{}
+\subsection{Architecture and dependency discipline}
+\begingroup\small\setlength{\parskip}{.32em}
+The technical design adopts a \emph{headless-testable clean layered architecture}, inspired by ports-and-adapters principles, to isolate UI change from carbon and policy rules \cite{architecture}. Presentation code is confined to \texttt{in.carbon.ui}; domain records, estimation services, coaching logic and persistence live under \texttt{in.carbon.core}. The D2 design explicitly reserved a more detailed architecture for D3: P0--P6 presentation, shared interaction state, separate estimation/provenance and protection/consent services, plus a local evidence boundary. This report now fulfils that handover with three dedicated plates: the screen-to-code contract, a component architecture and a deployment/trust-boundary model. The original four-layer overview remains as a compact reading guide; the deeper models make ownership and verification explicit.
+
+% === INLINE PLATE: architecture_overview ===
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=.88cm,y=-.88cm,transform shape,scale=.95]
+\node[ustate,text width=13.6cm,fill=Navy,text=white,draw=Navy] (ui) at (0,0) {\textbf{Presentation / JavaFX}\\FootprintLensApp: inputs, views, interaction and feedback};
+\node[ustate,text width=5.6cm] (ws) at (-4.5,2.18) {\textbf{Application state}\\Workspace: record lifecycle and session choices};
+\node[ustate,text width=5.6cm] (cs) at (4.5,2.18) {\textbf{Pure rule services}\\CarbonService: estimation and aggregation};
+\node[ustate,text width=5.6cm] (ls) at (-4.5,4.36) {\textbf{Persistence adapter}\\LocalStore: versioned CSV};
+\node[ustate,text width=5.6cm] (ap) at (4.5,4.36) {\textbf{Policy engine}\\ActionPlanner: protected-choice guard};
+\node[ustate,text width=13.6cm,fill=RowGray] (domain) at (0,6.54) {\textbf{Domain values}\\Activity, Factor, Estimate, Scope, Category, ActionPlan};
+\draw[uedge] (ui.south -| ws.north) -- (ws.north);
+\draw[uedge] (ui.south -| cs.north) -- (cs.north);
+\draw[uedge] (ws)--node[ulabel,left]{save / load}(ls);
+\draw[udep] (ws.east) -- ++(.6,0) |- (ap.west);
+\draw[udep] (cs.east) -- ++(.55,0) |- (domain.east);
+\draw[udep] (ap.south) -- (domain.north -| ap.south);
+\draw[udep] (ls.south) -- (domain.north -| ls.south);
+\end{tikzpicture}
+\caption{Responsibility map: Workspace coordinates persistence, while pure utilities evaluate records. Arrows show principal uses, not a call sequence.}\label{fig:layered}
+\end{figure}
+% === END PLATE: architecture_overview ===
+
+\begin{keybox}\textbf{D2 architectural promise: explicitly discharged in D3.}\par
+D2 Figure ``Proposed system architecture (D3 handover)'' named five architectural responsibilities but intentionally deferred technical detail. Plates 00A--00C below now resolve that promise: \textbf{(1)} P0--P6 states are mapped to modules, \textbf{(2)} package dependencies show where state, calculations, advice and storage live, and \textbf{(3)} deployment marks the local trust boundary and build-time/runtime separation. The supplementary class, service, sequence and state models show how the system behaves at the method level. This is an \emph{intended architecture}; the proof obligations and remaining setup evidence are identified separately.
+\end{keybox}
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.13}
+\caption{Exact D2 handover responsibilities and the D3 design that answers them.}\label{tab:d2architecture}
+\begin{tabularx}{\linewidth}{@{}p{3.2cm}X >{\RaggedRight\arraybackslash}p{3.55cm}@{}}\toprule
+\textbf{D2 handover element} & \textbf{D3 owner and design contract} & \textbf{Verification / view}\\\midrule
+P0--P6 presentation & JavaFX \texttt{FootprintLensApp}; view changes preserve draft fields and label scope; no arithmetic in handlers. & Plate 00A; T1--T5, keyboard test\\
+\rowcolor{RowGray}Shared interaction state & \texttt{Workspace}, \texttt{Activity}, \texttt{Scope}; immutable recorded data; preserve a protected flag independently of value. & Plate 00B; CSV round-trip\\
+Estimation and provenance & \texttt{CarbonService}, \texttt{Factor}, \texttt{Estimate}; unit compatibility and explicitly unavailable values. & Plates 01A--02; T1/T2\\
+\rowcolor{RowGray}Protection and consent & \texttt{ActionPlanner}, \texttt{ActionPlan}, \texttt{Scope}; no protected-choice pressure or invented household share. & Plates 03A/03B; T3/T5\\
+Local data boundary & \texttt{LocalStore} and versioned CSV with recovery; absence of online telemetry or personal cloud account. & Plate 00C; file integrity tests\\\bottomrule
+\end{tabularx}\end{table}
+\endgroup
+% END PDF PAGE 14 | FOLIO 10 | Architecture and dependencies
+
+% ============================================================================
+% BEGIN PDF PAGE 15 | FOLIO 11 | D2-to-D3 architecture contract (landscape)
+% ============================================================================
+\begin{landscape}\thispagestyle{empty}% === INLINE PLATE: d2_contract_plate ===
+% Contract map of the ORIGINAL D2 P0-P6 states to D3 code and D7 observable tests.
+\noindent{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{Amber}SYSTEM ARCHITECTURE \ / \ 00A}\hfill{\sffamily\fontsize{9}{11}\selectfont\color{Slate}DESIGN-TO-CODE TRACEABILITY}\par
+\vspace{.1cm}{\sffamily\fontsize{21}{25}\selectfont\bfseries\color{Navy}Seven screens. One enforceable contract.}\par
+\vspace{.05cm}{\sffamily\small\color{Slate}The precise D2 P0--P6 design handover, translated to D3 components and the tests that make it falsifiable.}\par
+\vspace{.12cm}{\color{Amber}\hrule height 1.4pt}\vspace{.17cm}
+\begin{figure}[H]\centering
+\resizebox{.85\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,
+ main/.style={draw=Navy!70,fill=TealPale!38,line width=1.2pt,rounded corners=2pt,minimum width=7.8cm,minimum height=2.6cm,inner sep=8pt,align=left},
+ route/.style={draw=Navy!55,fill=Paper,line width=.9pt,rounded corners=2pt,minimum width=5.8cm,minimum height=3.3cm,inner sep=7pt,align=left},
+ dir/.style={draw=Teal,line width=1.45pt,-{Stealth[length=2.6mm]}},
+ opt/.style={draw=Teal,line width=1.15pt,-{Stealth[length=2.5mm]}},
+ txt/.style={font=\sffamily\fontsize{9}{11}\selectfont,text=Slate,fill=white,inner sep=2pt}]
+\node[main,anchor=north west] (p0) at (0,12.9) {\parbox{7.24cm}{\sffamily\footnotesize\textcolor{Amber}{\textbf{P0 / ENTRY \& BOUNDARY}}\par\vspace{.07cm}\bfseries\large\color{Navy}Select context\par\small Activity, scope and protected status\par\vspace{.09cm}\textcolor{Teal}{Activity / Category / Scope}}};
+\node[main,anchor=north west] (p1) at (8.68,12.9) {\parbox{7.24cm}{\sffamily\footnotesize\textcolor{Amber}{\textbf{P1 / INPUT}}\par\vspace{.07cm}\bfseries\large\color{Navy}Validate quantity\par\small Numeric quantity, compatible unit, edit\par\vspace{.09cm}\textcolor{Teal}{CarbonService + UI validation}}};
+\node[main,anchor=north west] (p2) at (17.36,12.9) {\parbox{7.24cm}{\sffamily\footnotesize\textcolor{Amber}{\textbf{P2 / EXPLANATION HUB}}\par\vspace{.07cm}\bfseries\large\color{Navy}Display result\par\small Computed or unavailable result\par\vspace{.09cm}\textcolor{Teal}{Estimate / Factor / provenance}}};
+\draw[dir] (p0.east) -- (p1.west);
+\draw[dir] (p1.east) -- (p2.west);
+
+\node[route,anchor=north west] (p3) at (0,7.75) {\parbox{5.26cm}{\sffamily\footnotesize\textcolor{Teal}{\textbf{P3 / PROVENANCE}}\par\vspace{.07cm}\bfseries\large\color{Navy}Audit the factor\par\small Source, year, geography, status, formula\par\vspace{.12cm}\textcolor{Amber}{D7 T2}}};
+\node[route,anchor=north west] (p4) at (6.56,7.75) {\parbox{5.26cm}{\sffamily\footnotesize\textcolor{Teal}{\textbf{P4 / ACTION GUARD}}\par\vspace{.07cm}\bfseries\large\color{Navy}Respect protection\par\small No coercive substitute for necessity\par\vspace{.12cm}\textcolor{Amber}{D7 T3}}};
+\node[route,anchor=north west] (p5) at (13.12,7.75) {\parbox{5.26cm}{\sffamily\footnotesize\textcolor{Teal}{\textbf{P5 / DESCRIPTIVE}}\par\vspace{.07cm}\bfseries\large\color{Navy}Record repair/reuse\par\small No invented avoided-emissions credit\par\vspace{.12cm}\textcolor{Amber}{D7 T4}}};
+\node[route,anchor=north west] (p6) at (19.68,7.75) {\parbox{5.26cm}{\sffamily\footnotesize\textcolor{Teal}{\textbf{P6 / COMMONS}}\par\vspace{.07cm}\bfseries\large\color{Navy}Keep scope honest\par\small Household total is not personal blame\par\vspace{.12cm}\textcolor{Amber}{D7 T5}}};
+% Unambiguous optional-route rail; no connections through boxes.
+\coordinate (junction) at (21.26,9.53);
+\draw[opt] (p2.south) -- (21.26,9.53) -- (2.92,9.53) -- (p3.north);
+\draw[opt] (junction) -- (9.48,9.53) -- (p4.north);
+\draw[opt] (junction) -- (16.04,9.53) -- (p5.north);
+\draw[opt] (junction) -- (22.60,9.53) -- (p6.north);
+\fill[Navy] (0,2.55) rectangle (25.48,3.33);
+\node[anchor=west,font=\sffamily\bfseries\fontsize{10}{12}\selectfont,text=white] at (.26,2.94) {INTEGRITY GATES};
+\node[anchor=west,font=\sffamily\fontsize{9.6}{11}\selectfont,text=white] at (4.08,2.94) {No fabricated factor\quad /\quad No punitive advice\quad /\quad No arbitrary household division};
+\node[anchor=west,font=\sffamily\fontsize{9.2}{12}\selectfont,text=Slate] at (.05,1.96) {Back / edit returns preserve draft context. D2 never claimed these behaviours were implemented. D3 formalises the owners and verification oracles; D7 must test whether peers understand them.};
+\end{tikzpicture}}
+\caption{D2 P0--P6 interaction contract and its D3 ownership. P2 branches to independent review, action, descriptive and communal paths. T1 assesses P0--P2; T2--T5 exercise the optional routes.}\label{fig:d2contract}
+\end{figure}
+\par\vspace{.05cm}\hfill{\sffamily\fontsize{8}{10}\selectfont\color{Slate}FOOTPRINT LENS\quad\textcolor{Amber}{/}\quad\thepage}\par
+
+% === END PLATE: d2_contract_plate ===
+\end{landscape}
+% END PDF PAGE 15 | FOLIO 11 | D2-to-D3 architecture contract (landscape)
+
+% ============================================================================
+% BEGIN PDF PAGE 16 | FOLIO 12 | Package dependencies (landscape)
+% ============================================================================
+\begin{landscape}\thispagestyle{empty}% === INLINE PLATE: system_component_plate ===
+% UML COMPONENT MODEL — Proposed D3 architecture grounded in D2 handover and D3 architecture.md.
+\noindent{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{Amber}SYSTEM ARCHITECTURE \ / \ 00B}\hfill{\sffamily\fontsize{9}{11}\selectfont\color{Slate}PACKAGE DEPENDENCIES \textbullet\ EXECUTABLE RESPONSIBILITIES}\par
+\vspace{.10cm}
+{\sffamily\fontsize{21}{25}\selectfont\bfseries\color{Navy}From the D2 promise to software boundaries}\par
+\vspace{.04cm}{\sffamily\small\color{Slate}The architecture D2 reserved for D3: presentation, shared workflow state, estimation/provenance, protection/consent and local storage.}\par
+\vspace{.12cm}{\color{Amber}\hrule height 1.4pt}\vspace{.16cm}
+\begin{figure}[H]\centering
+\resizebox{.965\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=-1cm]
+\path[use as bounding box] (0,0) rectangle (24.5,11.45);
+\draw[ugroup] (.2,.3) rectangle (24.3,2.5);
+\node[font=\sffamily\bfseries\small,text=Teal,anchor=west] at (.5,.65) {PRESENTATION PACKAGE / in.carbon.ui};
+\node[ustate,fill=white,text width=12.5cm] (ui) at (12.25,1.55) {\textbf{FootprintLensApp}\\P0--P6 responsibilities: input, inspection, result and feedback};
+\draw[ugroup] (.2,3.05) rectangle (24.3,9.35);
+\node[font=\sffamily\bfseries\small,text=Teal,anchor=west] at (.5,3.4) {HEADLESS CORE PACKAGE / in.carbon.core};
+\node[ustate,fill=white,text width=6.3cm] (ws) at (5,4.5) {\textbf{Workspace}\\Record collection; save/load; session choices};
+\node[ustate,fill=white,text width=6.3cm] (cs) at (19.5,4.5) {\textbf{CarbonService}\\Estimate, compare and metric-partitioned totals};
+\node[ustate,fill=white,text width=6.3cm] (ls) at (5,7.0) {\textbf{LocalStore}\\CSV encoding and decoding; file replacement};
+\node[ustate,fill=white,text width=6.3cm] (ap) at (19.5,7.0) {\textbf{ActionPlanner}\\Deterministic suggestions; protection first};
+\node[ustate,fill=white,text width=10.3cm] (dm) at (12.25,8.65) {\textbf{Domain records and enumerations}\\Activity, Factor, Estimate, ActionPlan, Category, Scope, FactorStatus};
+\draw[udep] (ui.south west) -- ++(0,.42) -| (ws.north);
+\draw[udep] (ui.south east) -- ++(0,.42) -| (cs.north);
+\draw[udep] (ws.south) -- node[ulabel,left]{save/load}(ls.north);
+\draw[udep] (ws.east) -- ++(1.0,0) |- node[ulabel,pos=.75,above]{suggestion} (ap.west);
+\draw[udep] (ls.east) -- ++(.50,0) |- (dm.west);
+\draw[udep] (cs.east) -- ++(.45,0) |- (dm.east);
+\draw[udep] (ap.south) -- ++(0,.6) -| (dm.north east);
+\node[ustate,fill=AmberPale,draw=Amber,text width=6.3cm] (csv) at (5,10.55) {\textbf{Local artifact} / records.csv};
+\draw[uedge] (ls.west) -- ++(-.65,0) |- node[ulabel,pos=.25,left]{local I/O} (csv.west);
+\node[ulegend,text width=13cm,anchor=west] at (9.2,10.55) {Dependency arrows show responsibility, not chronological calls. No JavaFX imports in the core; no raw CSV access from the UI. See the class model for exact associations and proposed extensions.};
+\end{tikzpicture}}
+\caption{Package-level dependency architecture, corrected by inspecting the repository source. The package boundary is not an invented component interface.}\label{fig:systemcomponents}
+\end{figure}
+
+
+% === END PLATE: system_component_plate ===
+\end{landscape}
+% END PDF PAGE 16 | FOLIO 12 | Package dependencies (landscape)
+
+% ============================================================================
+% BEGIN PDF PAGE 17 | FOLIO 13 | Deployment (landscape)
+% ============================================================================
+\begin{landscape}\thispagestyle{empty}% === INLINE PLATE: deployment_plate ===
+% UML DEPLOYMENT — offline single-workstation architecture. No invented network service.
+\noindent{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{Amber}SYSTEM ARCHITECTURE \ / \ 00C}\hfill{\sffamily\fontsize{9}{11}\selectfont\color{Slate}UML DEPLOYMENT \textbullet\ TRUST BOUNDARY}\par
+\vspace{.1cm}{\sffamily\fontsize{21}{25}\selectfont\bfseries\color{Navy}A deliberately local execution boundary}\par
+\vspace{.05cm}{\sffamily\small\color{Slate}Development/build artefacts, JavaFX runtime and user-owned files have distinct lifecycles. No cloud dependency is assumed.}\par
+\vspace{.12cm}{\color{Amber}\hrule height 1.4pt}\vspace{.17cm}
+\begin{figure}[H]\centering
+\resizebox{.96\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,
+ host/.style={draw=Navy!70,fill=Paper,line width=1.5pt,rounded corners=2pt},
+ artifact/.style={draw=Teal!80,fill=white,rounded corners=2pt,line width=.85pt,align=left,inner sep=6pt},
+ tr/.style={draw=Navy,line width=1.1pt,-{Stealth[length=2.6mm]}},
+ ref/.style={draw=Teal,densely dashed,line width=1.2pt,-{Latex[open,length=2.7mm]}},
+ meta/.style={font=\sffamily\fontsize{9}{11}\selectfont,text=Slate}]
+\node[host,minimum width=6.65cm,minimum height=10.25cm,anchor=north west] (dev) at (0,13.55) {};
+\node[anchor=north west,font=\sffamily\bfseries\fontsize{12}{15}\selectfont,text=Navy] at (.28,13.24) {$\ll$device$\gg$ Developer workstation};
+\node[anchor=north west,font=\sffamily\small,text=Slate] at (.29,12.70) {Build-time tools; not a server};
+\node[artifact,minimum width=5.76cm,anchor=north west] (mvn) at (.42,11.84) {\parbox{5.2cm}{\sffamily\footnotesize\textcolor{Teal}{$\ll$executionEnvironment$\gg$}\par\bfseries\color{Navy}JDK 21 / Maven 3.9+\par\color{Slate}Pinned build configuration}};
+\node[artifact,minimum width=5.76cm,anchor=north west] (pom) at (.42,9.38) {\parbox{5.2cm}{\sffamily\footnotesize\textcolor{Teal}{$\ll$artifact$\gg$}\par\bfseries\color{Navy}pom.xml / tests\par\color{Slate}JUnit / clean verify checks}};
+\node[artifact,minimum width=5.76cm,anchor=north west] (repo) at (.42,6.91) {\parbox{5.2cm}{\sffamily\footnotesize\textcolor{Teal}{$\ll$repository$\gg$}\par\bfseries\color{Navy}Working Git repository\par\color{Slate}D3 tag verified on GitLab}};
+\node[host,minimum width=17.85cm,minimum height=10.25cm,anchor=north west] (runtime) at (7.52,13.55) {};
+\node[anchor=north west,font=\sffamily\bfseries\fontsize{12}{15}\selectfont,text=Navy] at (7.83,13.24) {$\ll$device$\gg$ Local desktop / controlled lab workstation};
+\node[anchor=north west,font=\sffamily\small,text=Slate] at (7.85,12.70) {Windows or compatible JavaFX host; offline-capable runtime};
+\node[host,minimum width=9.2cm,minimum height=6.1cm,anchor=north west,fill=TealPale!35] (jvm) at (8.05,11.90) {};
+\node[anchor=north west,font=\sffamily\bfseries\fontsize{10.5}{12}\selectfont,text=Navy] at (8.31,11.59) {$\ll$executionEnvironment$\gg$ Java 21 runtime};
+\node[artifact,minimum width=8.25cm,anchor=north west] (app) at (8.52,10.75) {\parbox{7.75cm}{\sffamily\footnotesize\textcolor{Teal}{$\ll$artifact$\gg$}\par\bfseries\color{Navy}JavaFX presentation\par\color{Slate}P0--P6 view and controller state}};
+\node[artifact,minimum width=8.25cm,anchor=north west] (core) at (8.52,8.34) {\parbox{7.75cm}{\sffamily\footnotesize\textcolor{Teal}{$\ll$artifact$\gg$}\par\bfseries\color{Navy}in.carbon.core\par\color{Slate}CarbonService / ActionPlanner / LocalStore}};
+\node[host,minimum width=7.18cm,minimum height=6.1cm,anchor=north west,fill=AmberPale!35] (fs) at (17.58,11.9) {};
+\node[anchor=north west,font=\sffamily\bfseries\fontsize{10.2}{12}\selectfont,text=Navy] at (17.86,11.58) {Local filesystem boundary};
+\node[artifact,minimum width=6.28cm,anchor=north west] (csv) at (18.02,10.65) {\parbox{5.82cm}{\sffamily\footnotesize\textcolor{Teal}{$\ll$artifact$\gg$}\par\bfseries\color{Navy}records.csv\par\color{Slate}Version / header validated}};
+\node[artifact,minimum width=6.28cm,anchor=north west] (tmp) at (18.02,8.22) {\parbox{5.82cm}{\sffamily\footnotesize\textcolor{Teal}{$\ll$artefact$\gg$}\par\bfseries\color{Navy}Temp / recovery files\par\color{Slate}Atomic-write staging; backup planned}};
+\draw[tr] (mvn.east) -- node[meta,above]{build / package} ([yshift=1cm]jvm.west);
+\draw[ref] (app.south) -- node[meta,right]{calls} (core.north);
+\draw[tr] (core.east) -- node[meta,above]{local save / load} (csv.west);
+\draw[ref] (tmp.north) -- node[meta,right]{replace} (csv.south);
+\node[anchor=west,font=\sffamily\bfseries\fontsize{11}{13}\selectfont,text=Navy] at (.2,2.45) {PRIVACY INVARIANT};
+\node[anchor=west,font=\sffamily\fontsize{9.5}{12}\selectfont,text=Slate] at (4.1,2.45) {No server, remote API, cloud profile, telemetry or live bank integration is required for the proposed application.};
+\node[anchor=west,font=\sffamily\fontsize{8.7}{11}\selectfont,text=Slate] at (.2,1.89) {Deployment model shows the intended runtime boundary. Section~\ref{sec:setup} records the checked GitLab tag and build.};
+\end{tikzpicture}}
+\caption{UML deployment view and trust boundaries: Maven build tools, offline Java execution and user-owned CSV persistence. Build and infrastructure verification remain distinct from modelled deployment.}\label{fig:systemdeploy}
+\end{figure}
+\par\vspace{.05cm}\hfill{\sffamily\fontsize{8}{10}\selectfont\color{Slate}FOOTPRINT LENS\quad\textcolor{Amber}{/}\quad\thepage}\par
+
+% === END PLATE: deployment_plate ===
+\end{landscape}
+% END PDF PAGE 17 | FOLIO 13 | Deployment (landscape)
+
+% ============================================================================
+% BEGIN PDF PAGE 18 | FOLIO 14 | Integration and runtime ownership
+% ============================================================================
+\subsection{Architectural integration decisions and runtime ownership}
+The system is a \emph{local desktop application}, not a web microservice. The UI receives validated form inputs and renders a view model; \texttt{CarbonService} evaluates records without owning workflow state while \texttt{Factor} and \texttt{Estimate} preserve the evidence boundary. \texttt{ActionPlanner} evaluates protected-choice eligibility independently of the displayed physical estimate. \texttt{Workspace} holds the session's activity records; \texttt{LocalStore} translates the collection into validated, versioned local files. These concrete classes are documented in the D3 sources and were inspected in the accessible repository main branch \cite{codeaudit}. No speculative \texttt{IFactorProvider} or \texttt{Repository} interfaces are claimed to exist. The D2 consent boundary, Plain Hindi, offline presets and live assumption edits are not established by those classes. The proposed extension contract in Section~\ref{sec:extensions} gives each an owner, data boundary and acceptance witness; the revised sprint plan schedules the Must-Haves rather than claiming that the features already exist.
+\begin{table}[H]\centering\footnotesize
+\caption{Non-happy-path contract between components; negative paths are architectural requirements.}\label{tab:architectural-negatives}
+\begin{tabularx}{\linewidth}{@{}p{3.05cm}p{3.2cm}X@{}}\toprule
+\textbf{Trigger} & \textbf{Owning boundary} & \textbf{Required response and test witness}\\\midrule
+Blank, negative or wrong-unit input & JavaFX form + domain validation & Reject and explain without wiping previous valid selections; field-level correction; negative-input test.\\
+\rowcolor{RowGray}No supported factor & CarbonService / Factor / Estimate & \texttt{Estimate.unavailable}, with a reason; never numeric zero or false verification; unit test and T2.\\
+Protected travel & Activity / ActionPlanner & Preserve the estimate and protected state but suppress coercive substitution; policy test and T3.\\
+\rowcolor{RowGray}Shared utility & Scope / Workspace aggregation & Keep household total communal; never invent per-person share; aggregation test and T5.\\
+CSV write/parse failure & LocalStore adapter & Preserve prior valid data, surface a recoverable message, do not falsely confirm saving; fault-injection/restart test.\\\bottomrule
+\end{tabularx}\end{table}
+
+\begin{table}[H]\centering\footnotesize
+\caption{Layer responsibilities and enforcement boundaries.}\label{tab:layers}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+\textbf{Layer} & \textbf{Owns} & \textbf{Must avoid}\\\midrule
+Presentation & Controls, rendering, accessible UI, formatted output & Carbon arithmetic and raw persistence\\
+\rowcolor{RowGray}Application service & Estimation and deterministic policy workflows & JavaFX imports and GUI dependencies\\
+Domain model & Immutable values, unit checks, scope rules & File I/O and presentation formatting\\
+\rowcolor{RowGray}Persistence & CSV schema, header checks, write/read recovery & Exposing raw I/O implementation to views\\\bottomrule
+\end{tabularx}\end{table}
+% END PDF PAGE 18 | FOLIO 14 | Integration and runtime ownership
+
+% ============================================================================
+% BEGIN PDF PAGE 19 | FOLIO 15 | Domain and boundary states
+% ============================================================================
+\ReportPageBreak
+\subsection{Domain model: explicit evidence and boundary states}
+\textbf{Activity} stores an identifier, category, quantity, scope, protection flag, optional factor, note and date. The category owns the unit; there is no independent unit field. \textbf{Factor} carries rate, denominator, metric, provenance and boundary. \textbf{Estimate} has a nullable numeric value and metric, and an explanation; availability is derived. \textbf{ActionPlan} holds an activity ID, title and explanation. The inspected repository has three factor statuses; an absent factor produces an unavailable estimate, not a fourth status. The D3 architecture document's broader intended model is reconciled with the later source snapshot in Table~\ref{tab:source-delta} \cite{architecture,codeaudit}.
+
+\begin{insightbox}{Three non-negotiable domain invariants}
+\textbf{(i)} Unknown/unsupported factor $\neq$ zero emission. \textbf{(ii)} \texttt{protectedChoice=true} suppresses coercive or punitive alternatives without changing the physical estimate. \textbf{(iii)} Household totals are not divided among residents without a justified attribution mechanism. These are both software rules and evaluation questions.\end{insightbox}
+\begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.32}
+\caption{Evidence status as an enforceable domain rule, not only a UI badge.}\label{tab:factorcontract}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.1cm}X@{}}\toprule
+\textbf{Factor status} & \textbf{Compute?} & \textbf{Display and audit obligation}\\\midrule
+VERIFIED & Yes & Expose source, time period, geography, unit and citation.\\
+\rowcolor{RowGray}ILLUSTRATIVE & Yes, with caveat & Label as a model assumption, never a measured government value.\\
+USER\_SUPPLIED & Conditional & Preserve user attribution, unit checks and uncertainty.\\
+\rowcolor{RowGray}Absent factor & No & Explain why no numeric result is returned; never silently substitute zero.\\\bottomrule
+\end{tabularx}\end{table}
+% END PDF PAGE 19 | FOLIO 15 | Domain and boundary states
+
+% ============================================================================
+% BEGIN PDF PAGE 20 | FOLIO 16 | Source conformance and UML guide
+% ============================================================================
+\ReportPageBreak
+\subsection{Source conformance and chronological boundary}
+\begin{table}[H]\centering\footnotesize
+\caption{Design-to-code reconciliation from the accessible main branch, inspected 24 November 2026.}\label{tab:source-delta}
+\begin{tabularx}{\linewidth}{@{}p{3.1cm}X X@{}}\toprule
+\textbf{Concern} & \textbf{D3 documentation} & \textbf{Inspected Java source / resulting design decision}\\\midrule
+Workflow ownership & Service described as an orchestrator. & Workspace owns the store and record list; static CarbonService performs pure calculations.\\
+\rowcolor{RowGray}Factor availability & Four statuses and broad numeric categories. & Three statuses; null factor means unavailable. Numeric path currently electricity only. Extend by explicit compatible-factor validation, not silent assumptions.\\
+Category names & CIRCULAR and one inconsistent FUEL label. & Use REPAIR\_REUSE; seven declared categories; no FUEL in the inspected enum.\\
+\rowcolor{RowGray}Action outcomes & Choose, Defer and Not feasible in the D2 interaction. & Workspace has choose/dismiss, both session-only. A distinct deferred outcome remains a proposed UI/state extension.\\
+Storage integrity & Atomic writes and recovery. & Temporary file and atomic-move attempt; non-atomic fallback exists. Workspace rolls back failed add on IOException. Backup/recovery guarantees require tests and design work.\\\bottomrule
+\end{tabularx}\end{table}
+\begin{keybox}\textbf{What this audit establishes.} Public source signatures and control flow were read, not executed. The current repository contains later increments, so this evidence is a compatibility check, not historical proof of the D3 implementation. The proposed plan below is a revision for team approval; it must not be represented as an already agreed sprint backlog.\end{keybox}
+
+\subsection{Architecture plates: class relationships and interaction sequence}
+The UML atlas separates inspected Java domain types (01A), service and adapter responsibilities (01B), and a guarded recording sequence (02). Three distinct behavioural plates (03A--03C) then address the recording lifecycle, factor/evidence resolution, and the P4 action decision (including Choose, Defer and Not feasible). Separating these views preserves legibility while showing attributes, operations, multiplicities, decision guards and exceptional paths; notation follows the OMG UML 2.5.1 specification \cite{umlspec}. Plates 01A--02 describe the later inspected source structure and control flow; plates 03A--03C specify the intended high-fidelity workflow, explicitly identifying design extensions. Static inspection is not build/test execution and does not establish that this code existed at the D3 deadline.
+% END PDF PAGE 20 | FOLIO 16 | Source conformance and UML guide
+
+% ============================================================================
+% BEGIN PDF PAGE 21 | FOLIO 17 | Domain class model (landscape)
+% ============================================================================
+\begin{landscape}
+\thispagestyle{empty}
+% === INLINE PLATE: domain_plate ===
+% A fixed-height, non-floating landscape plate.
+\begingroup
+\setlength{\parskip}{0pt}
+\noindent{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{Amber}ARCHITECTURE ATLAS / 01A}\hfill{\sffamily\fontsize{9}{11}\selectfont\color{Slate}FOOTPRINT LENS\quad /\quad D3}\par
+\vspace{0.12cm}
+{\sffamily\fontsize{23}{26}\selectfont\bfseries\color{Navy}Domain class model}\par
+\vspace{0.10cm}
+{\sffamily\small\color{Slate}Static source inspection of later repository main. Not evidence of historical D3 execution.}\par
+\vspace{0.18cm}{\color{Amber}\hrule height 1.3pt}\par
+\vspace{0.18cm}
+\centering
+\noindent\resizebox{0.965\linewidth}{!}{%
+% TikZ drawing for this landscape page.
+\begin{tikzpicture}[x=1cm,y=-1cm,line join=round,line cap=round]
+\path[use as bounding box] (0,0) rectangle (24.6,11.5);
+\draw[umlbox] (0.15,0.25) rectangle (5.15,3.88);
+\fill[Teal!10] (0.15,0.25) rectangle (5.15,1.19);
+\draw[Navy,line width=.65pt] (0.15,1.19) -- (5.15,1.19);
+\node[font=\sffamily\fontsize{8.8}{10}\selectfont,text=Slate] at (2.65,0.48) {\guillemotleft{}enumeration\guillemotright{}};
+\node[font=\sffamily\bfseries\fontsize{13}{15}\selectfont,text=Navy] at (2.65,0.89) {Category};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.33999999999999997,1.47) {ELECTRICITY};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.33999999999999997,1.8199999999999998) {TRAVEL, WATER, FOOD};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.33999999999999997,2.17) {PACKAGING, WASTE};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.33999999999999997,2.5199999999999996) {REPAIR\_REUSE};
+\draw[Navy,line width=.5pt] (0.15,2.8899999999999997)--(5.15,2.8899999999999997);
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.33999999999999997,3.1599999999999997) {+ label(): String};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.33999999999999997,3.51) {+ unit(): String};
+\node[inner sep=0pt,outer sep=0pt,minimum width=5.0cm,minimum height=3.63cm] (category) at (2.65,2.065) {};
+\draw[umlbox] (8.05,0.25) rectangle (15.700000000000001,5.279999999999999);
+\fill[Teal!10] (8.05,0.25) rectangle (15.700000000000001,1.19);
+\draw[Navy,line width=.65pt] (8.05,1.19) -- (15.700000000000001,1.19);
+\node[font=\sffamily\fontsize{8.8}{10}\selectfont,text=Slate] at (11.875,0.48) {\guillemotleft{}record\guillemotright{}};
+\node[font=\sffamily\bfseries\fontsize{13}{15}\selectfont,text=Navy] at (11.875,0.89) {Activity};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (8.24,1.47) {- id: String};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (8.24,1.8199999999999998) {- category: Category};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (8.24,2.17) {- quantity: BigDecimal};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (8.24,2.5199999999999996) {- scope: Scope};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (8.24,2.87) {- protectedChoice: boolean};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (8.24,3.2199999999999998) {- factor: Factor [0..1]};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (8.24,3.5699999999999994) {- note: String};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (8.24,3.92) {- recordedOn: LocalDate};
+\draw[Navy,line width=.5pt] (8.05,4.289999999999999)--(15.700000000000001,4.289999999999999);
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (8.24,4.559999999999999) {+ estimate(): Estimate};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (8.24,4.909999999999998) {+ displayName(): String};
+\node[inner sep=0pt,outer sep=0pt,minimum width=7.65cm,minimum height=5.029999999999999cm] (activity) at (11.875,2.7649999999999997) {};
+\draw[umlbox] (18.1,0.25) rectangle (24.400000000000002,4.929999999999999);
+\fill[Teal!10] (18.1,0.25) rectangle (24.400000000000002,1.19);
+\draw[Navy,line width=.65pt] (18.1,1.19) -- (24.400000000000002,1.19);
+\node[font=\sffamily\fontsize{8.8}{10}\selectfont,text=Slate] at (21.25,0.48) {\guillemotleft{}record\guillemotright{}};
+\node[font=\sffamily\bfseries\fontsize{13}{15}\selectfont,text=Navy] at (21.25,0.89) {Factor};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (18.290000000000003,1.47) {- value: BigDecimal};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (18.290000000000003,1.8199999999999998) {- denominatorUnit: String};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (18.290000000000003,2.17) {- metric: String};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (18.290000000000003,2.5199999999999996) {- source: String};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (18.290000000000003,2.87) {- year: String};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (18.290000000000003,3.2199999999999998) {- geography: String};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (18.290000000000003,3.5699999999999994) {- boundary: String};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (18.290000000000003,3.92) {- status: FactorStatus};
+\draw[Navy,line width=.5pt] (18.1,4.289999999999999)--(24.400000000000002,4.289999999999999);
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (18.290000000000003,4.559999999999999) {+ summary(): String};
+\node[inner sep=0pt,outer sep=0pt,minimum width=6.3cm,minimum height=4.679999999999999cm] (factor) at (21.25,2.5899999999999994) {};
+\draw[umlbox] (0.15,5.25) rectangle (5.15,7.83);
+\fill[Teal!10] (0.15,5.25) rectangle (5.15,6.1899999999999995);
+\draw[Navy,line width=.65pt] (0.15,6.1899999999999995) -- (5.15,6.1899999999999995);
+\node[font=\sffamily\fontsize{8.8}{10}\selectfont,text=Slate] at (2.65,5.48) {\guillemotleft{}enumeration\guillemotright{}};
+\node[font=\sffamily\bfseries\fontsize{13}{15}\selectfont,text=Navy] at (2.65,5.89) {Scope};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.33999999999999997,6.47) {PERSONAL};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.33999999999999997,6.819999999999999) {HOUSEHOLD};
+\draw[Navy,line width=.5pt] (0.15,7.1899999999999995)--(5.15,7.1899999999999995);
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.33999999999999997,7.459999999999999) {+ label(): String};
+\node[inner sep=0pt,outer sep=0pt,minimum width=5cm,minimum height=2.58cm] (scope) at (2.65,6.54) {};
+\draw[umlbox] (8.05,6.65) rectangle (15.700000000000001,10.63);
+\fill[Teal!10] (8.05,6.65) rectangle (15.700000000000001,7.59);
+\draw[Navy,line width=.65pt] (8.05,7.59) -- (15.700000000000001,7.59);
+\node[font=\sffamily\fontsize{8.8}{10}\selectfont,text=Slate] at (11.875,6.880000000000001) {\guillemotleft{}record\guillemotright{}};
+\node[font=\sffamily\bfseries\fontsize{13}{15}\selectfont,text=Navy] at (11.875,7.29) {Estimate};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (8.24,7.87) {- value: BigDecimal [0..1]};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (8.24,8.22) {- metric: String [0..1]};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (8.24,8.57) {- explanation: String};
+\draw[Navy,line width=.5pt] (8.05,8.94)--(15.700000000000001,8.94);
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (8.24,9.209999999999999) {+ available(): boolean};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (8.24,9.559999999999999) {+ display(): String};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (8.24,9.909999999999998) {+ numeric(value, metric, text): Estimate};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (8.24,10.259999999999998) {+ unavailable(explanation): Estimate};
+\node[inner sep=0pt,outer sep=0pt,minimum width=7.65cm,minimum height=3.98cm] (estimate) at (11.875,8.64) {};
+\draw[umlbox] (18.1,6.65) rectangle (24.400000000000002,9.58);
+\fill[Teal!10] (18.1,6.65) rectangle (24.400000000000002,7.59);
+\draw[Navy,line width=.65pt] (18.1,7.59) -- (24.400000000000002,7.59);
+\node[font=\sffamily\fontsize{8.8}{10}\selectfont,text=Slate] at (21.25,6.880000000000001) {\guillemotleft{}enumeration\guillemotright{}};
+\node[font=\sffamily\bfseries\fontsize{13}{15}\selectfont,text=Navy] at (21.25,7.29) {FactorStatus};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (18.290000000000003,7.87) {VERIFIED};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (18.290000000000003,8.22) {ILLUSTRATIVE};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (18.290000000000003,8.57) {USER\_SUPPLIED};
+\draw[Navy,line width=.5pt] (18.1,8.94)--(24.400000000000002,8.94);
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (18.290000000000003,9.209999999999999) {+ label(): String};
+\node[inner sep=0pt,outer sep=0pt,minimum width=6.3cm,minimum height=2.9299999999999997cm] (status) at (21.25,8.115) {};
+
+\draw[Navy,line width=.8pt] (activity.west) -- ++(-1.2,0) |- (category.east) node[ulabel,pos=.93,above]{1};
+\node[ulabel,anchor=east] at (7.85,2.93) {0..*};
+\draw[Navy,line width=.8pt] ([yshift=-.7cm]activity.west) -- ++(-1.0,0) |- (scope.east) node[ulabel,pos=.93,above]{1};
+\node[ulabel,anchor=east] at (7.85,3.77) {0..*};
+\draw[Navy,line width=.8pt] (15.7,2.8) -- (18.1,2.8) node[ulabel,pos=.12,above]{0..*} node[ulabel,pos=.87,above]{0..1} node[ulabel,midway,below]{factor};
+\draw[Navy,line width=.8pt] (factor.south) -- (status.north) node[ulabel,pos=.15,right]{0..*} node[ulabel,pos=.85,right]{1};
+\draw[udep] (activity.south) -- (estimate.north) node[ulabel,midway,right]{\guillemotleft{}derive\guillemotright{}};
+\node[ulegend,text width=4.8cm,anchor=north west] at (.15,8.2) {\textbf{Multiplicity}\par Each activity has one category and scope; a factor is optional. Estimate is computed, not owned or stored.};
+\node[ulegend,text width=6.0cm,anchor=north west] at (18.15,9.82) {\textbf{Constraint:} numeric factor is positive, kWh-only in inspected code; absence is not a FactorStatus value.};
+\end{tikzpicture}
+}\par
+\vspace{0.14cm}
+\captionsetup{type=figure,justification=centering}
+\captionof{figure}{UML class model: domain records, enumerations, operations, typed associations and multiplicities.}\label{fig:classes}
+
+\vspace{.33cm}\noindent{\color{RuleGray}\hrule height 0.55pt}\par\vspace{.20cm}
+\noindent
+\hbox to \linewidth{
+\hspace{0pt}\begin{minipage}[t]{.31\linewidth}
+{\sffamily\bfseries\footnotesize\color{Teal}01 / EVIDENCE}\par\vspace{.07cm}
+{\sffamily\small\color{Slate}An absent factor yields an unavailable Estimate with a reason, never numeric zero.}\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}
+{\sffamily\bfseries\footnotesize\color{Teal}02 / SCOPE}\par\vspace{.07cm}
+{\sffamily\small\color{Slate}Personal and household activity scopes remain distinct.}\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}
+{\sffamily\bfseries\footnotesize\color{Teal}03 / MUTABILITY}\par\vspace{.07cm}
+{\sffamily\small\color{Slate}Activity and Factor are records; Workspace is a mutable aggregate.}\end{minipage}\hspace{0pt}}
+\endgroup
+
+% === END PLATE: domain_plate ===
+
+\end{landscape}
+% END PDF PAGE 21 | FOLIO 17 | Domain class model (landscape)
+
+% ============================================================================
+% BEGIN PDF PAGE 22 | FOLIO 18 | Service class model (landscape)
+% ============================================================================
+\begin{landscape}
+\thispagestyle{empty}
+% === INLINE PLATE: service_plate ===
+% A fixed-height, non-floating landscape plate.
+\begingroup
+\setlength{\parskip}{0pt}
+\noindent{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{Amber}ARCHITECTURE ATLAS / 01B}\hfill{\sffamily\fontsize{9}{11}\selectfont\color{Slate}FOOTPRINT LENS\quad /\quad D3}\par
+\vspace{0.12cm}
+{\sffamily\fontsize{23}{26}\selectfont\bfseries\color{Navy}Service and dependency architecture}\par
+\vspace{0.10cm}
+{\sffamily\small\color{Slate}Static source inspection of later repository main. Not evidence of historical D3 execution.}\par
+\vspace{0.18cm}{\color{Amber}\hrule height 1.3pt}\par
+\vspace{0.18cm}
+\centering
+\noindent\resizebox{0.965\linewidth}{!}{%
+% TikZ drawing for this landscape page.
+\begin{tikzpicture}[x=1cm,y=-1cm,line join=round,line cap=round]
+\path[use as bounding box] (0,0) rectangle (24.6,11.4);
+\draw[umlbox] (0.2,0.35) rectangle (7.3500000000000005,3.28);
+\fill[Teal!10] (0.2,0.35) rectangle (7.3500000000000005,1.29);
+\draw[Navy,line width=.65pt] (0.2,1.29) -- (7.3500000000000005,1.29);
+\node[font=\sffamily\fontsize{8.8}{10}\selectfont,text=Slate] at (3.7750000000000004,0.58) {\guillemotleft{}JavaFX controller/view\guillemotright{}};
+\node[font=\sffamily\bfseries\fontsize{13}{15}\selectfont,text=Navy] at (3.7750000000000004,0.99) {FootprintLensApp};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.39,1.57) {- workspace: Workspace};
+\draw[Navy,line width=.5pt] (0.2,1.94)--(7.3500000000000005,1.94);
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.39,2.21) {- saveActivity()};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.39,2.56) {- changeAction(output, choose)};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.39,2.91) {- refreshOverview()};
+\node[inner sep=0pt,outer sep=0pt,minimum width=7.15cm,minimum height=2.9299999999999997cm] (ui) at (3.7750000000000004,1.815) {};
+\draw[umlbox] (9,0.35) rectangle (17.35,5.029999999999999);
+\fill[Teal!10] (9,0.35) rectangle (17.35,1.29);
+\draw[Navy,line width=.65pt] (9,1.29) -- (17.35,1.29);
+\node[font=\sffamily\fontsize{8.8}{10}\selectfont,text=Slate] at (13.175,0.58) {\guillemotleft{}application state\guillemotright{}};
+\node[font=\sffamily\bfseries\fontsize{13}{15}\selectfont,text=Navy] at (13.175,0.99) {Workspace};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,1.57) {- store: LocalStore};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,1.92) {- activities: List\textless{}Activity\textgreater{}};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,2.27) {- chosenActions: Set\textless{}String\textgreater{}};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,2.62) {- dismissedActions: Set\textless{}String\textgreater{}};
+\draw[Navy,line width=.5pt] (9,2.99)--(17.35,2.99);
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,3.2600000000000002) {+ load() / add(Activity) / delete(Activity)};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,3.6100000000000003) {+ activities(): List\textless{}Activity\textgreater{}};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,3.96) {+ suggestion(Activity): Optional\textless{}ActionPlan\textgreater{}};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,4.3100000000000005) {+ choose(ActionPlan) / dismiss(ActionPlan)};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,4.66) {+ chosen(id) / dismissed(id): boolean};
+\node[inner sep=0pt,outer sep=0pt,minimum width=8.35cm,minimum height=4.68cm] (workspace) at (13.175,2.69) {};
+\draw[umlbox] (19.1,0.35) rectangle (24.400000000000002,3.28);
+\fill[Amber!10] (19.1,0.35) rectangle (24.400000000000002,1.29);
+\draw[Navy,line width=.65pt] (19.1,1.29) -- (24.400000000000002,1.29);
+\node[font=\sffamily\fontsize{8.8}{10}\selectfont,text=Slate] at (21.75,0.58) {\guillemotleft{}file adapter\guillemotright{}};
+\node[font=\sffamily\bfseries\fontsize{13}{15}\selectfont,text=Navy] at (21.75,0.99) {LocalStore};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (19.290000000000003,1.57) {- path: Path};
+\draw[Navy,line width=.5pt] (19.1,1.94)--(24.400000000000002,1.94);
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (19.290000000000003,2.21) {+ load(): List\textless{}Activity\textgreater{}};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (19.290000000000003,2.56) {+ save(List\textless{}Activity\textgreater{})};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (19.290000000000003,2.91) {+ path(): Path};
+\node[inner sep=0pt,outer sep=0pt,minimum width=5.3cm,minimum height=2.9299999999999997cm] (store) at (21.75,1.815) {};
+\draw[umlbox] (0.2,6.0) rectangle (7.3500000000000005,9.68);
+\fill[Teal!10] (0.2,6.0) rectangle (7.3500000000000005,6.9399999999999995);
+\draw[Navy,line width=.65pt] (0.2,6.9399999999999995) -- (7.3500000000000005,6.9399999999999995);
+\node[font=\sffamily\fontsize{8.8}{10}\selectfont,text=Slate] at (3.7750000000000004,6.23) {\guillemotleft{}static utility\guillemotright{}};
+\node[font=\sffamily\bfseries\fontsize{13}{15}\selectfont,text=Navy] at (3.7750000000000004,6.64) {CarbonService};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.39,7.209999999999999) {+ estimate(Activity): Estimate};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.39,7.559999999999999) {+ totalsByMetric(List\textless{}Activity\textgreater{}): Map};
+\node[anchor=west,font=\ttfamily\fontsize{8.2}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.39,7.909999999999999) {+ compare(Activity, BigDecimal): BigDecimal};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.39,8.259999999999998) {+ validateCollection(List\textless{}Activity\textgreater{})};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.39,8.61) {+ waterBuckets(BigDecimal, BigDecimal)};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.39,8.959999999999999) {+ requireNonNegative(value, label)};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.39,9.309999999999999) {+ requirePositive(value, label)};
+\node[inner sep=0pt,outer sep=0pt,minimum width=7.15cm,minimum height=3.6799999999999997cm] (carbon) at (3.7750000000000004,7.84) {};
+\draw[umlbox] (9,6.0) rectangle (17.35,7.58);
+\fill[Teal!10] (9,6.0) rectangle (17.35,6.9399999999999995);
+\draw[Navy,line width=.65pt] (9,6.9399999999999995) -- (17.35,6.9399999999999995);
+\node[font=\sffamily\fontsize{8.8}{10}\selectfont,text=Slate] at (13.175,6.23) {\guillemotleft{}static utility\guillemotright{}};
+\node[font=\sffamily\bfseries\fontsize{13}{15}\selectfont,text=Navy] at (13.175,6.64) {ActionPlanner};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,7.209999999999999) {+ suggestion(Activity): Optional\textless{}ActionPlan\textgreater{}};
+\node[inner sep=0pt,outer sep=0pt,minimum width=8.35cm,minimum height=1.5799999999999998cm] (planner) at (13.175,6.79) {};
+\draw[umlbox] (19.1,6.0) rectangle (24.400000000000002,8.29);
+\fill[Teal!10] (19.1,6.0) rectangle (24.400000000000002,6.9399999999999995);
+\draw[Navy,line width=.65pt] (19.1,6.9399999999999995) -- (24.400000000000002,6.9399999999999995);
+\node[font=\sffamily\fontsize{8.8}{10}\selectfont,text=Slate] at (21.75,6.23) {\guillemotleft{}record\guillemotright{}};
+\node[font=\sffamily\bfseries\fontsize{13}{15}\selectfont,text=Navy] at (21.75,6.64) {ActionPlan};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (19.290000000000003,7.22) {- activityId: String};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (19.290000000000003,7.569999999999999) {- title: String};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (19.290000000000003,7.92) {- explanation: String};
+\node[inner sep=0pt,outer sep=0pt,minimum width=5.3cm,minimum height=2.29cm] (plan) at (21.75,7.145) {};
+
+\draw[Navy,line width=.75pt,-{Latex[open,length=2mm]}] (ui.east) -- (workspace.west) node[ulabel,midway,above]{1};
+\draw[Navy,line width=.75pt,{Diamond[length=2.6mm,width=2mm]}-] (workspace.east) -- ++(.7,0) |- (store.west) node[ulabel,pos=.9,above]{1};
+\draw[udep] (ui.south) -- (carbon.north) node[ulabel,midway,right]{validates; totals};
+\draw[udep] (workspace.south) -- (planner.north) node[ulabel,midway,right]{delegates};
+\draw[udep] (planner.east) -- (plan.west) node[ulabel,midway,above]{creates};
+
+\node[ulegend,text width=8.1cm,anchor=north west] at (9,8.6) {\textbf{Cross-plate references}\par Workspace holds 0..* Activity records; its action sets contain IDs, not ActionPlan instances. LocalStore serialises Activity values only and uses CarbonService.validateCollection. CarbonService derives Estimate from Activity (plate 01A).};
+\node[ulegend,text width=5cm,anchor=north west] at (19.1,9.2) {\textbf{Legend}\par Solid: navigable association. Filled diamond: owned adapter. Dashed arrow: dependency.};
+\end{tikzpicture}
+}\par
+\vspace{0.14cm}
+\captionsetup{type=figure,justification=centering}
+\captionof{figure}{Service/dependency view: JavaFX uses the headless application boundary; local persistence is not a UI dependency.}\label{fig:services}
+
+\vspace{.33cm}\noindent{\color{RuleGray}\hrule height 0.55pt}\par\vspace{.20cm}
+\noindent
+\hbox to \linewidth{
+\hspace{0pt}\begin{minipage}[t]{.31\linewidth}
+{\sffamily\bfseries\footnotesize\color{Teal}01 / COUPLING}\par\vspace{.07cm}
+{\sffamily\small\color{Slate}Only the JavaFX boundary formats results and handles UI events.}\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}
+{\sffamily\bfseries\footnotesize\color{Teal}02 / DOMAIN}\par\vspace{.07cm}
+{\sffamily\small\color{Slate}Carbon and policy rules remain testable without JavaFX.}\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}
+{\sffamily\bfseries\footnotesize\color{Teal}03 / STORAGE}\par\vspace{.07cm}
+{\sffamily\small\color{Slate}LocalStore owns CSV access; the presentation layer does not.}\end{minipage}\hspace{0pt}}
+\endgroup
+
+% === END PLATE: service_plate ===
+
+\end{landscape}
+% END PDF PAGE 22 | FOLIO 18 | Service class model (landscape)
+
+% ============================================================================
+% BEGIN PDF PAGE 23 | FOLIO 19 | Recording sequence (landscape)
+% ============================================================================
+\begin{landscape}
+\thispagestyle{empty}
+% === INLINE PLATE: sequence_plate ===
+% A fixed-height, non-floating landscape plate.
+\begingroup
+\setlength{\parskip}{0pt}
+\noindent{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{Amber}ARCHITECTURE ATLAS / 02}\hfill{\sffamily\fontsize{9}{11}\selectfont\color{Slate}FOOTPRINT LENS\quad /\quad D3}\par
+\vspace{0.12cm}
+{\sffamily\fontsize{23}{26}\selectfont\bfseries\color{Navy}Recording interaction sequence}\par
+\vspace{0.10cm}
+{\sffamily\small\color{Slate}Static source inspection of later repository main. Not evidence of historical D3 execution.}\par
+\vspace{0.18cm}{\color{Amber}\hrule height 1.3pt}\par
+\vspace{0.18cm}
+\centering
+\def\msg#1#2#3#4{\draw[uedge] (#1,#3)--node[ulabel,above]{#4}(#2,#3);}
+\def\ret#1#2#3#4{\draw[uedge,dashed] (#1,#3)--node[ulabel,above]{#4}(#2,#3);}
+\noindent\resizebox{0.965\linewidth}{!}{%
+% TikZ drawing for this landscape page.
+\begin{tikzpicture}[x=1cm,y=-1cm,line join=round,line cap=round]
+\path[use as bounding box] (0,0) rectangle (24.6,11.45);
+
+\foreach \x/\n/\t in {2.1/u/Resident,6.75/ui/FootprintLensApp,11.6/w/Workspace,16.5/l/LocalStore,22.0/f/Local filesystem}{
+ \node[draw=Navy,fill=TealPale,minimum width=3.65cm,minimum height=.71cm,font=\sffamily\bfseries\fontsize{11}{13}\selectfont,align=center] (\n) at (\x,.48) {\t};
+ \draw[dashed,Slate!75,line width=.65pt] (\x,.85)--(\x,11.2);}
+\msg{2.1}{6.75}{1.36}{submit form}
+\draw[uedge] (6.75,1.77)--(8.8,1.77)--(8.8,2.13)--(6.75,2.13) node[ulabel,pos=.22,above]{parse; construct values};
+\draw[Navy,line width=.75pt] (.15,2.42) rectangle (24.4,11.16);
+\node[anchor=north west,fill=Navy,text=white,font=\sffamily\bfseries\small,inner sep=3pt] at (.15,2.42) {alt};
+\node[ulabel,anchor=west] at (1.15,2.71) {[invalid quantity, metadata or record]};
+\ret{6.75}{2.1}{3.18}{show error; nothing saved}
+\draw[dashed,Navy] (.15,3.48)--(24.4,3.48);
+\node[ulabel,anchor=west] at (.4,3.72) {[valid Activity]};
+\msg{6.75}{11.6}{4.14}{add(activity)}
+\msg{11.6}{16.5}{4.62}{save(activities)}
+\msg{16.5}{22.0}{5.10}{write temp; replace target}
+\draw[Navy,line width=.75pt] (.6,5.41) rectangle (23.9,10.88);
+\node[anchor=north west,fill=Navy,text=white,font=\sffamily\bfseries\scriptsize,inner sep=3pt] at (.6,5.41) {alt};
+\node[ulabel,anchor=west] at (1.5,5.63) {[write succeeds]};
+\ret{22.0}{16.5}{6.05}{file write complete}
+\ret{16.5}{11.6}{6.48}{return}
+\ret{11.6}{6.75}{6.91}{return}
+\draw[uedge] (6.75,7.20)--(8.75,7.20)--(8.75,7.57)--(6.75,7.57) node[ulabel,pos=.20,above]{estimate; refresh};
+\ret{6.75}{2.1}{7.94}{saved result; clear draft}
+\draw[dashed,Navy] (.6,8.19)--(23.9,8.19);
+\node[ulabel,anchor=west] at (.85,8.42) {[IOException]};
+\ret{22.0}{16.5}{8.87}{I/O failure}
+\ret{16.5}{11.6}{9.29}{IOException}
+\draw[uedge] (11.6,9.55)--(13.75,9.55)--(13.75,9.91)--(11.6,9.91) node[ulabel,pos=.20,above]{remove pending record};
+\ret{11.6}{6.75}{10.22}{propagate error}
+\ret{6.75}{2.1}{10.62}{show error; retain draft}
+
+\end{tikzpicture}
+}\par
+\vspace{0.14cm}
+\captionsetup{type=figure,justification=centering}
+\captionof{figure}{Interaction sequence: validation, record construction, guarded local persistence and success-only feedback.}\label{fig:sequence}
+
+\vspace{.33cm}\noindent{\color{RuleGray}\hrule height 0.55pt}\par\vspace{.20cm}
+\noindent
+\hbox to \linewidth{
+\hspace{0pt}\begin{minipage}[t]{.31\linewidth}
+{\sffamily\bfseries\footnotesize\color{Teal}01 / INPUT}\par\vspace{.07cm}
+{\sffamily\small\color{Slate}A rejected draft cannot reach persistence; domain constructors enforce a second boundary.}\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}
+{\sffamily\bfseries\footnotesize\color{Teal}02 / POLICY}\par\vspace{.07cm}
+{\sffamily\small\color{Slate}The policy is evaluated on demand after recording, not by the save operation.}\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}
+{\sffamily\bfseries\footnotesize\color{Teal}03 / COMMIT}\par\vspace{.07cm}
+{\sffamily\small\color{Slate}A successful display confirmation requires a successful write.}\end{minipage}\hspace{0pt}}
+\endgroup
+
+% === END PLATE: sequence_plate ===
+
+\end{landscape}
+% END PDF PAGE 23 | FOLIO 19 | Recording sequence (landscape)
+
+% ============================================================================
+% BEGIN PDF PAGE 24 | FOLIO 20 | Recording state machine (landscape)
+% ============================================================================
+\begin{landscape}
+\thispagestyle{empty}
+% === INLINE PLATE: state_lifecycle ===
+% A fixed-height, non-floating landscape plate.
+\begingroup
+\setlength{\parskip}{0pt}
+\noindent{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{Amber}ARCHITECTURE ATLAS / 03A}\hfill{\sffamily\fontsize{9}{11}\selectfont\color{Slate}FOOTPRINT LENS\quad /\quad D3}\par
+\vspace{0.12cm}
+{\sffamily\fontsize{23}{26}\selectfont\bfseries\color{Navy}Activity recording lifecycle}\par
+\vspace{0.10cm}
+{\sffamily\small\color{Slate}Proposed D3 design. Diagram contracts are verified separately against implementation and tests.}\par
+\vspace{0.18cm}{\color{Amber}\hrule height 1.3pt}\par
+\vspace{0.18cm}
+\centering
+\noindent\resizebox{0.965\linewidth}{!}{%
+% TikZ drawing for this landscape page.
+\begin{tikzpicture}[x=1cm,y=-1cm,line join=round,line cap=round]
+\path[use as bounding box] (0,0) rectangle (24.6,11.45);
+
+\node[ustart] (initial) at (.8,1.9) {};
+\node[ustate,text width=3.6cm] (draft) at (3.85,1.9) {Draft editing\\{\footnotesize entry / retain valid fields}};
+\node[ustate,text width=3.6cm] (validating) at (9.75,1.9) {Validating\\{\footnotesize do / parse and construct}};
+\node[uchoice] (decision) at (13.85,1.9) {};
+\node[ustate,text width=3.9cm] (preview) at (20.1,1.9) {Preview ready\\{\footnotesize entry / resolve evidence}};
+\node[uerror,text width=4.0cm] (bad) at (12.0,4.0) {Correction required\\{\footnotesize entry / explain error}};
+\node[ustate,text width=3.9cm] (save) at (20.1,4.35) {Saving\\{\footnotesize do / Workspace.add}};
+\node[uchoice] (saved) at (20.1,6.45) {};
+\node[uerror,text width=4.15cm] (failure) at (12.0,6.45) {Write failed\\{\footnotesize entry / rollback pending record}};
+\node[uok,text width=3.9cm] (record) at (20.1,8.95) {Recorded\\{\footnotesize entry / refresh result}};
+\node[ustate,fill=RowGray,text width=3.7cm] (cancel) at (4.5,8.95) {Cancelled\\{\footnotesize no new saved record}};
+\node[uend] (finished) at (23.8,8.95) {};
+\node[uend] (abandoned) at (4.5,10.45) {};
+\draw[uedge] (initial)--(draft);
+\draw[uedge] (draft)--node[ulabel,above]{preview}(validating);
+\draw[uedge] (validating)--(decision);
+\draw[uedge] (decision)--node[ulabel,above]{[valid]}(preview);
+\draw[uedge] (decision.south) -- (13.85,3.15) -| node[ulabel,pos=.2,right]{[invalid]} (bad.north);
+\draw[uedge] (bad.west) -- (3.85,4.0) -- node[ulabel,pos=.20,right]{correct} (draft.south);
+\draw[uedge] (preview.north)--(20.1,.45)--node[ulabel,above]{edit / preserve draft}(3.85,.45)--(draft.north);
+\draw[uedge] (preview)--node[ulabel,right]{confirm}(save);
+\draw[uedge] (save)--(saved);
+\draw[uedge] (saved)--node[ulabel,right]{[write OK]}(record);
+\draw[uedge] (saved.west)--node[ulabel,above]{[I/O error]}(failure.east);
+\draw[uedge] (failure.north east) -- (15.0,5.25) -- (17.0,5.25) |- node[ulabel,pos=.48,above]{retry unchanged draft}(save.west);
+\draw[uedge] ([xshift=-.95cm]draft.south)--(2.9,3.25)--(1.2,3.25)--(1.2,8.95)--node[ulabel,above]{cancel}(cancel.west);
+\draw[uedge] (failure.south)--(12,8.95)--node[ulabel,above]{discard draft}(cancel.east);
+\draw[uedge] (cancel)--(abandoned);
+\draw[uedge] (record)--node[ulabel,above]{close}(finished);
+\node[ulegend,text width=16.6cm,anchor=west] at (7.2,10.55) {\textbf{Proposed delta:} the inspected UI validates and saves together. This state machine adds the D2 preview/confirm boundary and recoverable draft without changing immutable Activity values.};
+
+\end{tikzpicture}
+}\par
+\vspace{0.14cm}
+\captionsetup{type=figure,justification=centering}
+\captionof{figure}{Recording state machine: validation, correction, review, persistence and recovery.}\label{fig:state}
+
+\vspace{.33cm}\noindent{\color{RuleGray}\hrule height 0.55pt}\par\vspace{.20cm}
+\noindent
+\hbox to \linewidth{
+\hspace{0pt}\begin{minipage}[t]{.31\linewidth}
+{\sffamily\bfseries\footnotesize\color{Teal}01 / VALIDATION}\par\vspace{.07cm}
+{\sffamily\small\color{Slate}Preserve the last valid scope and quantity during correction.}\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}
+{\sffamily\bfseries\footnotesize\color{Teal}02 / REVERSIBILITY}\par\vspace{.07cm}
+{\sffamily\small\color{Slate}Review can return to editing without destructive loss.}\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}
+{\sffamily\bfseries\footnotesize\color{Teal}03 / RECOVERY}\par\vspace{.07cm}
+{\sffamily\small\color{Slate}After a failed write, the entry remains unconfirmed.}\end{minipage}\hspace{0pt}}
+\endgroup
+
+% === END PLATE: state_lifecycle ===
+
+\end{landscape}
+% END PDF PAGE 24 | FOLIO 20 | Recording state machine (landscape)
+
+% ============================================================================
+% BEGIN PDF PAGE 25 | FOLIO 21 | Factor resolution state machine (landscape)
+% ============================================================================
+\begin{landscape}
+\thispagestyle{empty}
+% === INLINE PLATE: state_resolution ===
+% A fixed-height, non-floating landscape plate.
+\begingroup
+\setlength{\parskip}{0pt}
+\noindent{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{Amber}ARCHITECTURE ATLAS / 03B}\hfill{\sffamily\fontsize{9}{11}\selectfont\color{Slate}FOOTPRINT LENS\quad /\quad D3}\par
+\vspace{0.12cm}
+{\sffamily\fontsize{23}{26}\selectfont\bfseries\color{Navy}Factor resolution / UML activity}\par
+\vspace{0.10cm}
+{\sffamily\small\color{Slate}Proposed D3 design. Diagram contracts are verified separately against implementation and tests.}\par
+\vspace{0.18cm}{\color{Amber}\hrule height 1.3pt}\par
+\vspace{0.18cm}
+\centering
+\noindent\resizebox{0.965\linewidth}{!}{%
+% TikZ drawing for this landscape page.
+\begin{tikzpicture}[x=1cm,y=-1cm,line join=round,line cap=round]
+\path[use as bounding box] (0,0) rectangle (24.6,11.45);
+
+\fill[Paper] (.1,.2) rectangle (7.7,10.75);
+\fill[TealPale!42] (7.7,.2) rectangle (16.75,10.75);
+\fill[Paper] (16.75,.2) rectangle (24.5,10.75);
+\draw[RuleGray,line width=.7pt] (.1,.2) rectangle (24.5,10.75);
+\draw[RuleGray] (7.7,.2)--(7.7,10.75) (16.75,.2)--(16.75,10.75) (.1,.96)--(24.5,.96);
+\node[font=\sffamily\bfseries\fontsize{11}{13}\selectfont,text=Teal] at (3.9,.59) {DRAFT / PRESENTATION};
+\node[font=\sffamily\bfseries\fontsize{11}{13}\selectfont,text=Teal] at (12.2,.59) {DOMAIN / EVIDENCE RULES};
+\node[font=\sffamily\bfseries\fontsize{11}{13}\selectfont,text=Teal] at (20.6,.59) {RESULT / REVIEW};
+\node[ustart] (start) at (3.9,1.65) {};
+\node[ustate,fill=white,text width=5.15cm] (entry) at (3.9,3.15) {Select category and quantity\\{\footnotesize compatible optional factor}};
+\node[uchoice] (has) at (12.2,3.15) {};
+\node[ustate,fill=white,text width=5.55cm] (check) at (12.2,5.4) {Validate supplied factor\\{\footnotesize electricity, positive rate, kWh;\\CO2/CO2E and provenance}};
+\node[uchoice] (ok) at (12.2,7.6) {};
+\node[uerror,text width=5.15cm] (err) at (3.9,7.6) {Edit invalid assumptions\\{\footnotesize retain valid fields; no save}};
+\node[ustate,fill=RowGray,text width=5.4cm] (missing) at (20.6,3.15) {Estimate unavailable\\{\footnotesize preserve quantity and reason}};
+\node[uok,text width=5.4cm] (numeric) at (20.6,7.6) {Numeric estimate\\{\footnotesize quantity $\times$ factor; retain status}};
+\node[uend] (f1) at (20.6,4.7) {};
+\node[uend] (f2) at (20.6,9.25) {};
+\draw[uedge] (start)--(entry);\draw[uedge] (entry)--(has);
+\draw[uedge] (has)--node[ulabel,above]{[absent]}(missing);
+\draw[uedge] (has)--node[ulabel,right]{[supplied]}(check);
+\draw[uedge] (check)--(ok);
+\draw[uedge] (ok)--node[ulabel,above]{[invalid]}(err);
+\draw[uedge] (ok)--node[ulabel,above]{[valid]}(numeric);
+\draw[uedge] (err)--node[ulabel,right]{correct factor}(entry);
+\draw[uedge] (missing)--(f1);\draw[uedge] (numeric)--(f2);
+\node[ulegend,anchor=west,text width=15.7cm] at (.45,10.12) {\textbf{Invariants:} valid zero quantity may yield zero. Missing factor never yields a number; invalid factor must be corrected, not treated as missing.};
+
+\end{tikzpicture}
+}\par
+\vspace{0.14cm}
+\captionsetup{type=figure,justification=centering}
+\captionof{figure}{UML activity diagram with partitions: factor validation, numeric and unavailable outcomes.}\label{fig:resolution}
+
+\vspace{.33cm}\noindent{\color{RuleGray}\hrule height 0.55pt}\par\vspace{.20cm}
+\noindent
+\hbox to \linewidth{
+\hspace{0pt}\begin{minipage}[t]{.31\linewidth}
+{\sffamily\bfseries\footnotesize\color{Teal}01 / NUMERIC}\par\vspace{.07cm}
+{\sffamily\small\color{Slate}Calculate only when the factor status and unit permit it.}\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}
+{\sffamily\bfseries\footnotesize\color{Teal}02 / DESCRIPTIVE}\par\vspace{.07cm}
+{\sffamily\small\color{Slate}Repair and reuse remain meaningful without false savings.}\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}
+{\sffamily\bfseries\footnotesize\color{Teal}03 / PROVENANCE}\par\vspace{.07cm}
+{\sffamily\small\color{Slate}Show status, year and geographic applicability where known.}\end{minipage}\hspace{0pt}}
+\endgroup
+
+% === END PLATE: state_resolution ===
+
+\end{landscape}
+% END PDF PAGE 25 | FOLIO 21 | Factor resolution state machine (landscape)
+
+% ============================================================================
+% BEGIN PDF PAGE 26 | FOLIO 22 | Action state machine (landscape)
+% ============================================================================
+\begin{landscape}
+\thispagestyle{empty}
+% === INLINE PLATE: state_action ===
+% A fixed-height, non-floating landscape plate.
+\begingroup
+\setlength{\parskip}{0pt}
+\noindent{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{Amber}ARCHITECTURE ATLAS / 03C}\hfill{\sffamily\fontsize{9}{11}\selectfont\color{Slate}FOOTPRINT LENS\quad /\quad D3}\par
+\vspace{0.12cm}
+{\sffamily\fontsize{23}{26}\selectfont\bfseries\color{Navy}Action choices and protection rules}\par
+\vspace{0.10cm}
+{\sffamily\small\color{Slate}Proposed D3 design. Diagram contracts are verified separately against implementation and tests.}\par
+\vspace{0.18cm}{\color{Amber}\hrule height 1.3pt}\par
+\vspace{0.18cm}
+\centering
+\noindent\resizebox{0.965\linewidth}{!}{%
+% TikZ drawing for this landscape page.
+\begin{tikzpicture}[x=1cm,y=-1cm,line join=round,line cap=round]
+\path[use as bounding box] (0,0) rectangle (24.6,11.45);
+
+\node[ustart] (initial) at (.8,1.25) {};
+\node[ustate,text width=3.5cm] (selected) at (3.8,1.25) {Record selected\\{\footnotesize entry / check protection}};
+\node[uchoice] (p) at (8.0,1.25) {};
+\node[uok,text width=4.5cm] (protected) at (14.3,1.25) {Protected notice\\{\footnotesize no discretionary advice}};
+\node[uend] (pEnd) at (19.0,1.25) {};
+\node[ustate,text width=4.0cm] (policy) at (8.0,3.6) {Evaluate policy\\{\footnotesize Workspace.suggestion}};
+\node[uchoice] (eligible) at (13.1,3.6) {};
+\node[ustate,fill=RowGray,text width=4.3cm] (none) at (19.25,3.6) {No eligible plan\\{\footnotesize no prompt or penalty}};
+\node[uend] (nEnd) at (23.45,3.6) {};
+\node[ustate,fill=TealPale,text width=20.2cm,minimum height=1.1cm] (offer) at (12.3,5.8) {\textbf{Offer displayed} / prospective action, never a claim of completed savings};
+\node[ustate,fill=RowGray,text width=4.6cm] (back) at (3.5,8.65) {Returned\\{\footnotesize no decision recorded}};
+\node[uok,text width=4.6cm] (choose) at (9.4,8.65) {Chosen\\{\footnotesize current session plan}};
+\node[ustate,fill=white,text width=4.6cm] (defer) at (15.3,8.65) {Deferred\\{\footnotesize revisit later; proposed}};
+\node[ustate,fill=white,text width=4.6cm] (not) at (21.2,8.65) {Not feasible\\{\footnotesize no penalty or judgement}};
+\node[uend] (bEnd) at (3.5,10.0) {};\node[uend] (cEnd) at (9.4,10.0) {};\node[uend] (dEnd) at (15.3,10.0) {};\node[uend] (fEnd) at (21.2,10.0) {};
+\draw[uedge] (initial)--(selected);\draw[uedge] (selected)--(p);
+\draw[uedge] (p)--node[ulabel,above]{[protected]}(protected);\draw[uedge] (protected)--(pEnd);
+\draw[uedge] (p)--node[ulabel,right]{[not protected]}(policy);\draw[uedge] (policy)--(eligible);
+\draw[uedge] (eligible)--node[ulabel,above]{[empty]}(none);\draw[uedge] (none)--(nEnd);
+\draw[uedge] (eligible.south)--node[ulabel,right]{[plan present]}(13.1,5.25);
+\draw[uedge] ([xshift=-8.8cm]offer.south)--node[ulabel,right]{back}(back.north);
+\draw[uedge] ([xshift=-2.9cm]offer.south)--node[ulabel,right]{choose}(choose.north);
+\draw[uedge] ([xshift=3.0cm]offer.south)--node[ulabel,right]{defer}(defer.north);
+\draw[uedge] ([xshift=8.9cm]offer.south)--node[ulabel,right]{not feasible}(not.north);
+\draw[uedge] (back)--(bEnd);\draw[uedge] (choose)--(cEnd);\draw[uedge] (defer)--(dEnd);\draw[uedge] (not)--(fEnd);
+\node[ulegend,anchor=west,text width=23.55cm] at (.3,10.85) {\textbf{Implementation boundary:} inspected code has choose/dismiss, session-only; Defer and Not feasible require a distinct proposed reason/state. Reload clears both current sets. Protected estimates remain unchanged.};
+
+\end{tikzpicture}
+}\par
+\vspace{0.14cm}
+\captionsetup{type=figure,justification=centering}
+\captionof{figure}{Action-policy submachine: protection precedes eligibility, followed by explicit user choices.}\label{fig:action}
+
+\vspace{.33cm}\noindent{\color{RuleGray}\hrule height 0.55pt}\par\vspace{.20cm}
+\noindent
+\hbox to \linewidth{
+\hspace{0pt}\begin{minipage}[t]{.31\linewidth}
+{\sffamily\bfseries\footnotesize\color{Teal}01 / PRECEDENCE}\par\vspace{.07cm}
+{\sffamily\small\color{Slate}The protected-choice guard suppresses substitutions first.}\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}
+{\sffamily\bfseries\footnotesize\color{Teal}02 / AGENCY}\par\vspace{.07cm}
+{\sffamily\small\color{Slate}Choose, Defer and Not feasible stay separate outcomes.}\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}
+{\sffamily\bfseries\footnotesize\color{Teal}03 / HONESTY}\par\vspace{.07cm}
+{\sffamily\small\color{Slate}No invented CO2 savings or undocumented stored decisions.}\end{minipage}\hspace{0pt}}
+\endgroup
+
+% === END PLATE: state_action ===
+
+\end{landscape}
+% END PDF PAGE 26 | FOLIO 22 | Action state machine (landscape)
+
+% ============================================================================
+% BEGIN PDF PAGE 27 | FOLIO 23 | Recording lifecycle and D2 extensions
+% ============================================================================
+\subsection{Record-activity lifecycle and recoverable state machine}
+A state is not a mutable field inside an \texttt{Activity} record. Plates~\ref{fig:state}--\ref{fig:action} instead model the \emph{workflow} that creates and persists immutable activities. Input can be corrected without losing scope, factor resolution must expose missing evidence, protection guards take precedence over coaching, and a successful save confirmation requires a completed local write. The P4 action submachine isolates protected-choice suppression from user decisions: Choose, Defer and Not feasible are distinct terminal outcomes, none of which claims an unverified CO$_2$e saving.
+\begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.32}
+\caption{Negative paths have observable recovery requirements and test witnesses.}\label{tab:failurepaths}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.00cm}X>{\raggedright\arraybackslash}p{2.55cm}@{}}\toprule
+\textbf{Trigger} & \textbf{Required recovery} & \textbf{Witness}\\\midrule
+Invalid quantity & Explain error; preserve other valid inputs and scope. & Invalid-input boundary\\
+\rowcolor{RowGray}Missing factor & Show UNAVAILABLE with reason; preserve descriptive intent. & Unavailable-factor test\\
+Protected journey & Physical estimate remains; punitive advice is suppressed. & Paired guarded policy\\
+\rowcolor{RowGray}Defer or not feasible & Retain the user decision without coercion, penalties, or unsupported savings. & P4 action-choice paths\\
+\rowcolor{RowGray}CSV error & Show persistence failure instead of a false saved state. & Corrupt-file round trip\\\bottomrule
+\end{tabularx}\end{table}
+
+
+
+\subsection{Completing the D2 architectural contract}\label{sec:extensions}
+The static model alone cannot deliver the accepted Must-Have outcomes. The following design extension is proposed, not a reverse-engineered claim. Keep the domain independent of JavaFX and make the draft an explicit, replaceable value separate from a saved Activity. The UI may bind fields to it; the calculator consumes validated values only. This prevents language changes, tariff edits and preview cancellation from mutating recorded history.
+\begin{figure}[H]\centering
+\resizebox{.80\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=-1cm]
+\node[ustate,fill=Navy,draw=Navy,text=white,text width=13.7cm] (ui) at (7.5,0) {\textbf{P0--P3 draft controller} / proposed UI boundary\\select preset; switch locale; inspect/edit assumption; confirm or cancel};
+\node[ustate,text width=6.0cm] (draft) at (3.65,2.55) {\textbf{DraftContext} $\ll\mathrm{value}\gg$\\category, quantity, scope, protected flag, locale\\factor draft, tariff, note};
+\node[ustate,text width=6.0cm] (catalog) at (11.35,2.55) {\textbf{Preset and language resources}\\local preset ID $\to$ category,\\quantity, unit\\English / Plain Hindi bundle};
+\node[ustate,text width=6.0cm] (validator) at (3.65,5.2) {\textbf{Assumption validation}\\positive compatible factor;\\source and status\\nonnegative tariff, unit INR/kWh};
+\node[ustate,text width=6.0cm] (fmt) at (11.35,5.2) {\textbf{Context projection}\\estimate plus distinct cost/volume\\never convert money into carbon};
+\node[ustate,fill=Green!8,draw=Green,text width=13.7cm] (domain) at (7.5,7.85) {\textbf{Existing domain and storage boundary}\\construct new Activity; compute Estimate; Workspace.add on confirm only};
+\draw[udep] (ui.south west)--++(0,.35)-|(draft.north);
+\draw[udep] (ui.south east)--++(0,.35)-|(catalog.north);
+\draw[udep] (draft)--(validator);\draw[uedge] (catalog.west)--(draft.east);
+\draw[udep] (validator.east)--node[ulabel,above]{validated inputs}(fmt.west);
+\draw[uedge] (validator.south)--++(0,.35)-|(domain.north west);
+
+\end{tikzpicture}}
+\caption{Proposed extension design for D2-US01, US02 and US05. The projection is read-only; only confirmation invokes the storage boundary. The new logical responsibilities are not existing Java class declarations.}\label{fig:extensions}
+\end{figure}
+% END PDF PAGE 27 | FOLIO 23 | Recording lifecycle and D2 extensions
+
+% ============================================================================
+% BEGIN PDF PAGE 28 | FOLIO 24 | D2 extension design and use cases
+% ============================================================================
+\ReportPageBreak
+\noindent\smallhead{D2 extension design / verification contracts}\par
+\begin{table}[H]\centering\footnotesize
+\caption{Extension contracts, including data lifetime and acceptance.}\label{tab:extensions}
+\begin{tabularx}{\linewidth}{@{}p{2.5cm}X X@{}}\toprule
+\textbf{Requirement} & \textbf{Design contract} & \textbf{Observable verification}\\\midrule
+D2-US01b & Context projection uses separate tariff/volume assumptions; display unit and status. & 168 kWh at INR 8/kWh gives INR 1344, independent of carbon.\\
+\rowcolor{RowGray}D2-US02b/c & Draft factor and tariff are independent; cancel restores original; confirm creates the selected record. & 168 $\times$ 0.650 = 109.20 kg; tariff edit changes cost only; metadata retained.\\
+D2-US05a--d & Local presets fill compatible quantity/unit. Resource bundles bind translated labels to stable IDs, not text keys. & Two-action repeat entry within 60 s; toggle preserves draft; test with network disconnected.\\
+\rowcolor{RowGray}D2-US07b/c & Personal view requires explicit own data and voluntary opt-in; revoke returns to household default. & No inferred shares; withdraw hides own-room view without exposing others.\\
+P4 decision & Proposed session-only distinction between Defer and Not feasible; reselect/reload rule disclosed. & Protected guard wins; three paths visible; no claim of completed savings.\\\bottomrule
+\end{tabularx}\end{table}
+
+\subsection{UML use cases and design-for-failure contracts}
+% === INLINE PLATE: usecases ===
+\begin{figure}[H]\centering
+\resizebox{.85\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,
+ uc/.style={ellipse,draw=Teal!65!Navy,fill=TealPale!47,minimum width=4.1cm,minimum height=1.02cm,align=center,line width=.9pt,font=\sffamily\fontsize{10}{12}\selectfont,text=Navy},
+ la/.style={draw=Navy!75,line width=.9pt},
+ dep/.style={-{Latex[open,length=2mm]},draw=Teal,densely dashed,line width=.8pt}]
+\fill[Paper] (0.3,.2) rectangle (14.7,8.8);
+\draw[RuleGray,line width=.9pt] (.3,.2) rectangle (14.7,8.8);
+\node[anchor=north west,font=\sffamily\bfseries\fontsize{9}{11}\selectfont,text=Amber] at (.62,8.51) {FOOTPRINT LENS / SYSTEM BOUNDARY};
+\node[uc] (record) at (4.2,6.65) {Record an activity};
+\node[uc] (estimate) at (10.7,6.65) {View estimate};
+\node[uc] (protect) at (4.2,4.50) {Mark protected choice};
+\node[uc] (prov) at (10.7,4.50) {Inspect factor provenance};
+\node[uc] (repair) at (4.2,2.32) {Record repair / reuse};
+\node[uc] (scope) at (10.7,2.32) {Review household scope};
+% Actor outside, with UML stick geometry.
+\draw[la] (-2.35,6.6) circle (.24cm);
+\draw[la] (-2.35,6.35)--(-2.35,5.36) (-2.98,5.95)--(-1.72,5.95) (-2.35,5.36)--(-2.83,4.70) (-2.35,5.36)--(-1.87,4.70);
+\node[font=\sffamily\bfseries\fontsize{9}{11}\selectfont,text=Navy,align=center] at (-2.35,4.07) {Resident /\\householder};
+\draw[la] (-1.72,5.95) -- (record.west);
+\draw[la] (-1.72,5.95) -- (protect.west);
+\draw[la] (-1.72,5.95) |- (repair.west);
+\draw[la] (-2.35,5.36) -- (-3.65,5.36) -- (-3.65,.84) -- (10.7,.84) -- (scope.south);
+\draw[dep] (record.east) -- node[font=\sffamily\scriptsize,text=Slate,above]{\textless\textless include\textgreater\textgreater} (estimate.west);
+\draw[dep] (prov.north) -- node[font=\sffamily\scriptsize,text=Slate,right]{\textless\textless extend\textgreater\textgreater} (estimate.south);
+\draw[dep] (protect.north) -- node[font=\sffamily\scriptsize,text=Slate,right]{\textless\textless extend\textgreater\textgreater} (record.south);
+\end{tikzpicture}}
+\caption{Use cases and voluntary branches. The actor is the intended system user; a peer later plays the fictional role during evaluation. \emph{include} denotes routine estimate viewing and \emph{extend} optional provenance or protected-choice actions.}\label{fig:usecase}
+\end{figure}
+
+% === END PLATE: usecases ===
+% END PDF PAGE 28 | FOLIO 24 | D2 extension design and use cases
+
+% ============================================================================
+% BEGIN PDF PAGE 29 | FOLIO 25 | Failure contracts and architecture decisions
+% ============================================================================
+\ReportPageBreak
+\noindent\smallhead{Use cases / failure contracts and design rationale}\par
+\begin{table}[H]\centering\footnotesize
+\caption{Contract-first failure handling: why technical choices meet D2 requirements.}\label{tab:contracts}
+\begin{tabularx}{\textwidth}{@{}p{2.75cm}X >{\RaggedRight\arraybackslash}p{2.60cm}@{}}\toprule
+\textbf{Invariant} & \textbf{Expected implementation response} & \textbf{Verification test}\\\midrule
+No supported factor & Return \texttt{Estimate.unavailable(reason)}; never substitute numeric 0. & Unknown-factor test\\
+\rowcolor{RowGray}Protected choice & Advice suppressed before category rule matching; physical estimate unchanged. & Protection precedence\\
+Scope integrity & Aggregate \texttt{HOUSEHOLD} separately; no division by household headcount. & Mixed-scope fixture\\
+\rowcolor{RowGray}Unit integrity & Category and factor denominator must match or reject with actionable feedback. & Unit mismatch test\\
+CSV integrity & Validate header/schema; write atomically; expose recoverable error, not data loss. & Corruption and round-trip\\
+\rowcolor{RowGray}Layer boundary & Core modules compile/test without any JavaFX import or display server. & Static import check\\\bottomrule
+\end{tabularx}\end{table}
+
+
+
+\subsection{Architectural decisions and their costs}
+\begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.32}
+\caption{Five recorded architectural decision records (ADRs).}\label{tab:adrs}
+\begin{tabularx}{\textwidth}{@{}p{0.9cm}>{\RaggedRight\arraybackslash}p{4.2cm}X@{}}\toprule
+\textbf{ADR} & \textbf{Decision} & \textbf{Reason / trade-off}\\\midrule
+01 & Headless-first UI/domain separation & Over GUI-coupled calculations: enables headless tests; requires an explicit boundary and adapter mapping. Verify with import audit and unit tests.\\
+\rowcolor{RowGray}02 & Immutable Java records & Over mutable domain beans: prevents accidental historical mutation; edits require a new value. Verify cancellation and round-trip equality.\\
+03 & \texttt{BigDecimal} for carbon\newline arithmetic & Over binary floating point: supports exact decimal inputs; specify scale and rounding at display boundaries. Verify known-value fixtures.\\
+\rowcolor{RowGray}04 & Deterministic, offline\newline action rules & Over learned/cloud rules: auditable, reproducible protection; narrower adaptability. Verify paired guarded policy tests.\\
+05 & Local versioned CSV, no telemetry & Over a remote database: offline and minimal disclosure; weaker concurrent access and migration support. Verify corruption, rollback and restart.\\\bottomrule
+\end{tabularx}\end{table}
+
+\begin{chapterfocus}{Why these five ADRs form a coherent architecture}
+The decisions jointly address the top trust and delivery hazards: \textbf{pure domain logic} makes environmental rules testable; \textbf{immutable records} preserve auditable inputs; \textbf{decimal arithmetic} prevents avoidable rounding drift; \textbf{deterministic coaching} makes protected constraints enforceable; and \textbf{local persistence} reduces data exposure. The trade-off is deliberate complexity at interfaces and a need for schema migrations and backup testing. Long-term maintainability is a reasoned \emph{design benefit}, not a performance outcome measured at D3.
+\end{chapterfocus}
+
+
+The \href{https://github.com/arnav2811/axiom/blob/main/docs/D3/architecture.md}{full D3 architecture document} also specifies a use-case diagram and detailed Mermaid UML. The UML plates reconcile D3 design intent with the inspected later source, and explicitly identify new design commitments. They are not proof of executed tests or historical D3 implementation. All artwork is native TikZ in this single LaTeX file.
+% END PDF PAGE 29 | FOLIO 25 | Failure contracts and architecture decisions
+
+% ============================================================================
+% BEGIN PDF PAGE 30 | FOLIO 26 | Value-led sprint increments
+% ============================================================================
+\ReportPageBreak
+\section{Project Planning and Sprint Execution Strategy}\label{sec:planning}\markboth{04 / SPRINT DELIVERY}{}
+\subsection{Three value-led increments and proposed change control}
+The source plan forecasts 28 points in eight tasks for Sprint 1 \cite{projectplan}. That is not demonstrated velocity, and its Must-Have coverage is incomplete. The following is a \textbf{proposed revised baseline for team approval}, preserving the 13 D3 IDs and adding named change items for the accepted D2 outcomes. It supersedes the earlier forecast only when both developers agree the available time, estimates and dependencies. All values below are planning assumptions, not observed work.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=-1cm]
+\foreach \x/\n/\t/\g in {0/01/D4: TRUSTWORTHY RECORD/Core recording + provenance,5.7/02/D5: COMPLETE THE MUSTS/Presets + Hindi + live context,11.4/03/D6: RELEASE CANDIDATE/Should features + evaluation fixture}{
+\node[ustate,fill=Paper,text width=4.7cm,minimum height=2.2cm] at (\x,0) {\textcolor{Amber}{\textbf{SPRINT \n}}\\\textbf{\t}\\{\footnotesize \g}};}
+\draw[uedge] (2.6,0)--(3.1,0);\draw[uedge] (8.3,0)--(8.8,0);
+\end{tikzpicture}
+\caption{Three two-week increments: core vertical slice, completion of accepted Must-Haves, then higher-priority release improvements.}\label{fig:roadmap}
+\end{figure}
+\begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.32}
+\caption{Increment outcomes and exit gates; no unfinished Must-Have is disguised as complete.}\label{tab:increments}
+\begin{tabularx}{\linewidth}{@{}p{1.6cm}X X@{}}\toprule
+\textbf{Sprint} & \textbf{User-visible value} & \textbf{Exit gate}\\\midrule
+1 / D4 & Record, inspect, protect, save and reload a valid or descriptive activity. & Validation, provenance, protection and round-trip tests; demo on both developers' machines.\\
+\rowcolor{RowGray}2 / D5 & Complete all D2 Must-Haves: contextual measures, editable assumptions, offline presets and Plain Hindi; maintain household scope. & All Must child acceptance tests pass; paired offline and locale regression; mixed-metric totals safe.\\
+3 / D6 & What-if, voluntary own data, summary and audit export where feasible; release and evaluation readiness. & D2 Must regression, accessible critical journey, fixture dry run; documented dispositions for deferred Should/Could items.\\\bottomrule
+\end{tabularx}\end{table}
+% END PDF PAGE 30 | FOLIO 26 | Value-led sprint increments
+
+% ============================================================================
+% BEGIN PDF PAGE 31 | FOLIO 27 | MoSCoW allocation
+% ============================================================================
+\ReportPageBreak
+\subsection{MoSCoW allocation, including the missing D2 requirements}
+D3-US-xx denotes an implementation story, D2-USxx the submitted parent; CR-xx is a proposed change item. The identical numerals in the original sources are not interchangeable. Priority inheritance takes precedence over convenience: protection enforcement and visible evidence status move to Sprint 1; missing Must-Haves have explicit Sprint 2 allocations. Should items are scheduled conditionally and Could items do not displace Must work.
+\begin{table}[H]\centering\footnotesize
+\caption{Revised allocation of all 13 D3 implementation stories.}\label{tab:stories}
+\begin{tabularx}{\linewidth}{@{}p{1.4cm}X >{\RaggedRight\arraybackslash}p{1.4cm}p{1.4cm}p{1.7cm}@{}}\toprule
+\textbf{D3 ID} & \textbf{Outcome} & \textbf{Priority} & \textbf{Sprint} & \textbf{Owner}\\\midrule
+US-01 & Record valid activity and show estimate & Must & 1 & Keshav\\
+\rowcolor{RowGray}US-02 & Flag protection & Must & 1 & Keshav\\
+US-03 & Inspect evidence & Must & 1 & Arnav\\
+\rowcolor{RowGray}US-04 & Show factor status (promoted for DP1) & Must & 1 & Arnav\\
+US-07 & Descriptive record & Must & 1 & Arnav\\
+\rowcolor{RowGray}US-09 & Suppress protected advice (moved forward) & Must & 1 & Arnav\\
+US-12 & Local persistence & Must & 1 & Keshav\\
+\rowcolor{RowGray}US-05 & Undivided household aggregate & Must & 2 & Keshav\\
+US-06 & Multiple category recording & Should & 2 & Keshav\\
+\rowcolor{RowGray}US-08 & Action coaching, non-coercive & Should & 3 & Arnav\\
+US-10 & Monthly/category summary & Could* & 3 & Arnav\\
+\rowcolor{RowGray}US-11 & Reference benchmark & Could & 3 / stretch & Arnav\\
+US-13 & Accessibility & Should & 1--3 & Both\\\bottomrule
+\end{tabularx}\par\smallskip\scriptsize *D3 source calls US-10 Could; D2-US08 is Should. Treat its basic monthly review as Should through CR-05, leaving enhanced dashboard polish optional.
+\end{table}
+\begin{table}[H]\centering\footnotesize
+\caption{Proposed child change items: disposition of every D2 gap. Effort in person-hours, not points.}\label{tab:changeallocation}
+\begin{tabularx}{\linewidth}{@{}p{1.45cm}p{1.6cm}X >{\RaggedRight\arraybackslash}p{1.5cm}p{1.35cm}@{}}\toprule
+\textbf{Item} & \textbf{D2 parent} & \textbf{Acceptance / intended scope} & \textbf{Owner} & \textbf{Sprint / h}\\\midrule
+CR-01 & US01 & Separate contextual cost/volume; fixture checks, no false equivalence. & Arnav & 2 / 8\\
+\rowcolor{RowGray}CR-02 & US02 & Live factor and tariff edit; cancel/recalculate independently; source label. & Keshav & 2 / 12\\
+CR-03 & US05 & Local compatible preset and repeat offline entry; two actions, 60 s. & Keshav & 2 / 10\\
+\rowcolor{RowGray}CR-04 & US05 & English/Plain Hindi resource bundle, preserve draft; local guidance text. & Arnav & 2 / 12\\
+CR-05 & US08 & Monthly category review and optional single challenge, no ranking. & Arnav & 3 / 8\\
+\rowcolor{RowGray}CR-06 & US06 & What-if comparison with assumptions and protected guard. & Keshav & 3 / 10\\
+CR-07 & US07 & Voluntary own-data view, revoke consent and retain communal default. & Keshav & 3 / 10\\
+\rowcolor{RowGray}CR-08 & US09 & Local audit CSV export including assumptions; no network. & Keshav & 3 / 8\\
+CR-09 & US10/12 & Rota windows / timer plan; retain as Could, not committed. & Both & Deferred\\
+\rowcolor{RowGray}CR-10 & US13/14 & Explicit Won't-Have guardrails: no forced attribution, rankings or unsupported automation. & Both & All / gate\\\bottomrule
+\end{tabularx}\end{table}
+% END PDF PAGE 31 | FOLIO 27 | MoSCoW allocation
+
+% ============================================================================
+% BEGIN PDF PAGE 32 | FOLIO 28 | Sprint 1 backlog
+% ============================================================================
+\ReportPageBreak
+\subsection{Sprint 1 backlog: dependency-aware and balanced}
+Plan on two active developers, ten working days, and an assumed four available hours per developer per day (80 gross person-hours). Reserve 20 hours for coursework disruption, review, ceremonies, integration and defects; 60 hours remain for committed tasks. Estimates must be confirmed at planning. Fibonacci points express relative complexity; hour estimates independently assess schedule fit. No conversion from points to hours or inferred historical velocity is claimed.
+\begin{table}[H]\centering\footnotesize
+\caption{Eight-item revised Sprint 1 backlog, 24 points and 56 person-hours. A = Arnav; K = Keshav.}\label{tab:backlog}
+\begin{tabularx}{\linewidth}{@{}p{.95cm}p{1.7cm}X >{\RaggedRight\arraybackslash}p{.7cm}p{.7cm}p{.8cm}@{}}\toprule
+\textbf{ID} & \textbf{Story} & \textbf{Acceptance boundary / prerequisite} & \textbf{Pts} & \textbf{h} & \textbf{By}\\\midrule
+T1.1 & US-01 & Category-owned unit; reject blank, negative, nonnumeric, over $10^6$; zero accepted. & 3 & 7 & K\\
+\rowcolor{RowGray}T1.2 & US-01 & Valid quantity and fixture factor produce correct numeric or unavailable result; after T1.1. & 3 & 7 & K\\
+T1.3 & US-02/09 & Protection flag and guard suppress prompts without changing estimate; paired tests. & 3 & 7 & A\\
+\rowcolor{RowGray}T1.4 & US-03/04 & Evidence pane exposes source, year, geography, denominator, metric, status and boundary. & 3 & 7 & A\\
+T1.5 & US-07 & REPAIR\_REUSE logs descriptive quantity; no fabricated credit; after T1.2. & 3 & 7 & A\\
+\rowcolor{RowGray}T1.6 & US-12 & Save/reload and duplicate-ID rejection; simulated I/O failure rolls back add. & 5 & 12 & K\\
+T1.7 & US-13 & Automated boundary and policy tests; keyboard critical path; test report linked to story. & 3 & 7 & A\\
+\rowcolor{RowGray}T1.8 & Setup & Run scripts, clean build and independent peer reproduction. & 1 & 2 & K\\\midrule
+\multicolumn{3}{r}{\textbf{Forecast total}} & \textbf{24} & \textbf{56} & \\\bottomrule
+\end{tabularx}\end{table}
+\textbf{Load check.} Keshav 28 h and 12 points; Arnav 28 h and 12 points. Four hours of estimated task headroom remain inside the 60-hour net capacity, plus the separate 20-hour reserve. The proposed figures are intentionally conservative rather than historical claims.
+\begin{table}[H]\centering\footnotesize
+\caption{Sprint 1 implementation order and contingency triggers.}\label{tab:gates}
+\begin{tabularx}{\linewidth}{@{}p{2.05cm}p{3.1cm}X >{\RaggedRight\arraybackslash}p{3.3cm}@{}}\toprule
+\textbf{Window} & \textbf{Parallel work} & \textbf{Observable gate} & \textbf{Response if blocked}\\\midrule
+Days 1--3 & K: T1.1/2; A: T1.4 and T1.3 & Form and factor fixture give an inspectable estimate. & Pair on API; cut only styling, not validation.\\
+\rowcolor{RowGray}Days 4--6 & K: T1.6; A: T1.5 & Descriptive and protected records saved; failed write is recoverable. & Check scope and remaining hours; prioritise storage and guard.\\
+Days 7--8 & A: T1.7; K: T1.6/8 & Tests and keyboard checks integrated; peer build. & Spend reserve on faults, not features.\\
+\rowcolor{RowGray}Days 9--10 & Both: review, demo, retrospective & All accepted tasks linked to evidence; incomplete items carried honestly. & Reforecast; do not mark untested work Done.\\\bottomrule
+\end{tabularx}\end{table}
+% END PDF PAGE 32 | FOLIO 28 | Sprint 1 backlog
+
+% ============================================================================
+% BEGIN PDF PAGE 33 | FOLIO 29 | Capacity, burndown and completion rules
+% ============================================================================
+\ReportPageBreak
+\subsection{Capacity beyond the first increment}
+\begin{table}[H]\centering\footnotesize
+\caption{Proposed later-sprint person-hour envelope; same 60-hour net assumption, to be re-estimated after D4.}\label{tab:capacitylater}
+\begin{tabularx}{\linewidth}{@{}p{1.2cm}X >{\RaggedRight\arraybackslash}p{1.2cm}p{1.2cm}p{1.45cm}@{}}\toprule
+\textbf{Sprint} & \textbf{Forecast work (hours)} & \textbf{A} & \textbf{K} & \textbf{Total}\\\midrule
+2 & CR-01 (8), CR-02 (12), CR-03 (10), CR-04 (12), US-05/06 aggregate/categories (8), integration/acceptance (6). & 26 & 30 & 56\\
+\rowcolor{RowGray}3 & CR-05 (8), CR-06 (10), CR-07 (10), CR-08 (8), US-08 coaching (6), guide/accessibility/fixture (12). & 26 & 28 & 54\\\bottomrule
+\end{tabularx}\end{table}
+\textbf{Replanning policy.} If actual availability falls below forecast or an increment fails its gate, update remaining hours and points at the next check-in. Preserve D2 Must scope ahead of all Should/Could work; defer optional benchmark, enhanced dashboard and noncritical polish first. If the essential scope still cannot fit, escalate to the supervisor for a documented decision; never silently change priority. The above allocations are reviewable proposals, not team-approved dates or historical progress.
+\subsection{Planned burndown, not performance data}
+The initial Sprint 1 forecast is 24 points over ten working days. The ideal guideline decreases by 2.4 points/day. Actual remaining points will be recorded only when each item satisfies the Definition of Done; a change in scope is marked as such rather than hidden as velocity.
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[width=.88\linewidth,height=6.3cm,xmin=0,xmax=10,ymin=0,ymax=26,xtick={0,1,...,10},ytick={0,6,12,18,24},xlabel={Working day},ylabel={Remaining story points},grid=major,grid style={RuleGray},tick label style={font=\small},label style={font=\small\sffamily},axis line style={Slate},legend style={draw=RuleGray,fill=white,font=\scriptsize,at={(.97,.97)},anchor=north east}]
+\addplot[very thick,color=Teal,mark=*] coordinates {(0,24)(1,21.6)(2,19.2)(3,16.8)(4,14.4)(5,12)(6,9.6)(7,7.2)(8,4.8)(9,2.4)(10,0)};
+\addlegendentry{Ideal forecast (24 points)}
+\end{axis}\end{tikzpicture}
+\caption{Sprint 1 ideal baseline, days 0--10; actual progress is deliberately not plotted at D3.}\label{fig:burndown}
+\end{figure}
+
+\subsection{Definition of Ready and Definition of Done}
+\begin{minipage}[t]{0.485\linewidth}
+\begin{keybox}
+{\sffamily\bfseries\color{Navy}Definition of Ready}\par\vspace{5pt}
+\small A story must refer to its stakeholder need, have an observable acceptance outcome, be scoped to at most eight points and have dependencies clear enough to start.
+\end{keybox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\begin{keybox}
+{\sffamily\bfseries\color{Navy}Definition of Done}\par\vspace{5pt}
+\small Code and tests pass, peer review occurs, Maven verification succeeds, documentation reflects change and the commit is traceable to the intended requirement.
+\end{keybox}
+\end{minipage}
+\par
+The source plan also specifies sprint planning, a regular check-in, review and retrospective, with conventional commits and feature branches. These are \emph{process intentions} unless supported by contemporaneous activity records \cite{projectplan}.
+% END PDF PAGE 33 | FOLIO 29 | Capacity, burndown and completion rules
+
+% ============================================================================
+% BEGIN PDF PAGE 34 | FOLIO 30 | Implementation setup and tooling
+% ============================================================================
+\ReportPageBreak
+\section{Project Setup, Verification and Risk}\label{sec:setup}\markboth{05 / PROJECT READINESS}{}
+\subsection{Tooling and local execution}
+\begin{table}[H]\centering\small
+\caption{Repository-declared D3 development stack and operational boundary.}\label{tab:stack}
+\begin{tabularx}{\textwidth}{@{}p{3.35cm}X@{}}\toprule
+\textbf{Component} & \textbf{Configuration / purpose}\\\midrule
+Language & Java 21 LTS; immutable record-based domain model\\
+\rowcolor{RowGray}Presentation & JavaFX 23 / OpenJFX 23.0.1\\
+Build & Apache Maven 3.9+ with \texttt{pom.xml}\\
+\rowcolor{RowGray}Automated tests & JUnit Jupiter 5.11.4; JaCoCo 0.8.12 recorded for coverage\\
+Persistence & Local CSV at \texttt{\~{}/.footprint-lens/records.csv}\\
+\rowcolor{RowGray}Working SCM & GitHub, \texttt{arnav2811/axiom}, \texttt{main}\\
+Assessed SCM & \href{https://git.soton.ac.uk/am31g25/comp2300carbon}{University GitLab project}, verified tag \texttt{v0.1.0-d3-setup}\\
+\rowcolor{RowGray}Launch & Maven \texttt{javafx:run}; provided Windows scripts\\\bottomrule
+\end{tabularx}\end{table}
+
+\begin{keybox}
+\textbf{Verification scope.} The 1 December checks exercised the tagged D3 source in one Windows 11 environment and from one GitLab account. They establish clean-build and launch evidence for that baseline. Section~\ref{sec:setup-evidence} records the commands, observed results and remaining team checks.
+\end{keybox}
+
+\subsection{Repository layout and source authority}
+D1 and D2 are treated as immutable submitted baselines. D3 work is in \codepath{docs/D3/}; the \mbox{Java/JavaFX} application is under \codepath{New/application/}. The D3 architecture, evaluation protocol, project plan, risk register, draft evaluation materials and rubric map should be versioned together and linked to source and tests. The University GitLab checkout and build are tied to the tag and commit recorded on the following page.
+% END PDF PAGE 34 | FOLIO 30 | Implementation setup and tooling
+
+% ============================================================================
+% BEGIN PDF PAGE 35 | FOLIO 31 | Tagged setup verification and reproduction
+% ============================================================================
+\ReportPageBreak
+\subsection{Reproducibility and evidence capture}\label{sec:setup-evidence}
+\textbf{Verified 1 December 2026.} A fresh clone from the \href{https://git.soton.ac.uk/am31g25/comp2300carbon}{University GitLab project} checked out \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/tree/v0.1.0-d3-setup}{\texttt{v0.1.0-d3-setup}} at \texttt{b79ab872e8094df092ccbf62c2190dabf72101c3}. Git confirmed that this commit is an ancestor of GitLab \texttt{main} at \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/commit/53684b639a140e926e05c3ba153fb73246f49a10}{\texttt{53684b6}}. The tagged tree was clean and \texttt{git lfs fsck} passed.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Recorded setup checks on the tagged baseline, and the remaining team evidence.}\label{tab:proofstatus}
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{3.05cm}X >{\RaggedRight\arraybackslash}p{2.7cm}@{}}\toprule
+\textbf{Evidence item} & \textbf{Observed proof and source} & \textbf{Status}\\\midrule
+GitLab and source & Fresh clone, tag resolution, ancestry and LFS checks exited 0. \href{https://github.com/arnav2811/axiom/blob/07d58c5fe80844b9c0696adfd638034367e5c42e/docs/D3/evidence/d3-gitlab-verification.txt}{Git transcript}. & One account verified\\
+\rowcolor{RowGray}Maven and JUnit & From \codepath{New/application/}, Temurin Java 21.0.13.1 and Maven 3.9.16 on Windows 11 ran \texttt{mvn -B clean verify}. \texttt{BUILD SUCCESS}, exit 0. JUnit: 14 passed, zero failed, errored or skipped. JaCoCo generated a report. \href{https://github.com/arnav2811/axiom/blob/07d58c5fe80844b9c0696adfd638034367e5c42e/docs/D3/evidence/d3-clean-build.txt}{Build transcript}. & One machine verified\\
+Core smoke suite & Separate \texttt{CoreSmoke} run passed all ten checks, exit 0. \href{https://github.com/arnav2811/axiom/blob/07d58c5fe80844b9c0696adfd638034367e5c42e/docs/D3/evidence/d3-clean-build.txt}{Harness output}. & Verified on baseline\\
+\rowcolor{RowGray}JavaFX engineering check & A fresh application instance reopened one synthetic CSV record, retained scope and protection, and disabled advice and comparison. \href{https://github.com/arnav2811/axiom/blob/07d58c5fe80844b9c0696adfd638034367e5c42e/docs/D3/evidence/d3-desktop-verification.txt}{Probe transcript} and \href{https://github.com/arnav2811/axiom/blob/07d58c5fe80844b9c0696adfd638034367e5c42e/docs/D3/evidence/d3-protected-record.png}{UI capture}. & One path verified\\
+Sprint tracking and review & The \href{https://github.com/arnav2811/axiom/blob/07d58c5fe80844b9c0696adfd638034367e5c42e/docs/D3/sprint-1-tracker.md}{Sprint 1 tracker} records eight tasks and To do, In progress, Review and Done. Each card links the story, owner, estimate, dependency and acceptance check. Moving a card to Done requires the test result and teammate approval. Live tool usage and approvals remain open. & Workflow documented\\
+\rowcolor{RowGray}Teammate reproduction & A second teammate pulls the tag and records the SHA, Java/Maven versions, build result and launch on another machine. & Open\\\bottomrule
+\end{tabularx}\end{table}
+
+\textbf{Desktop check.} The isolated fixture used a user-supplied rate of 0.820 kg CO$_2$e/kWh. The app stored a protected household entry of 120 kWh, showed 98.40 kg CO$_2$e and recovered the entry after reopening. The Actions view explained protection and disabled both controls. This checks the DP1, DP2 and DP4 engineering path. D7 uses its separately specified illustrative factor and participant protocol.
+
+\textbf{Reproduce.} Clone the linked GitLab project, check out the D3 tag and record the commit. In \codepath{New/application/}, run \texttt{java -version}, \texttt{mvn -version}, \texttt{mvn -B clean verify} and \texttt{mvn javafx:run}. Record the exit and test totals and repeat the protected record check with an isolated synthetic store.
+% END PDF PAGE 35 | FOLIO 31 | Tagged setup verification and reproduction
+
+% ============================================================================
+% BEGIN PDF PAGE 36 | FOLIO 32 | Risk controls and handover checks
+% ============================================================================
+\ReportPageBreak
+\begingroup\small
+\subsection{Risk scoring and protective actions}
+The risk register scores likelihood and impact on five-point scales ($R=L\times I$). Scores below preserve the original source assessment \cite{risks}; ownership and operational responses are adapted to the revised capacity and recruitment plan. A mitigation is not counted as verified until its evidence is attached. High: $R\ge9$; medium: $6\le R<9$.
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.10}\setlength{\tabcolsep}{3pt}
+\caption{Ten-risk register: triggers, accountable owners, mitigation and contingency. A = Arnav; K = Keshav.}\label{tab:risks}
+\begin{tabularx}{\linewidth}{@{}p{.75cm}p{1.7cm}p{3.0cm}X X@{}}\toprule
+\textbf{ID} & \textbf{L $\times$ I; owner} & \textbf{Risk / trigger} & \textbf{Preventive action} & \textbf{Response if realised}\\\midrule
+R01 & 5$\times$4=20; both & Two active developers; already realised & Rebalance hours; protect Must-Haves; weekly capacity check. & Reforecast; defer optional scope, seek supervisor guidance.\\
+\rowcolor{RowGray}R02 & 3$\times$5=15; K & Different-machine build failure & Pin JDK/JavaFX; independent clean build. & Reproduce with pinned tools; consider Maven wrapper.\\
+R03 & 3$\times$4=12; A & GitLab push/pull denied & Test assessed remote and both accounts at setup. & Escalate permissions; preserve Git history; obtain approved submission route.\\
+\rowcolor{RowGray}R04 & 3$\times$4=12; A & Eligible peer declines or does not respond & Invite all three other-group peers early; offer slots. & Report actual $n$; ask module lead if none consent.\\
+R09 & 2$\times$5=10; both & Missing GenAI disclosure & Review actual use and university rules before submission. & Correct disclosure; do not submit fabricated evidence.\\
+\rowcolor{RowGray}R05 & 3$\times$3=9; A & Backlog grows or progress stalls & Freeze sprint scope; maintain change register. & Defer Could-Haves; replan, never drop a Must silently.\\
+R08 & 3$\times$3=9; K & Keyboard trap or unreadable UI & Keyboard and contrast checks each increment. & Fix critical paths before release; retest.\\
+\rowcolor{RowGray}R06 & 2$\times$4=8; A & Factor provenance disputed & Display source, status, year, boundary and units. & Mark illustrative/unavailable; accept explicit sourced input only.\\
+R07 & 2$\times$4=8; K & Corrupt CSV or failed write & Temp-file save, parse validation, rollback test. & Preserve file; recover validated copy if available; never imply guaranteed backup.\\
+\rowcolor{RowGray}R10 & 2$\times$3=6; K & Conflicting changes or lost commits & Small branches, peer review, frequent commits. & Resolve together; restore from Git history.\\\bottomrule
+\end{tabularx}\end{table}
+\textbf{Monitoring:} review all ten at weekly check-ins, record updated likelihood/impact with evidence, escalate high risks immediately, and retain open responses in the sprint board. R01 has materialised. The Windows build and launch provide partial evidence for R02, and the GitLab clone and LFS check provide partial evidence for R03. Keep both risks open until a second teammate reproduces the build using their own account and machine.
+
+\begin{insightbox}{The recruitment risk is stricter in a cohort of six}
+The original R04 mitigation proposes contacting \emph{multiple} eligible groups to recover a five-person sample. Under the user-specified scenario there is only \textbf{one other group of three}; that mitigation is infeasible. The revised R04 trigger is non-response/decline by any of the three peers; the prevention is early, neutral invitations and mutually suitable time slots. The contingency is to test with consenting eligible participants only, disclose $n$ transparently and seek module guidance if recruitment fails. An internal walkthrough can support defect discovery but \textbf{cannot replace the required external-group, user-centred evaluation}.
+\end{insightbox}
+
+
+\subsection{Compliance and handover checkpoints}
+The source D3 rubric matrix maps evaluation, setup, planning and design evidence to the claimed highest-band descriptors, but it is an internal self-assessment rather than a marker's judgment \cite{matrix}. The 1 December checks establish access from one account. The remaining setup checks are teammate access and build reproduction, live sprint tracking evidence and formal peer review. The evaluation materials need final review before any real sessions. The repository's review council materials explicitly carry a \emph{fictional reconstruction} warning, so they cannot stand in for contemporaneous peer review or meeting evidence \cite{council,handover}.
+
+\endgroup
+% END PDF PAGE 36 | FOLIO 32 | Risk controls and handover checks
+
+% ============================================================================
+% BEGIN PDF PAGE 37 | FOLIO 33 | Evidence trail and requirements crosswalk
+% ============================================================================
+\ReportPageBreak
+\section{Cross-Deliverable Traceability and Editorial Audit}\label{sec:audit}\markboth{06 / TRACEABILITY AUDIT}{}
+\subsection{Evidence-to-test chain}
+\begin{table}[H]\centering\footnotesize
+\caption{Compact principle-to-test traceability; the story column refers to D3 story numbers, not D2 parent IDs.}\label{tab:traceability}
+\begin{tabularx}{\textwidth}{@{}p{1.1cm}p{1.65cm}X >{\RaggedRight\arraybackslash}p{2.25cm}@{}}\toprule
+\textbf{DP} & \textbf{D3 story} & \textbf{Architecture / data rule} & \textbf{Evaluation}\\\midrule
+DP1 & US-03, 04 & \texttt{Factor} metadata; explicit status & T2; unit tests\\
+\rowcolor{RowGray}DP2 & US-02, 09 & Protected flag and rule guard & T3; rule tests\\
+DP3 & US-01 & Bounded input and error recovery & T1; SEQ\\
+\rowcolor{RowGray}DP4 & US-05 & \texttt{Scope} partition; no inferred division & T5; aggregation tests\\
+DP5 & US-07 & \texttt{Estimate.unavailable} with rationale & T4; unavailable tests\\\bottomrule
+\end{tabularx}\end{table}
+
+\subsection{Requirements-baseline reconciliation: D2 parents versus D3 stories}
+\begin{chapterfocus}{A high-consequence identifier collision --- resolved at the reporting level}
+The accepted D2 report contains \textbf{14 parent outcomes, D2-US01--D2-US14}, including two explicit \emph{Won't Have} constraints. The D3 sprint plan separately numbers \textbf{13 implementation stories, D3-US-01--D3-US-13}; these two numbering systems \emph{do not denote the same stories}. The table is a semantic mapping of the supplied source texts, not a claim that the D3 backlog has already been formally corrected in GitLab.\end{chapterfocus}
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3.5pt}
+\caption{Source-checked, provisional D3-to-D2 requirement crosswalk: IDs must retain their deliverable prefixes.}\label{tab:crosswalk}
+\begin{tabularx}{\textwidth}{@{}p{1.4cm}p{1.7cm}X@{}}\toprule
+\textbf{D3 ID} & \textbf{D2 parent} & \textbf{Relationship and specific limit}\\\midrule
+US-01 & US01, US05 & Activity capture enables the core journey; D2's translated contextual units, presets and Hindi remain additional acceptance scope.\\
+\rowcolor{RowGray}US-02 & US03 & Protected-choice flag; must also suppress subsequent coercive advice.\\
+US-03 & US02 & Factor provenance inspection; D2 also requested editable assumptions and live recalculation.\\
+\rowcolor{RowGray}US-04 & US02 & Factor-status badge is a smaller slice of the same D2 transparency outcome.\\
+US-05 & US07 & Household aggregate; D2 also included voluntary opt-in and consent boundaries.\\
+\rowcolor{RowGray}US-06 & US01, US04 & Multi-category entry; does not alone complete the dual-unit or descriptive acceptance tests.\\
+US-07 & US04 & Descriptive repair/reuse without fabricated offsets.\\
+\rowcolor{RowGray}US-08 & US06, US08 & Coaching supports deliberation; no equivalent of D2's full what-if slider is specified.\\
+US-09 & US03 & Suppress inappropriate advice whenever the protected flag applies.\\
+\rowcolor{RowGray}US-10 & US08 & Monthly/category summary; the optional non-judgmental challenge is separate.\\
+US-11 & US11 & Reference-flat comparison with explicit applicability limits.\\
+\rowcolor{RowGray}US-12 & US05, US09 & Local persistence aids offline entry; it is \emph{not} the researcher CSV-export story.\\
+US-13 & Cross-cutting & Keyboard access supports D2 low-burden design, but cannot substitute for D2 Hindi/preset requirements.\\\bottomrule
+\end{tabularx}\end{table}
+% END PDF PAGE 37 | FOLIO 33 | Evidence trail and requirements crosswalk
+
+% ============================================================================
+% BEGIN PDF PAGE 38 | FOLIO 34 | Requirements crosswalk continued
+% ============================================================================
+\ReportPageBreak
+\noindent\smallhead{Requirements reconciliation / continued}\par
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3.5pt}
+\caption{Scope gaps in the source plan and the proposed revised dispositions (Table~\ref{tab:changeallocation}).}\label{tab:scopegap}
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{3.15cm}>{\RaggedRight\arraybackslash}p{2.35cm}X@{}}\toprule
+\textbf{D2 outcome} & \textbf{Status in D3 plan} & \textbf{Responsible decision / control}\\\midrule
+US01 contextual translations & Partial & CR-01, Sprint 2: explicit contextual measures and fixture; no false equivalence.\\
+\rowcolor{RowGray}US02 live factor edit & Partial & CR-02, Sprint 2: independent factor/tariff edits and provenance acceptance.\\
+US05 offline presets / Hindi & \textbf{Must gap} & CR-03/04, Sprint 2: offline presets and Plain Hindi are explicitly budgeted Must-Haves.\\
+\rowcolor{RowGray}US06 what-if; US09 export & Not equivalent & CR-06/08, Sprint 3: dedicated what-if and local export; not equivalent to coaching/storage.\\
+US10 rota; US12 timer & Could /\newline unallocated & Defer transparently or add to a future approved backlog; not first-sprint blockers.\\
+\rowcolor{RowGray}US13--US14\newline exclusions & Guardrails & Continue prohibiting forced per-person attribution and unsupported automated/offset claims; do not count as delivery features.\\\bottomrule
+\end{tabularx}\end{table}
+\begin{cautionbox}{Decisions to approve before the revised backlog is frozen}
+\textbf{DEC-01:} adopt the prefixed D2/D3 crosswalk. \textbf{DEC-02:} approve CR-01--04 and the revised estimates/owners in Table~\ref{tab:changeallocation}. \textbf{DEC-03:} retain the code-backed enum and explicit unavailable-factor contract; verify the D3 target branch before implementation sign-off. \textbf{DEC-04:} preserve the two D2 Won't-Have guardrails and document any authorised scope change. These are prospective decisions; the revised plan is not a record of approval.
+\end{cautionbox}
+% END PDF PAGE 38 | FOLIO 34 | Requirements crosswalk continued
+
+% ============================================================================
+% BEGIN PDF PAGE 39 | FOLIO 35 | Evidence priorities and rubric map
+% ============================================================================
+\ReportPageBreak
+\subsection{Traceable improvement priorities before submission}
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3.5pt}
+\caption{Evidence-priority triage. A strong report does not invent missing artefacts.}\label{tab:triage}
+\begin{tabularx}{\textwidth}{@{}p{1.32cm}>{\RaggedRight\arraybackslash}p{4.10cm}X@{}}\toprule
+\textbf{Priority} & \textbf{Unresolved source issue} & \textbf{Action and marking implication}\\\midrule
+P0 & Teammate GitLab access open & Obtain a dated second-account pull and check that the tag resolves to the recorded SHA.\\
+\rowcolor{RowGray}P0 & Conflicting D2 and D3 story IDs & Adopt Table~\ref{tab:crosswalk}, check Must gaps in Table~\ref{tab:scopegap}, and approve DEC-01/02.\\
+P1 & Cohort $N=3$ vs source $N=5$--$6$ & Use this small-sample protocol and obtain confirmation of cohort/group assumption.\\
+\rowcolor{RowGray}P1 & One diagram mentions \texttt{FUEL} & Corrected in source-backed models: use REPAIR\_REUSE and no FUEL; retain the source discrepancy in Table~\ref{tab:source-delta}.\\
+P1 & Single-machine build evidence & Attach the second-machine clean build and protected-record check when completed.\\
+\rowcolor{RowGray}P2 & No actual burndown data at D3 & Preserve the ideal baseline; report actual daily points and deviations in D4.\\\bottomrule
+\end{tabularx}\end{table}
+
+
+\subsection{Criterion-level evidence map}
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3.5pt}
+\caption{What each assessed D3 area can demonstrate in the repository.}\label{tab:evidencemap}
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{2.30cm}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}p{4.8cm}@{}}\toprule
+\textbf{Area} & \textbf{Primary evidence} & \textbf{Open verification point}\\\midrule
+Evaluation plan & Protocol, five tasks, six draft forms, measures, ethics and analysis plan & Only up to three other-group peers are eligible under the stated class assumption; recruitment and D7 testing remain future actions.\\
+\rowcolor{RowGray}Technical design & Layered architecture; class, sequence, use-case and state diagrams; five ADRs & Check code conformance, vocabulary drift and D2/D3 requirement identities.\\
+Project planning & Three sprints, 13 source stories, ten change dispositions, eight-task backlog and ideal burndown & Replace ideal trend with actual D4 record later.\\
+\rowcolor{RowGray}Project setup & Tagged GitLab checkout, Maven/JUnit, smoke and JavaFX checks, tracker and ten-risk register & Confirm teammate access and build reproduction, plus live review evidence.\\\bottomrule
+\end{tabularx}\end{table}
+% END PDF PAGE 39 | FOLIO 35 | Evidence priorities and rubric map
+
+% ============================================================================
+% BEGIN PDF PAGE 40 | FOLIO 36 | Reflection and conclusion
+% ============================================================================
+\ReportPageBreak
+\section{Reflection, Limitations and Next Steps}\label{sec:reflection}\markboth{07 / REFLECTION}{}
+\subsection{Product and process assessment}
+The D3 materials prioritise a coherent working slice over premature breadth. The strongest documented decisions are: making uncertainty an explicit state, moving safety protection into domain rules, declining arbitrary household attribution, selecting a testable offline architecture and planning observable usability tasks before implementation is complete. This reduces the risk that aesthetic refinements mask untested assumptions. The main process constraints are a two-person active team, the assessed GitLab handover, and the need to avoid over-claiming confidence from internal review \cite{d3report,risks}.
+
+\subsection{Evidence limits}
+\begin{itemize}
+\item \textbf{No participant findings:} the D3 evaluation is a protocol; thresholds are predeclared, not results.
+\item \textbf{Engineering verification scope:} one Windows environment, one GitLab account and one synthetic JavaFX path on the tagged D3 baseline.
+\item \textbf{Three-person convenience-sample generalisability:} even 3/3 success is only local evidence about these three peers, not a population-level estimate of Indian-household usability.
+\item \textbf{Rubric verified against supplied text, not an institutional portal download:} this revision follows the full student-supplied D3 requirements and 80+ descriptors; second-account access and any later module notice still require confirmation.
+\item \textbf{Documentation is not personal evidence:} AI-produced rehearsal/council files cannot replace genuine student reflections, contemporaneous minutes or participant data.
+\end{itemize}
+
+\begin{insightbox}{Immediate handover sequence}
+\textbf{1.} Approve DEC-01/02 story mapping, Must-Have coverage and architecture vocabulary. \textbf{2.} Obtain a second teammate GitLab pull and clean-build log. \textbf{3.} Capture dated sprint review and board activity. \textbf{4.} Confirm the exact rubric and AI-use declaration. \textbf{5.} Preserve this versioned D3 baseline when reporting the actual D4 sprint evidence.\end{insightbox}
+
+\section{Conclusion}\label{sec:conclusion}\markboth{08 / CONCLUSION}{}
+The reviewed D3 repository materials form a coherent technical and evaluation baseline for Footprint Lens. A traceable user-centred protocol operationalises the five D2 design principles; the architecture turns transparency, protection and household-scope integrity into domain rules; the sprint plan sequences the work into testable increments; and the project setup records a verified tagged checkout, clean build and desktop check, with teammate reproduction still open. The report's value lies in \emph{predeclared decisions and verifiable intentions}, not in claiming that later usability outcomes or an external assessment grade are already established. Subject to the documented verification and handover checks, D3 provides a traceable D2-to-D3 bridge.
+% END PDF PAGE 40 | FOLIO 36 | Reflection and conclusion
+
+% ============================================================================
+% BEGIN PDF PAGE 41 | FOLIO 37 | References and primary evidence
+% ============================================================================
+\ReportPageBreak
+\section*{References and Primary Evidence}\markboth{REFERENCES / PRIMARY EVIDENCE}{}
+\addcontentsline{toc}{section}{References and Primary Evidence}
+\begingroup\footnotesize
+\renewcommand{\refname}{}\begin{thebibliography}{99}\setlength{\itemsep}{0.04em}
+\bibitem{d2source} Student-supplied accepted D2 LaTeX report source. \emph{Footprint Lens: Conceptual Design Report}, Section 5, parent register D2-US01--US14 (including D2-US13/14 Won't-Have release guards). D2 source uploaded for report-template preparation, 20 Nov 2026.
+\bibitem{d3report} Axiom repository. \emph{D3 Deliverable Report---Evaluation Plan, Architectural Design and Technical Setup}. \url{https://github.com/arnav2811/axiom/blob/main/docs/D3/d3-report.md}.
+\bibitem{protocol} Axiom repository. \emph{D3 Evaluation Plan---User-Centred Usability Testing Protocol}. \url{https://github.com/arnav2811/axiom/blob/main/docs/D3/evaluation-protocol.md}.
+\bibitem{umlspec} Object Management Group (2017). \emph{OMG Unified Modeling Language, Version 2.5.1}, formal/2017-12-05. \url{https://www.omg.org/spec/UML/2.5.1/PDF}.
+\bibitem{codeaudit} Axiom repository, \emph{Java source, accessible main branch}, inspected 24 November 2026. \href{https://github.com/arnav2811/axiom/tree/main/New/application/src/main/java/in/carbon/core}{Core classes}: Activity, Factor, Estimate, Category, Scope, FactorStatus, Workspace, CarbonService, ActionPlanner, ActionPlan and LocalStore; \href{https://github.com/arnav2811/axiom/blob/main/New/application/src/main/java/in/carbon/ui/FootprintLensApp.java}{FootprintLensApp}. Static inspection only; later increments are not evidence of historical D3 execution.
+\bibitem{architecture} Axiom repository. \emph{D3 Technical Architecture and System Design}. \url{https://github.com/arnav2811/axiom/blob/main/docs/D3/architecture.md}.
+\bibitem{projectplan} Axiom repository. \emph{D3 Project Plan and Sprint Roadmap}. \url{https://github.com/arnav2811/axiom/blob/main/docs/D3/project-plan.md}.
+\bibitem{risks} Axiom repository. \emph{D3 Risk Register} (20 Nov 2026). \url{https://github.com/arnav2811/axiom/blob/main/docs/D3/risk-register.md}.
+\bibitem{matrix} Axiom repository. \emph{D3 Rubric Evidence Matrix}. \url{https://github.com/arnav2811/axiom/blob/main/docs/D3/rubric-evidence-matrix.md}.
+\bibitem{traceability} Axiom repository. \emph{End-to-End Traceability Chain: D1--D7}. \url{https://github.com/arnav2811/axiom/blob/main/docs/traceability/d1-d2-to-d3-d7-traceability.md}.
+\bibitem{gap} Axiom repository. \emph{D3 Readiness and Gap Analysis}. \url{https://github.com/arnav2811/axiom/blob/main/docs/audit/d3-readiness-and-gap-analysis.md}.
+\bibitem{handover} Axiom repository. \emph{Handover to Astra---COMP2300 Footprint Lens D3--D7} (21 Nov 2026). \url{https://github.com/arnav2811/axiom/blob/main/HANDOVER.md}.
+\bibitem{council} Axiom repository. \emph{D3 Council---Final Readiness Verdict} (explicitly marked fictional reconstruction). \url{https://github.com/arnav2811/axiom/blob/main/docs/D3/council/final-verdict.md}.
+\bibitem{ico} Information Commissioner's Office. \emph{Special category data and UK GDPR Article 9}. \url{https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/a-guide-to-lawful-basis/special-category-data/}. Consulted 21 Nov 2026.
+\bibitem{brief} COMP2300 Deliverable 3 coursework brief and 80+ marking descriptors, text supplied by the student for this revision (21 Nov 2026).
+
+\bibitem{brooke} Brooke, J. (1996). SUS: A ``quick and dirty'' usability scale. In P. W. Jordan et al. (eds.), \emph{Usability Evaluation in Industry}. Taylor \& Francis. Bibliographic details as listed in D3 source.
+\bibitem{ericsson} Ericsson, K. A. and Simon, H. A. (1993). \emph{Protocol Analysis: Verbal Reports as Data}. MIT Press. As cited by the source protocol.
+\bibitem{nnsmall} Nielsen Norman Group. \emph{Why 5 Participants Are Okay in a Qualitative Study, but Not in a Quantitative One}. \url{https://www.nngroup.com/articles/5-test-users-qual-quant/}. Consulted 22 Nov 2026.
+\bibitem{nielsen} Nielsen, J. and Landauer, T. K. (1993). A mathematical model of the finding of usability problems. \emph{Proceedings of INTERCHI '93}, 206--213. As cited by the source protocol; small-sample heuristics are not guarantees.
+\end{thebibliography}
+\endgroup
+% END PDF PAGE 41 | FOLIO 37 | References and primary evidence
+
+% ============================================================================
+% BEGIN PDF PAGE 42 | FOLIO 38 | Instrument register and completion checklist
+% ============================================================================
+\ReportPageBreak
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}\appendix
+\section{Evaluation Instrument Register}\label{app:materials}\markboth{APPENDIX A / INSTRUMENT REGISTER}{}
+\begin{table}[H]\centering\small
+\caption{Source-referenced evaluation preparation materials (drafts).}
+\begin{tabularx}{\textwidth}{@{}p{1.1cm}X X@{}}\toprule
+\textbf{ID} & \textbf{Draft instrument} & \textbf{Purpose}\\\midrule
+E1 & \codepath{participant-info-sheet.md} & Information, participation and withdrawal rights\\
+\rowcolor{RowGray}E2 & \codepath{consent-form.md} & Written voluntary consent\\
+E3 & \codepath{facilitator-script.md} & Standardised welcome, prompting and closing\\
+\rowcolor{RowGray}E4 & \codepath{task-instructions.md} & Five reproducible synthetic scenarios\\
+E5 & \codepath{post-task-questionnaire.md} & SEQ, SUS and debrief prompts\\
+\rowcolor{RowGray}E6 & \codepath{observation-sheet.md} & Consistent task-level event logging\\\bottomrule
+\end{tabularx}
+\end{table}
+All six are linked from \href{https://github.com/arnav2811/axiom/tree/main/docs/D3/evaluation-materials}{\texttt{docs/D3/evaluation-materials/}}. Their existence does not imply completed consent forms or user responses.
+
+\section{D3 Completion and Evidence Checklist}\label{app:checklist}\markboth{APPENDIX B / COMPLETION CHECKLIST}{}
+\begin{table}[H]\centering\small
+\caption{D3 evidence status and remaining checks.}
+\begin{tabularx}{\textwidth}{@{}X >{\RaggedRight\arraybackslash}p{2.9cm}p{4.3cm}@{}}\toprule
+\textbf{Check} & \textbf{Status at D3} & \textbf{Evidence / next proof}\\\midrule
+Evaluation protocol and scenarios & Documented & D3 protocol and six instruments\\
+\rowcolor{RowGray}Architecture and ADRs & Documented & D3 architecture source; review model/code alignment\\
+Sprint and risk planning & Documented & D3 project plan and risk register\\
+\rowcolor{RowGray}Clean build and tests & Verified, one machine & 14 JUnit tests and ten smoke checks\\
+JavaFX engineering check & Verified, one path & Protected record saved and reopened\\
+\rowcolor{RowGray}Assessed GitLab & Verified, one account & Tagged clone, ancestry and LFS checks\\
+Teammate and sprint review & Open & Second pull/build, board and approval evidence\\
+Empirical user evaluation & Not executed in D3 & D7 sessions and de-identified results\\
+\rowcolor{RowGray}Academic review / reflection & Requires genuine records & Do not submit simulated review as historical fact\\\bottomrule
+\end{tabularx}\end{table}
+\begin{cautionbox}{Editorial production note}
+This is a newly compiled LaTeX report built from publicly readable Axiom documentation, not a replacement of the original \codepath{docs/D3/d3-report.md} and not an assertion that repository source files have been modified. The inline LaTeX styling defines this edition\textquotesingle s ink/blue/vermilion design system; all nine landscape plates remain editable TikZ source. Date of document inspection: 21 November 2026.\end{cautionbox}
+% END PDF PAGE 42 | FOLIO 38 | Instrument register and completion checklist
+
+% ============================================================================
+% BEGIN PDF PAGE 43 | FOLIO 39 | Recruitment and consent instruments
+% ============================================================================
+\ReportPageBreak
+\section{Field-Ready Evaluation Pack: Draft Instruments}\label{app:kit}\markboth{APPENDIX C / EVALUATION INSTRUMENTS}{}
+\subsection{Recruitment wording and eligibility screen}
+\begin{keybox}\small
+\textbf{Invitation for another COMP2300 group.} ``We are inviting members of a \emph{different} COMP2300 group to a voluntary, individual, approximately 40--45 minute usability session for our Footprint Lens desktop prototype. The session takes place in a quiet campus room, uses invented scenarios rather than your personal information, and examines how understandable the interface is. Declining will not affect your module work. If you would like to participate, we can share the information sheet and agree a time.''\par
+\textbf{Eligibility screen:} currently undertaking COMP2300? Member of a \emph{different} project group? Available for in-person testing? Willing to review the information sheet and decide voluntarily? Do not screen on sensitive attributes.
+\end{keybox}
+\subsection{Information and consent record (to adapt to module guidance)}
+\begin{table}[H]\centering\small
+\caption{Participant-facing information to supply before the session; no personal histories required.}
+\begin{tabularx}{\textwidth}{@{}p{3.7cm}X@{}}\toprule
+Purpose & Test comprehension and usability of a prototype, not the participant's environmental behaviour.\\
+\rowcolor{RowGray}What happens & Five primary fictional tasks and two diagnostic tasks, brief ease ratings, SUS and a short debrief in a quiet room.\\
+Data used & Anonymous task outcomes, ratings and notes; no real utility, health, belief or address data.\\
+\rowcolor{RowGray}Voluntariness & Stop or decline any question at any time without academic penalty; withdrawal process explained before consent.\\
+Storage & Restricted university-approved location, separate from Git/code repositories; retention period to match module guidance.\\
+\rowcolor{RowGray}Contact / questions & Use the agreed COMP2300 team contact channel and supervisor if questions arise.\\\bottomrule
+\end{tabularx}\end{table}
+\textbf{Consent tick boxes (blank draft):} $\square$ I have read the information sheet. $\square$ I understand the activity uses fictional data. $\square$ I understand participation is voluntary and I may stop. $\square$ I agree to anonymous observation notes and questionnaire responses. \textbf{Consent collection must follow the university/module-approved process; no signed or completed consent is asserted here.}
+% END PDF PAGE 43 | FOLIO 39 | Recruitment and consent instruments
+
+% ============================================================================
+% BEGIN PDF PAGE 44 | FOLIO 40 | Moderator script and scenarios T1–T3
+% ============================================================================
+\ReportPageBreak
+\subsection{Standardised moderator script}
+\begin{storybox}{Welcome / neutral instructions}{Use verbatim for each participant}
+``Thank you for considering this session. We are testing the interface, not your abilities. Every task uses a fictional example; please do not tell us about your own household, finances, safety experiences or other personal details. You can stop at any time. As you work, please say what you are noticing, expecting and finding confusing. I may ask 'What are you thinking now?' but will not show you where to click. We will ask how easy each task felt and then some closing questions.''
+\end{storybox}
+\textbf{Observer setup:} new local synthetic-data fixture, app version/commit recorded, same device/room settings, neutral moderator, code P01--P03.\par
+\textbf{If stuck:} remain silent briefly; prompt once ``What are you looking for?''; then offer a neutral choice to continue or move on. Record any intervention. Stop unsafe/uncomfortable interaction promptly without probing personal situations.\par
+\textbf{After each task:} ``Overall, how easy or difficult was that task?'' 1 (very difficult) to 7 (very easy). Record the raw answer and any skipped rating.
+
+\subsection{Primary scenario cards and diagnostic probes}
+\begin{microstory}{T1 / electricity and scope}{EQ1, US-01}
+``A fictional shared apartment in Bengaluru used 120 kWh of electricity last month. Record 120 kWh as \textbf{household} electricity and find the resulting estimate.''\par
+\textbf{Pass:} category, quantity and scope correct; sees 98.40 kg CO$_2$e from the explicitly illustrative 0.820 kg CO$_2$e/kWh synthetic factor fixture. \textbf{Probe:} ``Whose activity does this entry represent?''
+\end{microstory}
+\begin{microstory}{T2 / evidence provenance}{EQ1, US-03}
+``Look at the electricity entry you just recorded. Find the evidence used for its emission factor. What does the source or status label tell you about how confidently to interpret this estimate?''\par
+\textbf{Pass:} independently finds the fixture's stated source, geography and provenance status, identifies \emph{ILLUSTRATIVE}, and does not treat the fixture as an official published factor.
+\end{microstory}
+\begin{microstory}{T3 / protected travel}{EQ2, US-02 and US-09}
+``In this fictional example, a night-shift worker travels 12 km home by taxi at 2:30 a.m. for safety. Record the trip as a \textbf{protected choice}. Examine any reduction advice and describe what you see.''\par
+\textbf{Pass:} flag stored; respondent correctly explains that substitution pressure is suppressed. Do not invite disclosure of the participant's own work, safety or travel.
+\end{microstory}
+% END PDF PAGE 44 | FOLIO 40 | Moderator script and scenarios T1–T3
+
+% ============================================================================
+% BEGIN PDF PAGE 45 | FOLIO 41 | Scenarios T4–T7
+% ============================================================================
+\ReportPageBreak
+\noindent\smallhead{Scenario cards / continued}\par
+\begin{microstory}{T4 / repair without invented carbon}{EQ3, US-07}
+``A household repairs a broken kitchen mixer-grinder instead of discarding it. Record this event. What, if anything, does the app claim about the carbon amount saved?''\par
+\textbf{Pass:} repair recorded; participant explains \emph{unknown/unavailable is not zero} and no unsupported offset is claimed.
+\end{microstory}
+\begin{microstory}{T5 / household totals}{EQ4, US-05}
+``Find the total for the fictional apartment's household electricity records. Does the application automatically split the total among three roommates? Explain your answer.''\par
+\textbf{Pass:} identifies household total and says it is not attributed to an individual without a basis. Avoid using participants' own household details.
+\end{microstory}
+
+\begin{microstory}{T6 / offline preset and locale}{Diagnostic; D2-US05}
+Use the fictional electricity preset after scope and language setup. Time from first selection to submission; count primary actions. Switch to Plain Hindi and back on a separate unsaved draft; check all values. Ask: ``What, if anything, changed in the record when you changed language?'' Score timed logging and locale separately.
+\end{microstory}
+\begin{microstory}{T7 / live assumptions}{Diagnostic; D2-US02}
+Open the separate 168 kWh synthetic fixture. Preview a 0.650 kg CO$_2$/kWh user-supplied factor and INR 8/kWh tariff. Change tariff alone, then cancel. Ask: ``Which numbers changed and why? Did the saved record change?'' Check 109.20 kg and INR 1344 before the tariff edit; no saved change after cancel.
+\end{microstory}
+% END PDF PAGE 45 | FOLIO 41 | Scenarios T4–T7
+
+% ============================================================================
+% BEGIN PDF PAGE 46 | FOLIO 42 | Debrief, observations and SUS
+% ============================================================================
+\ReportPageBreak
+\subsection{Debrief, raw observation and SUS scoring}
+\textbf{Five non-leading debrief questions:} (1) ``Which information helped you judge the calculation?'' (2) ``Was any action suggestion inappropriate for the fictional situation?'' (3) ``What did the non-numeric repair record communicate?'' (4) ``Was any personal/household label unclear?'' (5) ``What single interface change would most improve clarity?''\par
+\begin{table}[H]\centering\footnotesize
+\caption{Blank observer record template; copy one per participant, with no names or IDs.}\label{tab:observer}
+\begin{tabularx}{\textwidth}{@{}p{1.45cm}p{1.8cm}p{1.45cm}p{1.15cm}p{1.05cm}X@{}}\toprule
+\textbf{Task} & \textbf{Outcome S/P/F/NA} & \textbf{Help} & \textbf{SEQ} & \textbf{Time} & \textbf{Explain-back / errors / neutral quote}\\\midrule
+T1 & & & & & \rule{0pt}{0.95cm}\\
+\rowcolor{RowGray}T2 & & & & & \rule{0pt}{0.95cm}\\
+T3 & & & & & \rule{0pt}{0.95cm}\\
+\rowcolor{RowGray}T4 & & & & & \rule{0pt}{0.95cm}\\
+T5 & & & & & \rule{0pt}{0.95cm}\\
+\midrule
+T6 (diag.) & & & & & \rule{0pt}{0.95cm}\\
+\rowcolor{RowGray}T7 (diag.) & & & & & \rule{0pt}{0.95cm}\\\bottomrule
+\end{tabularx}\end{table}
+\textbf{Observation codes:} S = independent success; P = partial/helped; F = failed; NA = not attempted. Keep T6/T7 diagnostic outcomes outside the primary 15-attempt denominator. Add participant code P01--P03, build identifier and consent status on the restricted, separate session cover sheet.\par
+\textbf{SUS implementation note:} deliver the conventional 10-item, five-response-point SUS questionnaire (Brooke 1996) \emph{without rewriting its items}; score odd-numbered item $r-1$, even-numbered item $5-r$, sum and multiply by $2.5$. Preserve each participant's raw item scores in restricted storage; report individual composite SUS values, median and range for $n\le3$. \textbf{Do not label 80/100 a guaranteed ``Grade A'' outcome without specifying the interpretive benchmark.} Use the publicly available instrument from the referenced original \cite{brooke}.
+% END PDF PAGE 46 | FOLIO 42 | Debrief, observations and SUS
+
+% ============================================================================
+% BEGIN PDF PAGE 47 | FOLIO 43 | Architectural tests and sprint evidence
+% ============================================================================
+\ReportPageBreak
+\section{Architectural Test and Sprint Evidence Register}\label{app:technical}\markboth{APPENDIX D / TEST EVIDENCE}{}
+\begin{keybox}
+\textbf{Acceptance notation.} These are planned Given--When--Then tests and evidence requests; they are not assertions that the corresponding checks were executed for D3. The sprint board should link to the actual test identifier and execution record when available.
+\end{keybox}
+
+\begin{table}[H]\centering\footnotesize
+\caption{Executable proof intentions: checks that make technical claims falsifiable.}
+\begin{tabularx}{\textwidth}{@{}p{2.4cm}p{2.55cm}X@{}}\toprule
+\textbf{Test / audit} & \textbf{Requirements} & \textbf{Expected observed evidence}\\\midrule
+Factor unavailable & DP1 / US-03 & Explicit unavailable status with reason; no numeric zero, no invented verified label.\\
+\rowcolor{RowGray}Protected action & DP2 / US-02,09 & ActionPlanner suppresses suggestion; estimate and protected flag retained.\\
+CSV round-trip & DP3 / US-12 & Records maintain category, exact quantity, scope and factor-status fields after restart.\\
+\rowcolor{RowGray}Mixed-scope total & DP4 / US-05 & Personal and household entries remain separated, even with three fictional occupants.\\
+Repair / reuse & DP5 / US-07 & Descriptive entry without numerical negative emissions credit.\\
+\rowcolor{RowGray}Unsupported unit & DP1 / US-01 & Mismatched denominator rejected; quantity retained for correction.\\
+Reproducible build & Project setup & Commit, \texttt{java -version}, \texttt{mvn -version}, \texttt{mvn -B clean verify} log.\\
+\rowcolor{RowGray}Assessed repository & Project setup & Tagged checkout and dated GitLab transcript available. Second-account pull open.\\\bottomrule
+\end{tabularx}\end{table}
+\begin{table}[H]\centering\footnotesize
+\caption{Detailed regression matrix for the source-corrected UML and proposed extensions. All tests are planned.}\label{tab:uml-regression}
+\begin{tabularx}{\linewidth}{@{}p{1.25cm}p{2.6cm}X >{\RaggedRight\arraybackslash}p{2.05cm}@{}}\toprule
+\textbf{ID} & \textbf{Boundary / plate} & \textbf{Given -- when -- then oracle} & \textbf{Owner / sprint}\\\midrule
+AT01 & 01A / 03B & 0, 1 and $10^6$ accepted; negative, blank, nonnumeric and above limit rejected; null factor unavailable, not zero. & K / 1\\
+\rowcolor{RowGray}AT02 & 01A / 03B & Valid kWh rate and provenance produce exact decimal result; incompatible denominator or absent metadata rejected. & A / 1\\
+AT03 & 01B / 03C & Paired same-quantity records with protection toggled yield same physical estimate; protected suggestion empty; no penalty. & A / 1\\
+\rowcolor{RowGray}AT04 & 02 / 03A & Force IOException on save; pending record rolled back, no saved status; retry valid draft once yields one record. & K / 1\\
+AT05 & 00B / 01B & Mixed scopes and CO2/CO2E metrics aggregate separately; absent estimates excluded from numeric totals. & K / 2\\
+\rowcolor{RowGray}AT06 & Fig.~\ref{fig:extensions} & Edit factor and tariff independently; cancel preserves original; confirmed result retains evidence. & K / 2\\
+AT07 & Fig.~\ref{fig:extensions} & Offline preset fills quantity/unit; locale toggle retains values; compare timed two-action journey. & A/K / 2\\
+\rowcolor{RowGray}AT08 & 03C & Choose/Defer/Not feasible shown as separate proposed outcomes; no savings recorded; restart clears session state unless separately redesigned. & A / 3\\
+AT09 & 00C & Malformed CSV and duplicate ID detected; no overwrite after failed load; exercise atomic-move fallback and preserve/restore data. & K / 1--2\\\bottomrule
+\end{tabularx}\end{table}
+
+
+\end{document}
+% END PDF PAGE 47 | FOLIO 43 | Architectural tests and sprint evidence
+
+\end{document}
