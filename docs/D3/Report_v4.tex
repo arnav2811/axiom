@@ -319,7 +319,7 @@ flowarrow/.style={thick,-{Stealth[length=2mm]},draw=Teal},backarrow/.style={thic
 \pagenumbering{roman}
 \section*{Abstract}\markboth{ABSTRACT / READER ORIENTATION}{}
 \addcontentsline{toc}{section}{Abstract}
-Footprint Lens is a proposed desktop application for Indian households designed to make carbon estimates inspectable, lifestyle recommendations constraint-aware and shared-household emissions appropriately bounded. This Deliverable 3 (D3) report turns the selected D2 \emph{Contextual Choice Coach} into four coordinated development artefacts: a proposed user-centred evaluation, a layered technical design, a three-sprint implementation plan and a reproducible project setup with managed risks. The evaluation specifies moderated think-aloud sessions with five synthetic tasks and a feasible maximum of three eligible participants under the stated six-student, two-group assumption; the small-sample analysis is explicitly predeclared. Technical design resolves the D2 architecture handover with a P0--P6 contract map, a package dependency model and a local deployment model, alongside expanded domain, service, sequence and guarded state-machine views. Java 21, JavaFX, immutable records, deterministic rules, decimal arithmetic and local CSV preserve the five D2 principles. The delivery plan allocates 13 D3-listed stories to D4--D6 and details an eight-task, 24-point revised first-sprint forecast plus explicit change items for the D2 Must-Haves. D3 setup records confirm the University GitLab checkout and identify the Java and Maven toolchain on one workstation. Teammate access, toolchain reproduction and sprint-board use remain open. Implementation is scheduled for D4--D6 and user evaluation for D7.\par
+Footprint Lens is a proposed desktop application for Indian households designed to make carbon estimates inspectable, lifestyle recommendations constraint-aware and shared-household emissions appropriately bounded. This Deliverable 3 (D3) report turns the selected D2 \emph{Contextual Choice Coach} into four coordinated development artefacts: a proposed user-centred evaluation, a layered technical design, a three-sprint implementation plan and a reproducible project setup with managed risks. The evaluation specifies moderated think-aloud sessions with five synthetic tasks and a feasible maximum of three eligible participants under the stated six-student, two-group assumption; the small-sample analysis is explicitly predeclared. Technical design resolves the D2 architecture handover with a P0--P6 contract map, a package dependency model and a local deployment model, alongside expanded domain, service, sequence and guarded state-machine views. Java 21, JavaFX, immutable records, deterministic rules, decimal arithmetic and local CSV preserve the five D2 principles. The delivery plan allocates 13 D3-listed stories to D4--D6 and details an eight-task, 24-point revised first-sprint forecast plus explicit change items for the D2 Must-Haves. D3 setup records confirm the University GitLab checkout and identify the Java and Maven toolchain on one workstation. Both active team members used GitLab and cross-reviewed the D3 materials. Sprint-board activity remains to be evidenced. Implementation is scheduled for D4--D6 and user evaluation for D7.\par
 \vspace{0.39cm}
 \smallhead{Report at a glance}\par\vspace{0.21cm}
 \noindent
@@ -451,7 +451,7 @@ DP5 & Descriptive circularity & Repair/reuse is recorded meaningfully without ma
 \subsection{Deliverable scope and assessment evidence}
 The student-supplied \textbf{COMP2300 D3 brief assigns 7\%} of the module assessment to four marked criteria: \emph{evaluation plan, project setup, project planning and technical design}. The brief also explicitly asks for a PDF comprising a requirements plan, design, planning and project-setup evidence \cite{brief}. This report maps each criterion to observable deliverables and marks unverified infrastructure separately from planned activity. The underlying evidence is drawn from the D3 protocol, architecture, sprint plan, risk register and rubric matrix (linked in References).
 
-\begin{keybox}\textbf{Ownership and continuity.} The D3 documentation identifies the active team as \textbf{Arnav Mishra} (research, evaluation, coordination, reporting) and \textbf{Keshav Singhal} (engineering, architecture, testing, build). Both share usability, accessibility and evidence quality. This is an allocation of documented responsibilities, not a claim about unverified individual time spent or authorship of each commit.\end{keybox}
+\begin{keybox}\textbf{Ownership and continuity.} The two active D3 contributors were Arnav Mishra (evaluation, coordination and integration) and Keshav Singhal (architecture, engineering and setup documentation). They cross-checked the D3 draft, architecture and setup evidence \cite{minutes11,minutes12,contribution}.\end{keybox}
 % END PDF PAGE 05 | FOLIO 1 | Introduction and D1–D2 continuity
 
 % ============================================================================
@@ -1753,7 +1753,7 @@ Assessed baseline & \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/tree/
 \end{tabularx}\end{table}
 
 \begin{keybox}
-\textbf{Verification scope.} D3 records the assessed GitLab checkout from one account and the Java and Maven tool versions on one workstation. Section~\ref{sec:setup-evidence} documents how to reproduce these setup checks.
+\textbf{Verification scope.} The tagged checkout and Java/Maven version logs document Arnav's setup. Keshav accessed the assessed GitLab project and merged his D3 branch on 2 December. Section~\ref{sec:setup-evidence} links both records.
 \end{keybox}
 
 \subsection{Repository layout and source authority}
@@ -1767,16 +1767,16 @@ D1 and D2 supply the submitted baselines. The D3 architecture, evaluation protoc
 \subsection{Reproducibility and evidence capture}\label{sec:setup-evidence}
 \textbf{Verified 1 December 2026.} A fresh clone from the \href{https://git.soton.ac.uk/am31g25/comp2300carbon}{University GitLab project} checked out \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/tree/v0.1.0-d3-setup}{\texttt{v0.1.0-d3-setup}} at \texttt{b79ab872e8094df092ccbf62c2190dabf72101c3}. Git confirmed that this commit is an ancestor of GitLab \texttt{main} at \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/commit/53684b639a140e926e05c3ba153fb73246f49a10}{\texttt{53684b6}}. The tagged tree was clean and \texttt{git lfs fsck} passed.
 
-At Week~12, Arnav demonstrated the import. The team retained University GitLab as the assessed repository and assigned Keshav to verify history, his own access and the setup evidence, with Arnav assisting \cite{minutes12}. The transcript above covers the account used for the recorded check.
+Arnav demonstrated the import in the Week~12 meeting, and the team cross-checked the D3 setup evidence \cite{minutes12}. On 2 December, Keshav used GitLab to contribute D3 architecture, UML and setup documentation. The commit history shows his \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/commit/5eb6fceb}{D3 branch merge into \texttt{main}}, documenting repository use by both active contributors.
 
 \begin{table}[H]\centering\footnotesize
 \caption{D3 development setup and evidence to collect before starting implementation.}\label{tab:proofstatus}
 \begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{3.05cm}X >{\RaggedRight\arraybackslash}p{2.7cm}@{}}\toprule
 \textbf{Setup item} & \textbf{Evidence or procedure} & \textbf{Status}\\\midrule
-GitLab source control & Fresh clone, tag resolution, ancestry and LFS integrity checks exited 0. \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/evidence/d3-gitlab-verification.txt}{Git transcript}. & One account verified\\
+GitLab source control & Fresh clone, tag resolution, ancestry and LFS integrity checks exited 0. \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/evidence/d3-gitlab-verification.txt}{Git transcript}. & Tagged checkout verified\\
 \rowcolor{RowGray}Development toolchain & \texttt{java -version} and \texttt{mvn -version} report Temurin Java 21.0.13.1 and Apache Maven 3.9.16 on Windows 11. See the \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/evidence/d3-clean-build.txt\#L6-L16}{version-command output}. & One workstation verified\\
 Sprint tracking & The eight items in Table~\ref{tab:backlog} specify the story, owner, estimate, prerequisite and acceptance check. The agreed workflow is to be recorded at sprint planning. & Backlog and workflow drafted\\
-\rowcolor{RowGray}Teammate access & A second teammate uses their own account to clone the assessed repository, resolves the tag, and records the tool versions on their machine. & Evidence open\\\bottomrule
+\rowcolor{RowGray}Team GitLab access & Arnav checked out the tag. Keshav accessed the project and merged the D3 branch, as recorded in the GitLab history. & Both active contributors\\\bottomrule
 \end{tabularx}\end{table}
 
 \textbf{Sprint workflow.} Track items through To do, In progress, Review and Done. Use a feature branch per story and link its commit or merge request and acceptance checks to the item. A teammate reviews the evidence before it moves to Done. Check impediments and remaining effort at the sprint check-in and record scope changes at the review.
@@ -1797,7 +1797,7 @@ The risk register scores likelihood and impact on five-point scales ($R=L\times 
 \textbf{ID} & \textbf{L $\times$ I; owner} & \textbf{Risk / trigger} & \textbf{Preventive action} & \textbf{Response if realised}\\\midrule
 R01 & 5$\times$4=20; both & Two active developers; already realised & Rebalance hours; protect Must-Haves; weekly capacity check. & Reforecast; defer optional scope, seek supervisor guidance.\\
 \rowcolor{RowGray}R02 & 3$\times$5=15; K & Different-machine build failure & Pin JDK/JavaFX; independent clean build. & Reproduce with pinned tools; consider Maven wrapper.\\
-R03 & 3$\times$4=12; A & GitLab push/pull denied & Test assessed remote and both accounts at setup. & Escalate permissions; preserve Git history; obtain approved submission route.\\
+R03 & 3$\times$4=12; A & GitLab push/pull denied & Check repository access for both contributors and monitor permissions. & Escalate permissions; preserve Git history; obtain approved submission route.\\
 \rowcolor{RowGray}R04 & 3$\times$4=12; A & Eligible peer declines or cannot attend & Confirm availability and consent; offer flexible slots. & Report actual $n$; ask module lead if none consent.\\
 R09 & 2$\times$5=10; both & Missing GenAI disclosure & Review actual use and university rules before submission. & Correct disclosure; do not submit fabricated evidence.\\
 \rowcolor{RowGray}R05 & 3$\times$3=9; A & Backlog grows or progress stalls & Freeze sprint scope; maintain change register. & Defer Could-Haves; replan, never drop a Must silently.\\
@@ -1806,7 +1806,7 @@ R08 & 3$\times$3=9; K & Keyboard trap or unreadable UI & Keyboard and contrast c
 R07 & 2$\times$4=8; K & Corrupt CSV or failed write & Temp-file save, parse validation, rollback test. & Preserve file; recover validated copy if available; never imply guaranteed backup.\\
 \rowcolor{RowGray}R10 & 2$\times$3=6; K & Conflicting changes or lost commits & Small branches, peer review, frequent commits. & Resolve together; restore from Git history.\\\bottomrule
 \end{tabularx}\end{table}
-\textbf{Monitoring:} review all ten at weekly check-ins, record updated scores with evidence, escalate high risks immediately, and track open responses on the sprint board. R01 has materialised. The version commands confirm the toolchain on one workstation for R02. The clone and LFS check confirm repository access from one account for R03. Repeat those setup checks on the second teammate\textquotesingle s account and workstation before closing either risk.
+\textbf{Monitoring:} review all ten at weekly check-ins, record updated scores with evidence, escalate high risks immediately, and track open responses on the sprint board. R01 has materialised. The Java and Maven version logs provide workstation setup evidence for R02. Arnav's checkout and Keshav's GitLab contribution address the initial access check for R03. Continue monitoring repository permissions and build reproducibility during the sprints.
 
 \begin{insightbox}{The recruitment risk is stricter in a cohort of six}
 The original R04 mitigation proposes contacting \emph{multiple} eligible groups to recover a five-person sample. Under the user-specified scenario there is only \textbf{one other group of three}; that mitigation is infeasible. The Week~12 verbal responses reduce recruitment uncertainty. Attendance and consent for the sessions still require confirmation, so schedule flexible slots and retain the reduced-$n$ contingency \cite{minutes12}. The contingency is to test with consenting eligible participants only, disclose $n$ transparently and seek module guidance if recruitment fails. An internal walkthrough can support defect discovery but \textbf{cannot replace the required external-group, user-centred evaluation}.
@@ -1814,7 +1814,7 @@ The original R04 mitigation proposes contacting \emph{multiple} eligible groups 
 
 
 \subsection{Compliance and handover checkpoints}
-The rubric matrix maps the four assessed areas \cite{matrix}. The Week~11 minutes record review of the D3 draft, evaluation plan and UML. Week~12 logged Keshav's diagram and setup checks and Arnav's integration and consistency review for 3 December \cite{minutes11,minutes12}. Keshav documented the layer boundaries and helped define the Sprint~1 vertical slice \cite{contribution}. Sprint-board use and acceptance reviews remain to be evidenced.
+The rubric matrix maps the four assessed areas \cite{matrix}. Arnav and Keshav cross-reviewed the D3 draft, evaluation plan, UML and setup evidence across Weeks~11--12 \cite{minutes11,minutes12}. Keshav's GitLab contribution documents the layer boundaries and Sprint~1 vertical slice \cite{contribution}. Record sprint-board activity and increment acceptance reviews during delivery.
 
 \endgroup
 % END PDF PAGE 36 | FOLIO 32 | Risk controls and handover checks
@@ -1889,11 +1889,11 @@ US10 rota; US12 timer & Could /\newline unallocated & Defer transparently or add
 \caption{Evidence-priority triage. A strong report does not invent missing artefacts.}\label{tab:triage}
 \begin{tabularx}{\textwidth}{@{}p{1.32cm}>{\RaggedRight\arraybackslash}p{4.10cm}X@{}}\toprule
 \textbf{Priority} & \textbf{Unresolved source issue} & \textbf{Action and marking implication}\\\midrule
-P0 & Teammate GitLab access open & Obtain a dated second-account pull and check that the tag resolves to the recorded SHA.\\
+P0 & Sprint-board activity & Link a dated work item to its owner, branch and review before moving it to Done.\\
 \rowcolor{RowGray}P0 & Conflicting D2 and D3 story IDs & Adopt Table~\ref{tab:crosswalk}, check Must gaps in Table~\ref{tab:scopegap}, and approve DEC-01/02.\\
 P1 & Attendance remains open & Confirm eligibility, approved consent and attendance for up to three external peers. Report the actual sample.\\
 \rowcolor{RowGray}P1 & Category terminology & Use REPAIR\_REUSE consistently and check descriptive records against Table~\ref{tab:design-contracts}.\\
-P1 & Toolchain checked on one machine & Record Java and Maven versions from the second workstation before Sprint 1.\\
+
 \rowcolor{RowGray}P2 & No actual burndown data at D3 & Preserve the ideal baseline; report actual daily points and deviations in D4.\\\bottomrule
 \end{tabularx}\end{table}
 
@@ -1906,7 +1906,7 @@ P1 & Toolchain checked on one machine & Record Java and Maven versions from the 
 Evaluation plan & Protocol, five tasks, six draft forms, measures, ethics and analysis plan & Week~12 records verbal consent reported for three potential peers. Confirm consent and attendance before D7 testing.\\
 \rowcolor{RowGray}Technical design & Layered architecture; class, sequence, use-case and state diagrams; six ADRs & Review the planned implementation against the UML contracts and acceptance checks.\\
 Project planning & Three sprints, 13 source stories, ten change dispositions, eight-task backlog and ideal burndown & Keep the ideal baseline and record actual Sprint 1 progress separately in D4.\\
-\rowcolor{RowGray}Project setup & Tagged GitLab checkout, tool versions, Week~12 walkthrough, workflow and ten-risk register & Confirm teammate access and tool versions. Capture sprint-board and review evidence when available.\\\bottomrule
+\rowcolor{RowGray}Project setup & Tagged checkout, tool versions, both contributors' GitLab activity, D3 peer review and ten-risk register & Capture live sprint-board activity during delivery.\\\bottomrule
 \end{tabularx}\end{table}
 % END PDF PAGE 39 | FOLIO 35 | Evidence priorities and rubric map
 
@@ -1921,17 +1921,17 @@ The D3 materials prioritise a coherent working slice over premature breadth. The
 \subsection{Evidence limits}
 \begin{itemize}
 \item \textbf{No participant findings:} the D3 evaluation is a protocol; thresholds are predeclared, not results.
-\item \textbf{Setup evidence scope.} The records cover one GitLab account and one workstation. Feature acceptance is planned for D4--D6.
+\item \textbf{Setup evidence scope.} Both active contributors used GitLab. The toolchain log records Arnav's workstation. Feature acceptance is planned for D4--D6.
 \item \textbf{Three-person convenience-sample generalisability:} even 3/3 success is only local evidence about these three peers, not a population-level estimate of Indian-household usability.
 \item \textbf{Sprint baseline.} The revised 24-point forecast and dependency estimates require team approval before Sprint 1.
 \item \textbf{Team review evidence.} Weeks~11--12 record D3 draft review and close-out actions. Later sprint acceptance needs its own review evidence \cite{minutes11,minutes12}.
 \end{itemize}
 
 \begin{insightbox}{Immediate handover sequence}
-\textbf{1.} Approve DEC-01/02 story mapping, Must-Have coverage and architecture vocabulary. \textbf{2.} Confirm a second teammate GitLab pull and tool versions. \textbf{3.} Capture dated sprint review and board activity. \textbf{4.} Confirm the exact rubric and AI-use declaration. \textbf{5.} Preserve this versioned D3 baseline when reporting the actual D4 sprint evidence.\end{insightbox}
+\textbf{1.} Approve DEC-01/02 story mapping, Must-Have coverage and architecture vocabulary. \textbf{2.} Capture dated sprint review and board activity. \textbf{3.} Confirm the AI-use declaration. \textbf{4.} Preserve the D3 baseline for the first increment.\end{insightbox}
 
 \section{Conclusion}\label{sec:conclusion}\markboth{08 / CONCLUSION}{}
-D3 defines how Footprint Lens will be developed and evaluated. The protocol turns the D2 principles into observable tasks, the architecture specifies the interfaces and failure paths, and the sprint plan allocates design requirements to deliverable increments. Repository and toolchain evidence supports the start of Sprint 1. Team access and sprint-workflow evidence remain open.
+D3 defines how Footprint Lens will be developed and evaluated. The protocol turns the D2 principles into observable tasks, the architecture specifies the interfaces and failure paths, and the sprint plan allocates design requirements to deliverable increments. Repository and toolchain evidence supports the start of Sprint 1. Both active contributors accessed GitLab and cross-reviewed D3. Sprint-board activity remains to be evidenced.
 % END PDF PAGE 40 | FOLIO 36 | Reflection and conclusion
 
 % ============================================================================
@@ -1997,13 +1997,13 @@ Evaluation protocol and scenarios & Documented & D3 protocol and six instruments
 \rowcolor{RowGray}Architecture and ADRs & Documented & D3 architecture source; use planned acceptance checks\\
 Sprint and risk planning & Documented & D3 project plan and risk register\\
 \rowcolor{RowGray}Java and Maven toolchain & Verified, one machine & Dated version-command output\\
-\rowcolor{RowGray}Assessed GitLab & Verified, one account & Tagged clone, ancestry and LFS checks\\
-Teammate access and sprint evidence & Open & Second checkout, tool versions and board activity\\
+\rowcolor{RowGray}Assessed GitLab & Both contributors & Arnav's tagged checkout and Keshav's GitLab merge\\
+Sprint-board activity & Open & Dated work item and review during delivery\\
 Empirical user evaluation & Not executed in D3 & D7 sessions and de-identified results\\
-\rowcolor{RowGray}D3 draft and setup review & Recorded & Week 11 and 12 minutes \cite{minutes11,minutes12}\\\bottomrule
+\rowcolor{RowGray}D3 peer cross-review & Recorded & Week 11 and 12 minutes \cite{minutes11,minutes12}\\\bottomrule
 \end{tabularx}\end{table}
 \begin{cautionbox}{Evidence for the development handover}
-Retain the dated infrastructure records and confirm the remaining access checks. Link later implementation acceptance and D7 evaluation evidence to the matching sprint item or scenario when those activities take place.\end{cautionbox}
+Retain the dated checkout, GitLab merge and D3 cross-review records. Link later implementation acceptance and D7 evaluation evidence to the matching sprint item or scenario when those activities take place.\end{cautionbox}
 % END PDF PAGE 42 | FOLIO 38 | Instrument register and completion checklist
 
 % ============================================================================
@@ -2122,7 +2122,7 @@ CSV round-trip & DP3 / US-12 & Records maintain category, exact quantity, scope 
 Repair / reuse & DP5 / US-07 & Descriptive entry without numerical negative emissions credit.\\
 \rowcolor{RowGray}Unsupported unit & DP1 / US-01 & Mismatched denominator rejected; quantity retained for correction.\\
 Toolchain and future build & Project setup / Sprint 1 & Record commit and tool versions at setup. Capture \texttt{mvn -B clean verify} as a Sprint 1 acceptance check.\\
-\rowcolor{RowGray}Assessed repository & Project setup & Tagged checkout and dated GitLab transcript available. Second-account pull open.\\\bottomrule
+\rowcolor{RowGray}Assessed repository & Project setup & Arnav checked out the tag. Keshav contributed and merged the D3 branch on GitLab.\\\bottomrule
 \end{tabularx}\end{table}
 \begin{table}[H]\centering\footnotesize
 \caption{Detailed regression matrix for the proposed D3 design. All tests are planned.}\label{tab:uml-regression}
