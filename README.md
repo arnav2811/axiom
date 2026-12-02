@@ -111,3 +111,6 @@ run-tests.bat
 ## AI Assistance
 
 This project uses AI assistance as disclosed in `genai.txt`. All AI-generated content is reviewed and confirmed by team members before inclusion.
+
+## D3 Reproducible Build Verification
+Run `mvn -B clean verify` inside `New/application/` under JDK 21 LTS.
