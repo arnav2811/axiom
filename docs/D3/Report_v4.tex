@@ -749,7 +749,9 @@ Local data boundary & \texttt{LocalStore} and versioned CSV with recovery; absen
 \path[use as bounding box] (0,0) rectangle (24.5,11.45);
 \draw[ugroup] (.2,.3) rectangle (24.3,2.5);
 \node[font=\sffamily\bfseries\small,text=Teal,anchor=west] at (.5,.65) {PRESENTATION PACKAGE / in.carbon.ui};
-\node[ustate,fill=white,text width=12.5cm] (ui) at (12.25,1.55) {\textbf{FootprintLensApp}\\P0--P6 responsibilities: input, inspection, result and feedback};
+\node[ustate,fill=white,text width=10.7cm] (ui) at (11.85,1.55) {\textbf{FootprintLensApp}\\P0--P6 input, inspection, result and feedback};
+\node[ustate,fill=white,text width=4.65cm] (context) at (21.0,1.55) {\textbf{AppContext}\\Proposed startup wiring};
+\draw[udep] (context.west) -- (ui.east);
 \draw[ugroup] (.2,3.05) rectangle (24.3,9.35);
 \node[font=\sffamily\bfseries\small,text=Teal,anchor=west] at (.5,3.4) {HEADLESS CORE PACKAGE / in.carbon.core};
 \node[ustate,fill=white,text width=6.3cm] (ws) at (5,4.5) {\textbf{Workspace}\\Record collection; save/load; session choices};
@@ -766,7 +768,7 @@ Local data boundary & \texttt{LocalStore} and versioned CSV with recovery; absen
 \draw[udep] (ap.south) -- ++(0,.6) -| (dm.north east);
 \node[ustate,fill=AmberPale,draw=Amber,text width=6.3cm] (csv) at (5,10.55) {\textbf{Local artifact} / records.csv};
 \draw[uedge] (ls.west) -- ++(-.65,0) |- node[ulabel,pos=.25,left]{local I/O} (csv.west);
-\node[ulegend,text width=13cm,anchor=west] at (9.2,10.55) {Dependency arrows show responsibility, not chronological calls. No JavaFX imports in the core; no raw CSV access from the UI. See the class model for exact associations and proposed extensions.};
+\node[ulegend,text width=13cm,anchor=west] at (9.2,10.55) {\texttt{AppContext} constructs and injects the workspace at startup. The core stays independent of JavaFX, and only the storage adapter handles CSV. See Plate~01B for service associations.};
 \end{tikzpicture}}
 \caption{Proposed package dependencies. The arrows show permitted dependencies between the JavaFX presentation, core rules and storage responsibilities.}\label{fig:systemcomponents}
 \end{figure}
@@ -891,7 +893,7 @@ Storage integrity & Stage writes in a temporary file, prefer atomic replacement 
 \begin{keybox}\textbf{Design handover.} Use these responsibilities and checks to review implementation in the allocated sprints. Record any change to the design contract with its affected story and acceptance test.\end{keybox}
 
 \subsection{Architecture plates: class relationships and interaction sequence}
-Plates 01A and 01B specify proposed Java domain types, service responsibilities and adapter interfaces. Plate 02 specifies the guarded write after a resident confirms a preview. Plates 03A--03C cover the recording lifecycle, evidence resolution and the P4 action decision. The separate views make multiplicities, decision guards and exceptional paths visible. The notation follows OMG UML 2.5.1 \cite{umlspec}. Appendix~\ref{app:technical} maps these design contracts to planned regression checks.
+Plates 01A and 01B specify proposed Java domain types, service responsibilities and adapter interfaces. Plate 02 specifies the guarded write after a resident confirms a preview. Plates 03A--03C cover the recording lifecycle, evidence resolution and the P4 action decision. The separate views make multiplicities, decision guards and exceptional paths visible. The notation follows OMG UML 2.5.1 \cite{umlspec}. The \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/tree/main/docs/D3/uml}{GitLab UML index} groups the plates by purpose. Appendix~\ref{app:technical} maps their contracts to planned regression checks.
 % END PDF PAGE 20 | FOLIO 16 | Design contracts and UML guide
 
 % ============================================================================
@@ -1511,6 +1513,7 @@ D2-US01b & Context projection uses separate tariff/volume assumptions; display u
 \rowcolor{RowGray}D2-US02b/c & Draft factor and tariff are independent; cancel restores original; confirm creates the selected record. & 168 $\times$ 0.650 = 109.20 kg; tariff edit changes cost only; metadata retained.\\
 D2-US05a--d & Local presets fill compatible quantity/unit. Resource bundles bind translated labels to stable IDs, not text keys. & Two-action repeat entry within 60 s; toggle preserves draft; test with network disconnected.\\
 \rowcolor{RowGray}D2-US07b/c & Personal view requires explicit own data and voluntary opt-in; revoke returns to household default. & No inferred shares; withdraw hides own-room view without exposing others.\\
+D2-US06 / US09 & In Sprint~3, the what-if view uses the core estimator and the audit exporter reads saved records. & Compare alternative assumptions and check that export leaves records unchanged.\\
 P4 decision & Proposed session-only distinction between Defer and Not feasible; reselect/reload rule disclosed. & Protected guard wins; three paths visible; no claim of completed savings.\\\bottomrule
 \end{tabularx}\end{table}
 
@@ -1569,19 +1572,20 @@ CSV integrity & Validate header/schema; write atomically; expose recoverable err
 
 
 \subsection{Architectural decisions and their costs}
-\begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.32}
-\caption{Five recorded architectural decision records (ADRs).}\label{tab:adrs}
+\begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.20}
+\caption{Six architectural decision records (ADRs).}\label{tab:adrs}
 \begin{tabularx}{\textwidth}{@{}p{0.9cm}>{\RaggedRight\arraybackslash}p{4.2cm}X@{}}\toprule
 \textbf{ADR} & \textbf{Decision} & \textbf{Reason / trade-off}\\\midrule
 01 & Headless-first UI/domain separation & Over GUI-coupled calculations: enables headless tests; requires an explicit boundary and adapter mapping. Verify with import audit and unit tests.\\
 \rowcolor{RowGray}02 & Immutable Java records & Over mutable domain beans: prevents accidental historical mutation; edits require a new value. Verify cancellation and round-trip equality.\\
 03 & \texttt{BigDecimal} for carbon\newline arithmetic & Over binary floating point: supports exact decimal inputs; specify scale and rounding at display boundaries. Verify known-value fixtures.\\
 \rowcolor{RowGray}04 & Deterministic, offline\newline action rules & Over learned/cloud rules: auditable, reproducible protection; narrower adaptability. Verify paired guarded policy tests.\\
-05 & Local versioned CSV, no telemetry & Over a remote database: offline and minimal disclosure; weaker concurrent access and migration support. Verify corruption, rollback and restart.\\\bottomrule
+05 & Local versioned CSV, no telemetry & Over a remote database: offline and minimal disclosure; weaker concurrent access and migration support. Verify corruption, rollback and restart.\\
+\rowcolor{RowGray}06 & Java 21 composition root (\texttt{AppContext}) & Explicit constructor wiring replaces container configuration. This keeps JavaFX packaging simple and keeps offline startup lightweight. Check dependency wiring and startup during Sprint~1.\\\bottomrule
 \end{tabularx}\end{table}
 
-\begin{chapterfocus}{Why these five ADRs form a coherent architecture}
-The decisions jointly address the top trust and delivery hazards: \textbf{pure domain logic} makes environmental rules testable; \textbf{immutable records} preserve auditable inputs; \textbf{decimal arithmetic} prevents avoidable rounding drift; \textbf{deterministic coaching} makes protected constraints enforceable; and \textbf{local persistence} reduces data exposure. The trade-off is deliberate complexity at interfaces and a need for schema migrations and backup testing. Long-term maintainability is a reasoned \emph{design benefit}, not a performance outcome measured at D3.
+\begin{chapterfocus}{How the ADRs support maintainability}
+The decisions jointly address the top trust and delivery hazards: \textbf{pure domain logic} makes environmental rules testable; \textbf{immutable records} preserve auditable inputs; \textbf{decimal arithmetic} prevents avoidable rounding drift; \textbf{deterministic coaching} makes protected constraints enforceable; and \textbf{local persistence} reduces data exposure. Explicit wiring keeps initialization in one place. Versioned local storage will require schema migration and recovery tests.
 \end{chapterfocus}
 
 
@@ -1777,7 +1781,7 @@ Sprint tracking & The eight items in Table~\ref{tab:backlog} specify the story, 
 
 \textbf{Sprint workflow.} Track items through To do, In progress, Review and Done. Use a feature branch per story and link its commit or merge request and acceptance checks to the item. A teammate reviews the evidence before it moves to Done. Check impediments and remaining effort at the sprint check-in and record scope changes at the review.
 
-\textbf{Repeat the setup check.} Clone the assessed project, resolve the tag with \texttt{git rev-parse HEAD} after checkout, and run \texttt{java -version} and \texttt{mvn -version}. Record the account, commit and tool versions. Run the clean Maven verification as a Sprint~1 acceptance check once implementation is ready.
+\textbf{Repeat the setup check.} Clone the assessed project, resolve the tag with \texttt{git rev-parse HEAD} after checkout, and run \texttt{java -version} and \texttt{mvn -version}. Record the account, commit and tool versions. For the Sprint~1 acceptance gate, the \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/README.md\#d3-reproducible-build-verification}{setup README} specifies \texttt{mvn -B clean verify} from \codepath{New/application/} with JDK~21.
 % END PDF PAGE 35 | FOLIO 31 | Tagged setup verification and reproduction
 
 % ============================================================================
@@ -1810,7 +1814,7 @@ The original R04 mitigation proposes contacting \emph{multiple} eligible groups 
 
 
 \subsection{Compliance and handover checkpoints}
-The rubric matrix maps the four assessed areas \cite{matrix}. The Week~11 minutes record review of the D3 draft, evaluation plan and UML. Week~12 logged Keshav's diagram and setup checks and Arnav's integration and consistency review for 3 December \cite{minutes11,minutes12}. Sprint-board use and acceptance reviews remain to be evidenced.
+The rubric matrix maps the four assessed areas \cite{matrix}. The Week~11 minutes record review of the D3 draft, evaluation plan and UML. Week~12 logged Keshav's diagram and setup checks and Arnav's integration and consistency review for 3 December \cite{minutes11,minutes12}. Keshav documented the layer boundaries and helped define the Sprint~1 vertical slice \cite{contribution}. Sprint-board use and acceptance reviews remain to be evidenced.
 
 \endgroup
 % END PDF PAGE 36 | FOLIO 32 | Risk controls and handover checks
@@ -1900,7 +1904,7 @@ P1 & Toolchain checked on one machine & Record Java and Maven versions from the 
 \begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{2.30cm}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}p{4.8cm}@{}}\toprule
 \textbf{Area} & \textbf{Primary evidence} & \textbf{Open verification point}\\\midrule
 Evaluation plan & Protocol, five tasks, six draft forms, measures, ethics and analysis plan & Week~12 records verbal consent reported for three potential peers. Confirm consent and attendance before D7 testing.\\
-\rowcolor{RowGray}Technical design & Layered architecture; class, sequence, use-case and state diagrams; five ADRs & Review the planned implementation against the UML contracts and acceptance checks.\\
+\rowcolor{RowGray}Technical design & Layered architecture; class, sequence, use-case and state diagrams; six ADRs & Review the planned implementation against the UML contracts and acceptance checks.\\
 Project planning & Three sprints, 13 source stories, ten change dispositions, eight-task backlog and ideal burndown & Keep the ideal baseline and record actual Sprint 1 progress separately in D4.\\
 \rowcolor{RowGray}Project setup & Tagged GitLab checkout, tool versions, Week~12 walkthrough, workflow and ten-risk register & Confirm teammate access and tool versions. Capture sprint-board and review evidence when available.\\\bottomrule
 \end{tabularx}\end{table}
@@ -1950,6 +1954,7 @@ D3 defines how Footprint Lens will be developed and evaluated. The protocol turn
 
 
 
+\bibitem{contribution} University GitLab repository. \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/contribution-plan.md}{\emph{D3 contribution plan and engineering review}}.
 \bibitem{minutes11} COMP2300 project team. \emph{Week 11 team meeting: D3 report, evaluation plan and technical architecture review}. 25 November 2026. Internal team minutes.
 \bibitem{minutes12} COMP2300 project team. \emph{Week 12 team meeting: D3 finalisation, UML diagrams and project setup review}. 1 December 2026. Internal team minutes.
 \bibitem{ico} Information Commissioner's Office. \emph{Special category data and UK GDPR Article 9}. \url{https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/a-guide-to-lawful-basis/special-category-data/}. Consulted 21 Nov 2026.
