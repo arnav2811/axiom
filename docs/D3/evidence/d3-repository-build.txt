@@ -1,0 +1,71 @@
+Footprint Lens D3 — recorded application build verification
+Run by Codex in the Cloud workspace, 2 December 2026.
+Source: New/application/ archived from ca3e01e1ffbe11d2858c155624cb2a8802ad9af2,
+the repository's D3 documentation commit before its D4 increment commit.
+The archive was built with JDK 21 and Maven 3.9.16. This was a headless
+repository build check. No app launch or user evaluation was performed.
+Command: mvn -B clean verify (isolated dependency cache and workspace proxy)
+Exit status: 0
+
+Terminal transcript
+Wed Dec  2 10:28:22 UTC 2026
+openjdk version "21.0.13" 2026-10-20
+OpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)
+Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)
+Maven home: /tmp/d3-maven/apache-maven-3.9.16
+Java version: 21.0.13, vendor: Debian, runtime: /tmp/d3-jdk/unpacked/usr/lib/jvm/java-21-openjdk-amd64
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "6.18.64", arch: "amd64", family: "unix"
+[INFO] Scanning for projects...
+[INFO]
+[INFO] ----------------------< in.carbon:footprint-lens >----------------------
+[INFO] Building Footprint Lens 1.0.0-review
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ footprint-lens ---
+[INFO]
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ footprint-lens ---
+[INFO] argLine set to -javaagent:/tmp/d3-maven/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/tmp/axiom-d3-real/New/application/target/jacoco.exec
+[INFO]
+[INFO] --- resources:3.4.0:resources (default-resources) @ footprint-lens ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO]
+[INFO] --- compiler:3.13.0:compile (default-compile) @ footprint-lens ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 12 source files with javac [debug release 21] to target/classes
+[INFO]
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ footprint-lens ---
+[INFO] skip non existing resourceDirectory /tmp/axiom-d3-real/New/application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ footprint-lens ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 21] to target/test-classes
+[INFO]
+[INFO] --- surefire:3.5.2:test (default-test) @ footprint-lens ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running in.carbon.core.CarbonServiceTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.103 s -- in in.carbon.core.CarbonServiceTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO]
+[INFO] --- jar:3.5.0:jar (default-jar) @ footprint-lens ---
+[INFO] Building jar: /tmp/axiom-d3-real/New/application/target/footprint-lens-1.0.0-review.jar
+[INFO]
+[INFO] --- jacoco:0.8.12:report (report) @ footprint-lens ---
+[INFO] Loading execution data file /tmp/axiom-d3-real/New/application/target/jacoco.exec
+[INFO] Analyzed bundle 'Footprint Lens' with 14 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.419 s
+[INFO] Finished at: 2026-12-02T10:28:31Z
+[INFO] ------------------------------------------------------------------------
