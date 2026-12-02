@@ -1,0 +1,78 @@
+Footprint Lens D3 — disposable Java/Maven infrastructure probe
+Executed by Codex in the project Cloud workspace, 2 December 2026.
+The fixture contains one Java record and no application code or feature tests.
+The clean verify run used Maven proxy settings, an isolated local repository, and plain output.
+
+Fixture pom.xml
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>in.carbon.setup</groupId>
+  <artifactId>d3-toolchain-probe</artifactId>
+  <version>1</version>
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+</project>
+
+Fixture src/main/java/ToolchainProbe.java
+public record ToolchainProbe(String milestone) {}
+
+Terminal transcript (exit status 0)
+Wed Dec  2 10:19:08 UTC 2026
+$ java -version
+openjdk version "21.0.13" 2026-10-20
+OpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)
+$ javac -version
+javac 21.0.13
+$ mvn -version
+Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)
+Maven home: /tmp/d3-maven/apache-maven-3.9.16
+Java version: 21.0.13, vendor: Debian, runtime: /tmp/d3-jdk/unpacked/usr/lib/jvm/java-21-openjdk-amd64
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "6.18.64", arch: "amd64", family: "unix"
+$ mvn -B clean verify
+[INFO] Scanning for projects...
+[INFO]
+[INFO] -----------------< in.carbon.setup:d3-toolchain-probe >-----------------
+[INFO] Building d3-toolchain-probe 1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ d3-toolchain-probe ---
+[INFO] Deleting /tmp/d3-setup-probe/target
+[INFO]
+[INFO] --- resources:3.4.0:resources (default-resources) @ d3-toolchain-probe ---
+[INFO] skip non existing resourceDirectory /tmp/d3-setup-probe/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ d3-toolchain-probe ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug release 21] to target/classes
+[INFO]
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ d3-toolchain-probe ---
+[INFO] skip non existing resourceDirectory /tmp/d3-setup-probe/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ d3-toolchain-probe ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ d3-toolchain-probe ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --- jar:3.5.0:jar (default-jar) @ d3-toolchain-probe ---
+[INFO] Building jar: /tmp/d3-setup-probe/target/d3-toolchain-probe-1.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.385 s
+[INFO] Finished at: 2026-12-02T10:19:14Z
+[INFO] ------------------------------------------------------------------------
+$ jar tf target/d3-toolchain-probe-1.jar
+META-INF/
+META-INF/MANIFEST.MF
+META-INF/maven/
+META-INF/maven/in.carbon.setup/
+META-INF/maven/in.carbon.setup/d3-toolchain-probe/
+ToolchainProbe.class
+META-INF/maven/in.carbon.setup/d3-toolchain-probe/pom.xml
+META-INF/maven/in.carbon.setup/d3-toolchain-probe/pom.properties

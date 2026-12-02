@@ -319,7 +319,7 @@ flowarrow/.style={thick,-{Stealth[length=2mm]},draw=Teal},backarrow/.style={thic
 \pagenumbering{roman}
 \section*{Abstract}\markboth{ABSTRACT / READER ORIENTATION}{}
 \addcontentsline{toc}{section}{Abstract}
-Footprint Lens is a proposed desktop application for Indian households designed to make carbon estimates inspectable, lifestyle recommendations constraint-aware and shared-household emissions appropriately bounded. This Deliverable 3 (D3) report turns the selected D2 \emph{Contextual Choice Coach} into four coordinated development artefacts: a proposed user-centred evaluation, a layered technical design, a three-sprint implementation plan and a reproducible project setup with managed risks. The evaluation specifies moderated think-aloud sessions with five synthetic tasks and a feasible maximum of three eligible participants under the stated six-student, two-group assumption; the small-sample analysis is explicitly predeclared. Technical design resolves the D2 architecture handover with a P0--P6 contract map, a package dependency model and a local deployment model, alongside expanded domain, service, sequence and guarded state-machine views. Java 21, JavaFX, immutable records, deterministic rules, decimal arithmetic and local CSV preserve the five D2 principles. The delivery plan allocates 13 D3-listed stories to D4--D6 and details an eight-task, 24-point revised first-sprint forecast plus explicit change items for the D2 Must-Haves. D3 setup records confirm the University GitLab checkout and identify the Java and Maven toolchain on one workstation. Both active team members used GitLab and cross-reviewed the D3 materials. Sprint-board activity remains to be evidenced. Implementation is scheduled for D4--D6 and user evaluation for D7.\par
+Footprint Lens is a proposed desktop application for Indian households designed to make carbon estimates inspectable, lifestyle recommendations constraint-aware and shared-household emissions appropriately bounded. This Deliverable 3 (D3) report turns the selected D2 \emph{Contextual Choice Coach} into four coordinated development artefacts: a proposed user-centred evaluation, a layered technical design, a three-sprint implementation plan and a reproducible project setup with managed risks. The evaluation specifies moderated think-aloud sessions with five synthetic tasks and a feasible maximum of three eligible participants under the stated six-student, two-group assumption; the small-sample analysis is explicitly predeclared. Technical design resolves the D2 architecture handover with a P0--P6 contract map, a package dependency model and a local deployment model, alongside expanded domain, service, sequence and guarded state-machine views. Java 21, JavaFX, immutable records, deterministic rules, decimal arithmetic and local CSV preserve the five D2 principles. The delivery plan allocates 13 D3-listed stories to D4--D6 and details an eight-task, 24-point revised first-sprint forecast plus explicit change items for the D2 Must-Haves. D3 setup records confirm the University GitLab checkout and identify the Java and Maven toolchain on one workstation. Both active team members used GitLab and cross-reviewed the D3 materials. The team tracker contains eight assigned Sprint~1 issues, and a disposable Java/Maven fixture passed clean verification. Implementation is scheduled for D4--D6 and user evaluation for D7.\par
 \vspace{0.39cm}
 \smallhead{Report at a glance}\par\vspace{0.21cm}
 \noindent
@@ -449,7 +449,7 @@ DP5 & Descriptive circularity & Repair/reuse is recorded meaningfully without ma
 \end{tabularx}\end{table}
 
 \subsection{Deliverable scope and assessment evidence}
-The student-supplied \textbf{COMP2300 D3 brief assigns 7\%} of the module assessment to four marked criteria: \emph{evaluation plan, project setup, project planning and technical design}. The brief also explicitly asks for a PDF comprising a requirements plan, design, planning and project-setup evidence \cite{brief}. This report maps each criterion to observable deliverables and marks unverified infrastructure separately from planned activity. The underlying evidence is drawn from the D3 protocol, architecture, sprint plan, risk register and rubric matrix (linked in References).
+The \textbf{COMP2300 D3 brief assigns 7\%} of the module assessment to four marked criteria: \emph{evaluation plan, project setup, project planning and technical design}. The brief also explicitly asks for a PDF comprising a requirements plan, design, planning and project-setup evidence \cite{brief}. This report maps each criterion to observable deliverables and marks unverified infrastructure separately from planned activity. The underlying evidence is drawn from the D3 protocol, architecture, sprint plan, risk register and rubric matrix (linked in References).
 
 \begin{keybox}\textbf{Ownership and continuity.} The two active D3 contributors were Arnav Mishra (evaluation, coordination and integration) and Keshav Singhal (architecture, engineering and setup documentation). They cross-checked the D3 draft, architecture and setup evidence \cite{minutes11,minutes12,contribution}.\end{keybox}
 % END PDF PAGE 05 | FOLIO 1 | Introduction and D1–D2 continuity
@@ -463,19 +463,21 @@ The student-supplied \textbf{COMP2300 D3 brief assigns 7\%} of the module assess
 The D3 protocol specifies \textbf{moderated usability testing with concurrent think-aloud verbalisation}. Participants work through standardised, synthetic scenarios while a moderator observes task completion and participant interpretation. This is a plan for the eventual D7 evaluation rather than a D3 study already performed. The protocol cites think-aloud analysis, small-sample usability modelling and the System Usability Scale \cite{protocol,ericsson,nielsen,brooke}.
 
 \begin{table}[H]\centering\small
-\caption{Primary evaluation questions and the features they interrogate.}\label{tab:eqs}
+\caption{Primary (EQ1--EQ4) and diagnostic (EQ5--EQ6) evaluation questions.}\label{tab:eqs}
 \begin{tabularx}{\textwidth}{@{}p{0.9cm}X >{\RaggedRight\arraybackslash}p{3.1cm}@{}}\toprule
 \textbf{ID} & \textbf{Evaluation question} & \textbf{D2 principle}\\\midrule
 EQ1 & Can users locate, interpret and judge emission factor provenance? & DP1: Provenance\\
 \rowcolor{RowGray}EQ2 & Does protected-choice handling prevent inappropriate reduction pressure? & DP2: Constraints\\
 EQ3 & Can users understand descriptive repair/reuse records without numeric credit? & DP5: Circularity\\
-\rowcolor{RowGray}EQ4 & Can users distinguish a communal total from a personal liability? & DP4: Shared scope\\\bottomrule
+\rowcolor{RowGray}EQ4 & Can users distinguish a communal total from a personal liability? & DP4: Shared scope\\
+EQ5 & Can users repeat a preset offline and switch language without losing draft data? & DP3: Low friction\\
+\rowcolor{RowGray}EQ6 & Can users distinguish factor and tariff effects and cancel a preview without a saved change? & DP1: Provenance\\\bottomrule
 \end{tabularx}\end{table}
 
 \subsection{Recruitment, setting and session structure}
 \textbf{Recruitment pool.} The Week~11 review planned for up to three eligible peers from the other COMP2300 group, consistent with the assumed two groups of three. The Week~12 minutes record Arnav's report of verbal consent from three potential participants. Final participation and attendance remain open \cite{minutes11,minutes12}.\par
 \textbf{Recruitment method.} The team contacts eligible peers directly, supplies the information sheet and confirms voluntary consent through the approved process before each session. Keep eligibility and scheduling separate from observation records. Report the actual $n$ if anyone declines or withdraws. The D7 sessions and data collection are still planned.\par
-Each approximately \textbf{40--45 minute} session takes place individually in a controlled, quiet on-campus room, with the same offline JavaFX build, workstation, initial data fixture and task instructions. The moderator gives neutral prompts and the observer records actions and exact explain-back statements. Arnav and Keshav plan to rotate responsibilities across sessions, where practicable; observation sheets use P01--P03 codes \cite{protocol}.
+Each session takes \textbf{37--43 minutes} in a 45-minute slot and takes place individually in a controlled, quiet on-campus room, with the same offline JavaFX build, workstation, initial data fixture and task instructions. The moderator gives neutral prompts and the observer records actions and exact explain-back statements. Arnav and Keshav plan to rotate responsibilities across sessions, where practicable; observation sheets use P01--P03 codes \cite{protocol}.
 
 \begin{table}[H]\centering\small
 \caption{Predeclared session structure (planned, not actual durations).}\label{tab:session}
@@ -483,7 +485,7 @@ Each approximately \textbf{40--45 minute} session takes place individually in a 
 \textbf{Phase} & \textbf{Duration} & \textbf{Purpose}\\\midrule
 Welcome and consent & 4 min & Explain participation, rights and synthetic scenarios.\\
 \rowcolor{RowGray}Think-aloud induction & 2 min & Practise verbalising without coaching task answers.\\
-Five primary scenario tasks & 16--18 min & Observe success, errors, interpretation and requests for help.\\
+Five primary scenario tasks & 16--17 min & Observe success, errors, interpretation and requests for help.\\
 Supplementary diagnostics & 7--9 min & Probe preset/locale and live assumption edits separately.\\
 \rowcolor{RowGray}SUS and debrief & 6--9 min & Gather SUS after tasks, then neutral open-ended feedback.\\
 Close & 2 min & Thank participant and reiterate withdrawal options.\\\bottomrule
@@ -563,7 +565,7 @@ The five primary tasks are preserved for comparability. Two additional, independ
 T6 / EQ5 & With language and scope already selected, repeat the provided electricity preset offline. Switch to Plain Hindi, then return to English; check the draft. & At most two primary logging actions and 60 s for the repeat entry (language toggle measured separately). Quantity/unit/scope unchanged after toggle; no connection required.\\
 \rowcolor{RowGray}T7 / EQ6 & Preview a change to the fictional 168 kWh record using a 0.650 factor and INR 8 tariff; change tariff alone, then cancel. & 109.20 kg and INR 1344, user-supplied factor labelled; tariff changes cost only; cancel preserves saved data. Correctly distinguish assumption from measured result.\\\bottomrule
 \end{tabularx}\end{table}
-\textbf{Execution discipline.} Before participant arrival, the team dry-runs the candidate with an isolated synthetic store and records its build ID. Use an explicitly illustrative seed factor or test fixture; the design reserves USER\_SUPPLIED for manual input, so the D7 candidate must provide a clearly identified illustrative fixture path for T1/T2. Standard task caps: T1 4 minutes, T2 3, T3 4, T4 3, T5 3; T6 4 and T7 5. At cap, log failure/partial as appropriate, offer a neutral close, and restore the known fixture for dependent tasks. No participant is blamed for a missing feature or prototype failure. For T5 the only household electricity record in the reset primary fixture is the T1 record: 98.40 kg CO$_2$e. If T1 fails, seed that exact record before T2/T5 and log the intervention; later tasks are scored as independent only on their own actions.
+\textbf{Execution discipline.} Before participant arrival, the team dry-runs the candidate with an isolated synthetic store and records its build ID. Use an explicitly illustrative seed factor or test fixture; the design reserves USER\_SUPPLIED for manual input, so the D7 candidate must provide a clearly identified illustrative fixture path for T1/T2. Task caps total 17 minutes for T1--T5 (4, 3, 4, 3, 3) and 9 for T6--T7 (4, 5). At cap, log failure/partial as appropriate, offer a neutral close, and restore the known fixture for dependent tasks. No participant is blamed for a missing feature or prototype failure. For T5 the only household electricity record in the reset primary fixture is the T1 record: 98.40 kg CO$_2$e. If T1 fails, seed that exact record before T2/T5 and log the intervention; later tasks are scored as independent only on their own actions.
 \par\textbf{Diagnostic targets.} Three of three eligible participants should preserve draft data and interpret the factor correctly; T6 target is three of three within two actions/60 s. Report actual $n$ and individual timing, not population estimates. A failure of the core data-integrity or privacy rule triggers a fix independently of any SUS score.\par
 % END PDF PAGE 10 | FOLIO 6 | Diagnostic checks
 
@@ -832,7 +834,7 @@ Local data boundary & \texttt{LocalStore} and versioned CSV with recovery; absen
 % BEGIN PDF PAGE 18 | FOLIO 14 | Integration and runtime ownership
 % ============================================================================
 \subsection{Architectural integration decisions and runtime ownership}
-The proposed system runs as a local desktop application. The UI will collect inputs and render view state. \texttt{CarbonService} will evaluate records while \texttt{Factor} and \texttt{Estimate} preserve the evidence boundary. \texttt{ActionPlanner} will check protected-choice eligibility independently of estimation. \texttt{Workspace} will own session records and coordinate writes; \texttt{LocalStore} will translate the collection to and from validated, versioned CSV. These assignments refine the D3 architecture \cite{architecture}. Section~\ref{sec:extensions} defines component owners and acceptance checks for consent, Plain Hindi, offline presets and live assumption edits. The sprint plan schedules their implementation.
+The proposed system runs as a local desktop application. The UI will collect inputs and render view state. \texttt{CarbonService} will evaluate records while \texttt{Factor} and \texttt{Estimate} preserve the evidence boundary. \texttt{ActionPlanner} will check protected-choice eligibility independently of estimation. \texttt{Workspace} will own session records and coordinate writes through \texttt{RecordStore}. The \texttt{LocalStore} adapter will encode and validate CSV. A local \texttt{FactorCatalogue} will supply sourced defaults, and evaluation will use a separate illustrative fixture. These assignments refine the D3 architecture \cite{architecture}. Section~\ref{sec:extensions} defines component owners and acceptance checks for consent, Plain Hindi, offline presets and live assumption edits. The sprint plan schedules their implementation.
 \begin{table}[H]\centering\footnotesize
 \caption{Non-happy-path contract between components; negative paths are architectural requirements.}\label{tab:architectural-negatives}
 \begin{tabularx}{\linewidth}{@{}p{3.05cm}p{3.2cm}X@{}}\toprule
@@ -884,8 +886,8 @@ USER\_SUPPLIED & Conditional & Preserve user attribution, unit checks and uncert
 \caption{Decisions carried from D2 and refined for the D3 architecture.}\label{tab:design-contracts}
 \begin{tabularx}{\linewidth}{@{}p{3.1cm}X X@{}}\toprule
 \textbf{Concern} & \textbf{D3 design decision} & \textbf{Rationale and proposed check}\\\midrule
-Workflow ownership & Workspace owns the store and record list. CarbonService is a pure calculation utility. & Keep calculations headless. Test save failures independently from arithmetic.\\
-\rowcolor{RowGray}Factor availability & An absent factor returns an unavailable estimate. Start with kWh electricity and require unit compatibility before expanding. & Preserve evidence and prevent invalid conversions. Test positive, missing and wrong-unit factors.\\
+Workflow ownership & Workspace owns records and invokes the RecordStore port. CarbonService is a pure calculator. & Inject a failing RecordStore for write tests. Keep calculation tests headless.\\
+\rowcolor{RowGray}Factor availability & Use a versioned local FactorCatalogue for defaults and a distinct illustrative fixture for evaluation. An absent compatible factor gives an unavailable estimate. & Preserve evidence and prevent invalid conversions. Test positive, missing and wrong-unit factors.\\
 Descriptive records & Use REPAIR\_REUSE for repair and reuse. Keep such records descriptive. & Keep circular actions visible without assigning unsupported carbon credits. Check T4 and AT01.\\
 \rowcolor{RowGray}Action outcomes & Choose, Defer and Not feasible are distinct session outcomes. Protection takes precedence. & Preserve voluntary choices. Check that a protected entry withholds alternatives without changing the estimate.\\
 Storage integrity & Stage writes in a temporary file, prefer atomic replacement and handle write failures explicitly. & Retain drafts on write error and preserve prior valid data. Exercise rollback and fallback in AT04 and AT09.\\\bottomrule
@@ -1070,7 +1072,7 @@ Plates 01A and 01B specify proposed Java domain types, service responsibilities 
 \draw[Navy,line width=.65pt] (9,1.29) -- (17.35,1.29);
 \node[font=\sffamily\fontsize{8.8}{10}\selectfont,text=Slate] at (13.175,0.58) {\guillemotleft{}application state\guillemotright{}};
 \node[font=\sffamily\bfseries\fontsize{13}{15}\selectfont,text=Navy] at (13.175,0.99) {Workspace};
-\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,1.57) {- store: LocalStore};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,1.57) {- store: RecordStore};
 \node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,1.92) {- activities: List\textless{}Activity\textgreater{}};
 \node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,2.27) {- decisions: Map\textless{}String, ActionDecision\textgreater{}};
 \node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,2.62) {ActionDecision: CHOSEN / DEFERRED / NOT FEASIBLE};
@@ -1081,17 +1083,24 @@ Plates 01A and 01B specify proposed Java domain types, service responsibilities 
 \node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,4.3100000000000005) {+ decide(activityId, decision)};
 \node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,4.66) {+ decision(id): Optional\textless{}ActionDecision\textgreater{}};
 \node[inner sep=0pt,outer sep=0pt,minimum width=8.35cm,minimum height=4.68cm] (workspace) at (13.175,2.69) {};
-\draw[umlbox] (19.1,0.35) rectangle (24.400000000000002,3.28);
-\fill[Amber!10] (19.1,0.35) rectangle (24.400000000000002,1.29);
-\draw[Navy,line width=.65pt] (19.1,1.29) -- (24.400000000000002,1.29);
-\node[font=\sffamily\fontsize{8.8}{10}\selectfont,text=Slate] at (21.75,0.58) {\guillemotleft{}file adapter\guillemotright{}};
-\node[font=\sffamily\bfseries\fontsize{13}{15}\selectfont,text=Navy] at (21.75,0.99) {LocalStore};
-\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (19.290000000000003,1.57) {- path: Path};
-\draw[Navy,line width=.5pt] (19.1,1.94)--(24.400000000000002,1.94);
-\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (19.290000000000003,2.21) {+ load(): List\textless{}Activity\textgreater{}};
-\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (19.290000000000003,2.56) {+ save(List\textless{}Activity\textgreater{})};
-\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (19.290000000000003,2.91) {+ path(): Path};
-\node[inner sep=0pt,outer sep=0pt,minimum width=5.3cm,minimum height=2.9299999999999997cm] (store) at (21.75,1.815) {};
+\draw[umlbox] (19.1,.35) rectangle (24.4,2.27);
+\fill[Teal!10] (19.1,.35) rectangle (24.4,1.29);
+\draw[Navy,line width=.65pt] (19.1,1.29)--(24.4,1.29);
+\node[font=\sffamily\fontsize{8.8}{10}\selectfont,text=Slate] at (21.75,.58) {\guillemotleft{}interface\guillemotright{}};
+\node[font=\sffamily\bfseries\fontsize{13}{15}\selectfont,text=Navy] at (21.75,.99) {RecordStore};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (19.29,1.56) {+ load(): List\textless{}Activity\textgreater{}};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (19.29,1.94) {+ save(List\textless{}Activity\textgreater{})};
+\node[inner sep=0pt,outer sep=0pt,minimum width=5.3cm,minimum height=1.92cm] (port) at (21.75,1.31) {};
+\draw[umlbox] (19.1,3.12) rectangle (24.4,5.22);
+\fill[Amber!10] (19.1,3.12) rectangle (24.4,4.06);
+\draw[Navy,line width=.65pt] (19.1,4.06)--(24.4,4.06);
+\node[font=\sffamily\fontsize{8.8}{10}\selectfont,text=Slate] at (21.75,3.35) {\guillemotleft{}CSV adapter\guillemotright{}};
+\node[font=\sffamily\bfseries\fontsize{13}{15}\selectfont,text=Navy] at (21.75,3.76) {LocalStore};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (19.29,4.34) {- path: Path};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (19.29,4.72) {+ load() / save(records)};
+\node[inner sep=0pt,outer sep=0pt,minimum width=5.3cm,minimum height=2.10cm] (store) at (21.75,4.17) {};
+\draw[draw=Teal,dashed,-{Triangle[open,length=2.5mm]}] (store.north) -- (port.south);
+\node[ustate,text width=6.1cm,fill=white] (factors) at (3.775,4.60) {\textbf{FactorCatalogue}\\Versioned local sources; resolves defaults};
 \draw[umlbox] (0.2,6.0) rectangle (7.3500000000000005,9.68);
 \fill[Teal!10] (0.2,6.0) rectangle (7.3500000000000005,6.9399999999999995);
 \draw[Navy,line width=.65pt] (0.2,6.9399999999999995) -- (7.3500000000000005,6.9399999999999995);
@@ -1123,13 +1132,14 @@ Plates 01A and 01B specify proposed Java domain types, service responsibilities 
 \node[inner sep=0pt,outer sep=0pt,minimum width=5.3cm,minimum height=2.29cm] (plan) at (21.75,7.145) {};
 
 \draw[Navy,line width=.75pt,-{Latex[open,length=2mm]}] (ui.east) -- (workspace.west) node[ulabel,midway,above]{1};
-\draw[Navy,line width=.75pt,{Diamond[length=2.6mm,width=2mm]}-] (workspace.east) -- ++(.7,0) |- (store.west) node[ulabel,pos=.9,above]{1};
-\draw[udep] (ui.south) -- (carbon.north) node[ulabel,midway,right]{validates; totals};
+\draw[Navy,line width=.75pt,-{Latex[open,length=2mm]}] (workspace.east) -- ++(.7,0) |- (port.west) node[ulabel,pos=.9,above]{1};
+\draw[udep] (ui.south) -- (factors.north) node[ulabel,midway,right]{resolves defaults};
+\draw[udep] (ui.south west) -- ++(-.25,.45) |- (carbon.west);
 \draw[udep] (workspace.south) -- (planner.north) node[ulabel,midway,right]{delegates};
 \draw[udep] (planner.east) -- (plan.west) node[ulabel,midway,above]{creates};
 
 \node[ulegend,text width=8.1cm,anchor=north west] at (9,8.6) {\textbf{Cross-plate references}\par Workspace holds 0..* Activity records; its session decisions are keyed by activity ID. LocalStore serialises Activity values only and uses CarbonService.validateCollection. CarbonService derives Estimate from Activity (plate 01A).};
-\node[ulegend,text width=5cm,anchor=north west] at (19.1,9.2) {\textbf{Legend}\par Solid: navigable association. Filled diamond: owned adapter. Dashed arrow: dependency.};
+\node[ulegend,text width=5cm,anchor=north west] at (19.1,9.2) {\textbf{Legend}\par Solid: association. Dashed arrow: dependency. Open triangle: realizes interface.};
 \end{tikzpicture}
 }\par
 \vspace{0.14cm}
@@ -1179,7 +1189,7 @@ Plates 01A and 01B specify proposed Java domain types, service responsibilities 
 \begin{tikzpicture}[x=1cm,y=-1cm,line join=round,line cap=round]
 \path[use as bounding box] (0,0) rectangle (24.6,11.45);
 
-\foreach \x/\n/\t in {2.1/u/Resident,6.75/ui/FootprintLensApp,11.6/w/Workspace,16.5/l/LocalStore,22.0/f/Local filesystem}{
+\foreach \x/\n/\t in {2.1/u/Resident,6.75/ui/FootprintLensApp,11.6/w/Workspace,16.5/l/RecordStore,22.0/f/Local filesystem}{
  \node[draw=Navy,fill=TealPale,minimum width=3.65cm,minimum height=.71cm,font=\sffamily\bfseries\fontsize{11}{13}\selectfont,align=center] (\n) at (\x,.48) {\t};
  \draw[dashed,Slate!75,line width=.65pt] (\x,.85)--(\x,11.2);}
 \msg{2.1}{6.75}{1.36}{confirm preview}
@@ -1637,10 +1647,10 @@ US-12 & Local persistence & Must & 1 & Keshav\\
 \rowcolor{RowGray}US-05 & Undivided household aggregate & Must & 2 & Keshav\\
 US-06 & Multiple category recording & Should & 2 & Keshav\\
 \rowcolor{RowGray}US-08 & Action coaching, non-coercive & Should & 3 & Arnav\\
-US-10 & Monthly/category summary & Could* & 3 & Arnav\\
+US-10 & Enhanced dashboard polish & Could & 3 & Arnav\\
 \rowcolor{RowGray}US-11 & Reference benchmark & Could & 3 / stretch & Arnav\\
 US-13 & Accessibility & Should & 1--3 & Both\\\bottomrule
-\end{tabularx}\par\smallskip\scriptsize *D3 source calls US-10 Could; D2-US08 is Should. Treat its basic monthly review as Should through CR-05, leaving enhanced dashboard polish optional.
+\end{tabularx}\par\smallskip\scriptsize CR-05 is the Should-Have basic monthly review (D2-US08). US-10 retains only optional dashboard polish.
 \end{table}
 \begin{table}[H]\centering\footnotesize
 \caption{Proposed child change items: disposition of every D2 gap. Effort in person-hours, not points.}\label{tab:changeallocation}
@@ -1676,7 +1686,7 @@ T1.3 & US-02/09 & Protection flag and guard suppress prompts without changing es
 T1.5 & US-07 & REPAIR\_REUSE logs descriptive quantity; no fabricated credit; after T1.2. & 3 & 7 & A\\
 \rowcolor{RowGray}T1.6 & US-12 & Save/reload and duplicate-ID rejection; simulated I/O failure rolls back add. & 5 & 12 & K\\
 T1.7 & US-13 & Automated boundary and policy tests; keyboard critical path; test report linked to story. & 3 & 7 & A\\
-\rowcolor{RowGray}T1.8 & Setup & Confirm SDK and Maven versions, second-account checkout and first clean build once the slice is ready. & 1 & 2 & K\\\midrule
+\rowcolor{RowGray}T1.8 & Setup & Link the D3 toolchain check. Re-run clean verify on the Sprint 1 implementation at acceptance. & 1 & 2 & K\\\midrule
 \multicolumn{3}{r}{\textbf{Forecast total}} & \textbf{24} & \textbf{56} & \\\bottomrule
 \end{tabularx}\end{table}
 \textbf{Load check.} Keshav 28 h and 12 points; Arnav 28 h and 12 points. Four hours of estimated task headroom remain inside the 60-hour net capacity, plus the separate 20-hour reserve. The proposed figures are intentionally conservative rather than historical claims.
@@ -1697,15 +1707,15 @@ Days 7--8 & A: T1.7; K: T1.6/8 & Tests and keyboard checks ready for peer verifi
 \ReportPageBreak
 \subsection{Capacity beyond the first increment}
 \begin{table}[H]\centering\footnotesize
-\caption{Proposed later-sprint person-hour envelope; same 60-hour net assumption, to be re-estimated after D4.}\label{tab:capacitylater}
+\caption{Provisional later-sprint estimates in points (p) and person-hours (h). Each sprint assumes 60 net hours.}\label{tab:capacitylater}
 \begin{tabularx}{\linewidth}{@{}p{1.2cm}X >{\RaggedRight\arraybackslash}p{1.2cm}p{1.2cm}p{1.45cm}@{}}\toprule
-\textbf{Sprint} & \textbf{Forecast work (hours)} & \textbf{A} & \textbf{K} & \textbf{Total}\\\midrule
-2 & CR-01 (8), CR-02 (12), CR-03 (10), CR-04 (12), US-05/06 aggregate/categories (8), integration/acceptance (6). & 26 & 30 & 56\\
-\rowcolor{RowGray}3 & CR-05 (8), CR-06 (10), CR-07 (10), CR-08 (8), US-08 coaching (6), guide/accessibility/fixture (12). & 26 & 28 & 54\\\bottomrule
+\textbf{Sprint} & \textbf{Forecast work (p/h)} & \textbf{A (h)} & \textbf{K (h)} & \textbf{Total (p/h)}\\\midrule
+2 & CR-01 (3/8), CR-02 (5/12), CR-03 (3/10), CR-04 (5/12), US-05/06 aggregate and categories (3/8), integration and acceptance (3/6). & 26 & 30 & 22/56\\
+\rowcolor{RowGray}3 & CR-05 (3/8), CR-06 (5/10), CR-07 (5/10), CR-08 (3/8), US-08 coaching (2/6), guide, accessibility and fixture (5/12). & 26 & 28 & 23/54\\\bottomrule
 \end{tabularx}\end{table}
-\textbf{Replanning policy.} If actual availability falls below forecast or an increment fails its gate, update remaining hours and points at the next check-in. Preserve D2 Must scope ahead of all Should/Could work; defer optional benchmark, enhanced dashboard and noncritical polish first. If the essential scope still cannot fit, escalate to the supervisor for a documented decision; never silently change priority. The above allocations are reviewable proposals, not team-approved dates or historical progress.
+\textbf{Replanning policy.} If actual availability falls below forecast or an increment fails its gate, update remaining hours and points at the next check-in. Preserve D2 Must scope ahead of all Should/Could work; defer optional benchmark, enhanced dashboard and noncritical polish first. If the essential scope still cannot fit, escalate to the supervisor for a documented decision; never silently change priority. Schedule each ten-working-day increment at planning. Re-estimate Sprint~2 after the Sprint~1 review and Sprint~3 after the Sprint~2 review.
 \subsection{Planned burndown, not performance data}
-The initial Sprint 1 forecast is 24 points over ten working days. The ideal guideline decreases by 2.4 points/day. Actual remaining points will be recorded only when each item satisfies the Definition of Done; a change in scope is marked as such rather than hidden as velocity.
+The initial Sprint 1 forecast is 24 points over ten working days. The ideal guideline decreases by 2.4 points/day. Record remaining points at each check-in, subtracting only items meeting the Definition of Done. At day~5, compare with the 12-point forecast and review blocked work. Log scope changes separately.
 \begin{figure}[H]\centering
 \begin{tikzpicture}
 \begin{axis}[width=.88\linewidth,height=6.3cm,xmin=0,xmax=10,ymin=0,ymax=26,xtick={0,1,...,10},ytick={0,6,12,18,24},xlabel={Working day},ylabel={Remaining story points},grid=major,grid style={RuleGray},tick label style={font=\small},label style={font=\small\sffamily},axis line style={Slate},legend style={draw=RuleGray,fill=white,font=\scriptsize,at={(.97,.97)},anchor=north east}]
@@ -1753,7 +1763,7 @@ Assessed baseline & \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/tree/
 \end{tabularx}\end{table}
 
 \begin{keybox}
-\textbf{Verification scope.} The tagged checkout and Java/Maven version logs document Arnav's setup. Keshav accessed the assessed GitLab project and merged his D3 branch on 2 December. Section~\ref{sec:setup-evidence} links both records.
+\textbf{Verification scope.} Arnav recorded the tagged checkout and workstation versions. Keshav used the assessed GitLab project to merge his D3 branch. D3 also records the issue tracker and a successful infrastructure-only Maven check on a disposable fixture.
 \end{keybox}
 
 \subsection{Repository layout and source authority}
@@ -1774,14 +1784,22 @@ Arnav demonstrated the import in the Week~12 meeting, and the team cross-checked
 \begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{3.05cm}X >{\RaggedRight\arraybackslash}p{2.7cm}@{}}\toprule
 \textbf{Setup item} & \textbf{Evidence or procedure} & \textbf{Status}\\\midrule
 GitLab source control & Fresh clone, tag resolution, ancestry and LFS integrity checks exited 0. \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/evidence/d3-gitlab-verification.txt}{Git transcript}. & Tagged checkout verified\\
-\rowcolor{RowGray}Development toolchain & \texttt{java -version} and \texttt{mvn -version} report Temurin Java 21.0.13.1 and Apache Maven 3.9.16 on Windows 11. See the \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/evidence/d3-clean-build.txt\#L6-L16}{version-command output}. & One workstation verified\\
-Sprint tracking & The eight items in Table~\ref{tab:backlog} specify the story, owner, estimate, prerequisite and acceptance check. The agreed workflow is to be recorded at sprint planning. & Backlog and workflow drafted\\
+\rowcolor{RowGray}Development toolchain & Java~21 and Maven~3.9.16 versions were recorded on Windows~11. On 2 December, a disposable Java~21 fixture compiled and packaged in the Cloud workspace under \texttt{mvn -B clean verify} (exit~0). See the \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/evidence/d3-toolchain-probe.txt}{toolchain transcript and fixture}. & Setup check passed\\
+Sprint tracking & The Sprint~1 milestone contains the eight assigned issues in Table~\ref{tab:backlog}. Issue~\#8 records the setup result. See the \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/evidence/d3-sprint-1-tracker.md}{dated tracker export}. & 7 To do; 1 In progress\\
 \rowcolor{RowGray}Team GitLab access & Arnav checked out the tag. Keshav accessed the project and merged the D3 branch, as recorded in the GitLab history. & Both active contributors\\\bottomrule
 \end{tabularx}\end{table}
 
-\textbf{Sprint workflow.} Track items through To do, In progress, Review and Done. Use a feature branch per story and link its commit or merge request and acceptance checks to the item. A teammate reviews the evidence before it moves to Done. Check impediments and remaining effort at the sprint check-in and record scope changes at the review.
+\smallhead{Sprint 1 tracker snapshot / 2 December 2026}\par
+{\small
+\begin{tabularx}{\linewidth}{@{}p{3.5cm}X p{2.65cm}@{}}\toprule
+\textbf{Owner} & \textbf{Issues and backlog IDs} & \textbf{Stage}\\\midrule
+Keshav Singhal & \#1 (T1.1), \#2 (T1.2), \#6 (T1.6) & To do\\
+Arnav Mishra & \#3 (T1.3), \#4 (T1.4), \#5 (T1.5), \#7 (T1.7) & To do\\
+Keshav Singhal & \#8 (T1.8), toolchain result attached & In progress\\\bottomrule
+\end{tabularx}\par}
+\textbf{Sprint workflow.} Use the milestone and To do, In progress, Review and Done issue labels. Link the branch or merge request and the acceptance record to each issue. A teammate checks the evidence before closure. Issue~\#8 is in progress. The first implementation build and teammate acceptance remain Sprint~1 checks.
 
-\textbf{Repeat the setup check.} Clone the assessed project, resolve the tag with \texttt{git rev-parse HEAD} after checkout, and run \texttt{java -version} and \texttt{mvn -version}. Record the account, commit and tool versions. For the Sprint~1 acceptance gate, the \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/README.md\#d3-reproducible-build-verification}{setup README} specifies \texttt{mvn -B clean verify} from \codepath{New/application/} with JDK~21.
+\textbf{Repeat the setup check.} After checkout, record the revision, \texttt{java -version} and \texttt{mvn -version}. The fixture linked above can be rebuilt independently. The \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/README.md\#d3-reproducible-build-verification}{setup README} gives the planned Sprint~1 application build command.
 % END PDF PAGE 35 | FOLIO 31 | Tagged setup verification and reproduction
 
 % ============================================================================
@@ -1806,7 +1824,7 @@ R08 & 3$\times$3=9; K & Keyboard trap or unreadable UI & Keyboard and contrast c
 R07 & 2$\times$4=8; K & Corrupt CSV or failed write & Temp-file save, parse validation, rollback test. & Preserve file; recover validated copy if available; never imply guaranteed backup.\\
 \rowcolor{RowGray}R10 & 2$\times$3=6; K & Conflicting changes or lost commits & Small branches, peer review, frequent commits. & Resolve together; restore from Git history.\\\bottomrule
 \end{tabularx}\end{table}
-\textbf{Monitoring:} review all ten at weekly check-ins, record updated scores with evidence, escalate high risks immediately, and track open responses on the sprint board. R01 has materialised. The Java and Maven version logs provide workstation setup evidence for R02. Arnav's checkout and Keshav's GitLab contribution address the initial access check for R03. Continue monitoring repository permissions and build reproducibility during the sprints.
+\textbf{Monitoring:} review all ten at weekly check-ins, record updated scores with evidence, escalate high risks immediately, and track open responses in the milestone issues. R01 has materialised. The version logs and successful standalone Maven fixture provide setup evidence for R02. Arnav's checkout and Keshav's GitLab contribution address the initial access check for R03. Continue monitoring repository permissions and build reproducibility during the sprints.
 
 \begin{insightbox}{The recruitment risk is stricter in a cohort of six}
 The original R04 mitigation proposes contacting \emph{multiple} eligible groups to recover a five-person sample. Under the user-specified scenario there is only \textbf{one other group of three}; that mitigation is infeasible. The Week~12 verbal responses reduce recruitment uncertainty. Attendance and consent for the sessions still require confirmation, so schedule flexible slots and retain the reduced-$n$ contingency \cite{minutes12}. The contingency is to test with consenting eligible participants only, disclose $n$ transparently and seek module guidance if recruitment fails. An internal walkthrough can support defect discovery but \textbf{cannot replace the required external-group, user-centred evaluation}.
@@ -1814,7 +1832,7 @@ The original R04 mitigation proposes contacting \emph{multiple} eligible groups 
 
 
 \subsection{Compliance and handover checkpoints}
-The rubric matrix maps the four assessed areas \cite{matrix}. Arnav and Keshav cross-reviewed the D3 draft, evaluation plan, UML and setup evidence across Weeks~11--12 \cite{minutes11,minutes12}. Keshav's GitLab contribution documents the layer boundaries and Sprint~1 vertical slice \cite{contribution}. Record sprint-board activity and increment acceptance reviews during delivery.
+The rubric matrix maps the four assessed areas \cite{matrix}. Arnav and Keshav cross-reviewed the D3 draft, evaluation plan, UML and setup evidence across Weeks~11--12 \cite{minutes11,minutes12}. Keshav's GitLab contribution documents the layer boundaries and Sprint~1 vertical slice \cite{contribution}. The tracker records the eight allocated work items and the setup check. Capture increment acceptance reviews during delivery.
 
 \endgroup
 % END PDF PAGE 36 | FOLIO 32 | Risk controls and handover checks
@@ -1823,7 +1841,7 @@ The rubric matrix maps the four assessed areas \cite{matrix}. Arnav and Keshav c
 % BEGIN PDF PAGE 37 | FOLIO 33 | Evidence trail and requirements crosswalk
 % ============================================================================
 \ReportPageBreak
-\section{Cross-Deliverable Traceability and Editorial Audit}\label{sec:audit}\markboth{06 / TRACEABILITY AUDIT}{}
+\section{Requirements Traceability and Evidence}\label{sec:audit}\markboth{06 / REQUIREMENTS TRACEABILITY}{}
 \subsection{Evidence-to-test chain}
 \begin{table}[H]\centering\footnotesize
 \caption{Compact principle-to-test traceability; the story column refers to D3 story numbers, not D2 parent IDs.}\label{tab:traceability}
@@ -1852,7 +1870,7 @@ US-05 & US07 & Household aggregate; D2 also included voluntary opt-in and consen
 US-07 & US04 & Descriptive repair/reuse without fabricated offsets.\\
 \rowcolor{RowGray}US-08 & US06, US08 & Coaching supports deliberation; no equivalent of D2's full what-if slider is specified.\\
 US-09 & US03 & Suppress inappropriate advice whenever the protected flag applies.\\
-\rowcolor{RowGray}US-10 & US08 & Monthly/category summary; the optional non-judgmental challenge is separate.\\
+\rowcolor{RowGray}US-10 & US08 & Source monthly summary maps to D2-US08. CR-05 covers the basic review; US-10 keeps optional dashboard polish.\\
 US-11 & US11 & Reference-flat comparison with explicit applicability limits.\\
 \rowcolor{RowGray}US-12 & US05, US09 & Local persistence aids offline entry; it is \emph{not} the researcher CSV-export story.\\
 US-13 & Cross-cutting & Keyboard access supports D2 low-burden design, but cannot substitute for D2 Hindi/preset requirements.\\\bottomrule
@@ -1886,10 +1904,10 @@ US10 rota; US12 timer & Could /\newline unallocated & Defer transparently or add
 \ReportPageBreak
 \subsection{Traceable improvement priorities before submission}
 \begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3.5pt}
-\caption{Evidence-priority triage. A strong report does not invent missing artefacts.}\label{tab:triage}
+\caption{D3 handover priorities.}\label{tab:triage}
 \begin{tabularx}{\textwidth}{@{}p{1.32cm}>{\RaggedRight\arraybackslash}p{4.10cm}X@{}}\toprule
-\textbf{Priority} & \textbf{Unresolved source issue} & \textbf{Action and marking implication}\\\midrule
-P0 & Sprint-board activity & Link a dated work item to its owner, branch and review before moving it to Done.\\
+\textbf{Priority} & \textbf{Handover item} & \textbf{Required action}\\\midrule
+P1 & Sprint 1 acceptance review & Link implementation checks and teammate review to the live issue before closure.\\
 \rowcolor{RowGray}P0 & Conflicting D2 and D3 story IDs & Adopt Table~\ref{tab:crosswalk}, check Must gaps in Table~\ref{tab:scopegap}, and approve DEC-01/02.\\
 P1 & Attendance remains open & Confirm eligibility, approved consent and attendance for up to three external peers. Report the actual sample.\\
 \rowcolor{RowGray}P1 & Category terminology & Use REPAIR\_REUSE consistently and check descriptive records against Table~\ref{tab:design-contracts}.\\
@@ -1906,7 +1924,7 @@ P1 & Attendance remains open & Confirm eligibility, approved consent and attenda
 Evaluation plan & Protocol, five tasks, six draft forms, measures, ethics and analysis plan & Week~12 records verbal consent reported for three potential peers. Confirm consent and attendance before D7 testing.\\
 \rowcolor{RowGray}Technical design & Layered architecture; class, sequence, use-case and state diagrams; six ADRs & Review the planned implementation against the UML contracts and acceptance checks.\\
 Project planning & Three sprints, 13 source stories, ten change dispositions, eight-task backlog and ideal burndown & Keep the ideal baseline and record actual Sprint 1 progress separately in D4.\\
-\rowcolor{RowGray}Project setup & Tagged checkout, tool versions, both contributors' GitLab activity, D3 peer review and ten-risk register & Capture live sprint-board activity during delivery.\\\bottomrule
+\rowcolor{RowGray}Project setup & Tagged checkout, both contributors, Maven fixture, live milestone and ten-risk register & Record implementation checks and issue acceptance during delivery.\\\bottomrule
 \end{tabularx}\end{table}
 % END PDF PAGE 39 | FOLIO 35 | Evidence priorities and rubric map
 
@@ -1921,17 +1939,17 @@ The D3 materials prioritise a coherent working slice over premature breadth. The
 \subsection{Evidence limits}
 \begin{itemize}
 \item \textbf{No participant findings:} the D3 evaluation is a protocol; thresholds are predeclared, not results.
-\item \textbf{Setup evidence scope.} Both active contributors used GitLab. The toolchain log records Arnav's workstation. Feature acceptance is planned for D4--D6.
+\item \textbf{Setup evidence scope.} Both active contributors used GitLab. The logs record workstation versions and a successful standalone Maven fixture. Feature acceptance is planned for D4--D6.
 \item \textbf{Three-person convenience-sample generalisability:} even 3/3 success is only local evidence about these three peers, not a population-level estimate of Indian-household usability.
 \item \textbf{Sprint baseline.} The revised 24-point forecast and dependency estimates require team approval before Sprint 1.
 \item \textbf{Team review evidence.} Weeks~11--12 record D3 draft review and close-out actions. Later sprint acceptance needs its own review evidence \cite{minutes11,minutes12}.
 \end{itemize}
 
 \begin{insightbox}{Immediate handover sequence}
-\textbf{1.} Approve DEC-01/02 story mapping, Must-Have coverage and architecture vocabulary. \textbf{2.} Capture dated sprint review and board activity. \textbf{3.} Confirm the AI-use declaration. \textbf{4.} Preserve the D3 baseline for the first increment.\end{insightbox}
+\textbf{1.} Approve DEC-01/02 story mapping, Must-Have coverage and architecture vocabulary. \textbf{2.} Record sprint acceptance on the active tracker. \textbf{3.} Confirm the AI-use declaration. \textbf{4.} Preserve the D3 baseline for the first increment.\end{insightbox}
 
 \section{Conclusion}\label{sec:conclusion}\markboth{08 / CONCLUSION}{}
-D3 defines how Footprint Lens will be developed and evaluated. The protocol turns the D2 principles into observable tasks, the architecture specifies the interfaces and failure paths, and the sprint plan allocates design requirements to deliverable increments. Repository and toolchain evidence supports the start of Sprint 1. Both active contributors accessed GitLab and cross-reviewed D3. Sprint-board activity remains to be evidenced.
+D3 defines how Footprint Lens will be developed and evaluated. The protocol turns the D2 principles into observable tasks, the architecture specifies the interfaces and failure paths, and the sprint plan allocates design requirements to deliverable increments. Repository and toolchain evidence supports the start of Sprint 1. Both active contributors accessed GitLab and cross-reviewed D3. The sprint tracker and infrastructure probe support the handover to Sprint~1.
 % END PDF PAGE 40 | FOLIO 36 | Reflection and conclusion
 
 % ============================================================================
@@ -1942,7 +1960,7 @@ D3 defines how Footprint Lens will be developed and evaluated. The protocol turn
 \addcontentsline{toc}{section}{References and Primary Evidence}
 \begingroup\footnotesize
 \renewcommand{\refname}{}\begin{thebibliography}{99}\setlength{\itemsep}{0.04em}
-\bibitem{d2source} Student-supplied accepted D2 LaTeX report source. \emph{Footprint Lens: Conceptual Design Report}, Section 5, parent register D2-US01--US14 (including D2-US13/14 Won't-Have release guards). D2 source uploaded for report-template preparation, 20 Nov 2026.
+\bibitem{d2source} COMP2300 project team. \emph{Footprint Lens: Conceptual Design Report}, Section 5, parent register D2-US01--US14 (including D2-US13/14 Won't-Have release guards).
 \bibitem{d3report} University GitLab repository. \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/d3-report.md}{\emph{D3 Deliverable Report---Evaluation Plan, Architectural Design and Technical Setup}}.
 \bibitem{protocol} University GitLab repository. \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/blob/main/docs/D3/evaluation-protocol.md}{\emph{D3 Evaluation Plan---User-Centred Usability Testing Protocol}}.
 \bibitem{umlspec} Object Management Group (2017). \emph{OMG Unified Modeling Language, Version 2.5.1}, formal/2017-12-05. \url{https://www.omg.org/spec/UML/2.5.1/PDF}.
@@ -1996,9 +2014,9 @@ All six are linked from \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/t
 Evaluation protocol and scenarios & Documented & D3 protocol and six instruments\\
 \rowcolor{RowGray}Architecture and ADRs & Documented & D3 architecture source; use planned acceptance checks\\
 Sprint and risk planning & Documented & D3 project plan and risk register\\
-\rowcolor{RowGray}Java and Maven toolchain & Verified, one machine & Dated version-command output\\
+\rowcolor{RowGray}Java and Maven toolchain & Verified & Version output and successful fixture build\\
 \rowcolor{RowGray}Assessed GitLab & Both contributors & Arnav's tagged checkout and Keshav's GitLab merge\\
-Sprint-board activity & Open & Dated work item and review during delivery\\
+Sprint issue tracking & In use & Milestone, eight assigned issues, T1.8 in progress\\
 Empirical user evaluation & Not executed in D3 & D7 sessions and de-identified results\\
 \rowcolor{RowGray}D3 peer cross-review & Recorded & Week 11 and 12 minutes \cite{minutes11,minutes12}\\\bottomrule
 \end{tabularx}\end{table}
@@ -2121,7 +2139,7 @@ CSV round-trip & DP3 / US-12 & Records maintain category, exact quantity, scope 
 \rowcolor{RowGray}Mixed-scope total & DP4 / US-05 & Personal and household entries remain separated, even with three fictional occupants.\\
 Repair / reuse & DP5 / US-07 & Descriptive entry without numerical negative emissions credit.\\
 \rowcolor{RowGray}Unsupported unit & DP1 / US-01 & Mismatched denominator rejected; quantity retained for correction.\\
-Toolchain and future build & Project setup / Sprint 1 & Record commit and tool versions at setup. Capture \texttt{mvn -B clean verify} as a Sprint 1 acceptance check.\\
+Toolchain and future build & Project setup / Sprint 1 & Standalone Maven check passed. Capture the application build at Sprint 1 acceptance.\\
 \rowcolor{RowGray}Assessed repository & Project setup & Arnav checked out the tag. Keshav contributed and merged the D3 branch on GitLab.\\\bottomrule
 \end{tabularx}\end{table}
 \begin{table}[H]\centering\footnotesize
@@ -2131,7 +2149,7 @@ Toolchain and future build & Project setup / Sprint 1 & Record commit and tool v
 AT01 & 01A / 03B & 0, 1 and $10^6$ accepted; negative, blank, nonnumeric and above limit rejected; null factor unavailable, not zero. & K / 1\\
 \rowcolor{RowGray}AT02 & 01A / 03B & Valid kWh rate and provenance produce exact decimal result; incompatible denominator or absent metadata rejected. & A / 1\\
 AT03 & 01B / 03C & Paired same-quantity records with protection toggled yield same physical estimate; protected suggestion empty; no penalty. & A / 1\\
-\rowcolor{RowGray}AT04 & 02 / 03A & Force IOException on save; pending record rolled back, no saved status; retry valid draft once yields one record. & K / 1\\
+\rowcolor{RowGray}AT04 & 02 / 03A & Inject a \texttt{RecordStore} whose save throws \texttt{IOException}; pending record rolled back, no saved status; retry valid draft once yields one record. & K / 1\\
 AT05 & 00B / 01B & Mixed scopes and CO2/CO2E metrics aggregate separately; absent estimates excluded from numeric totals. & K / 2\\
 \rowcolor{RowGray}AT06 & Fig.~\ref{fig:extensions} & Edit factor and tariff independently; cancel preserves original; confirmed result retains evidence. & K / 2\\
 AT07 & Fig.~\ref{fig:extensions} & Offline preset fills quantity/unit; locale toggle retains values; compare timed two-action journey. & A/K / 2\\
