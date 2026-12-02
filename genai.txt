@@ -81,7 +81,8 @@ OpenAI Codex assisted with the GitLab history import and ran the D3 GitLab, Mave
 
 ### D3 LaTeX Revision — 2 December 2026
 
-OpenAI Codex (GPT-6) integrated the existing dated GitLab, Maven and JavaFX
-verification evidence into the D3 LaTeX report, reorganised the source by
-rendered page and checked the compiled PDF, contents and cross-references.
-The engineering results cited in the report come from the 1 December logs.
+OpenAI Codex (GPT-6) reorganised the LaTeX source by rendered page and revised
+the report against the D3 brief. It checked that the report limits completed
+work to the D3 design, planning and infrastructure, with the GitLab checkout
+and tool versions sourced from the 1 December logs. It recompiled the PDF and
+checked the page layout, contents and cross-references.

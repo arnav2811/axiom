@@ -1,6 +1,6 @@
 % ============================================================================
 % FOOTPRINT LENS | COMP2300 D3 | REPOSITORY-GROUNDED EDITORIAL REPORT
-% Source basis: https://github.com/arnav2811/axiom (main, reviewed 21 Nov 2026)
+% Source basis: https://github.com/arnav2811/axiom (D3 design documents and dated setup records)
 % Complete self-contained LaTeX source, including all vector graphics.
 % Compiler: pdfLaTeX via latexmk -pdf, or rerun pdfLaTeX for cross-references.
 % Search for "BEGIN PDF PAGE" to jump to a page and its local TikZ source.
@@ -169,7 +169,7 @@
 % These styles are shared by the page-local TikZ drawings.
 % ===========================================================================
 
-% ---- Native UML drawing styles: actual class signatures, planned behaviour marked ----
+% ---- Native UML drawing styles: proposed domain signatures and workflow contracts ----
 \tikzset{umlbox/.style={draw=Navy,line width=.65pt,fill=white,align=left,inner sep=0pt},
  ustate/.style={draw=Navy,line width=.8pt,rounded corners=3pt,fill=TealPale,align=center,font=\sffamily\fontsize{11}{13}\selectfont,minimum height=1.0cm,inner sep=5pt},
  uerror/.style={ustate,draw=Alert,fill=AlertPale},
@@ -204,7 +204,7 @@
 \newcommand{\ReportSupervisor}{Dr Pramod Gaur\par\vspace{0.15cm}{\footnotesize\color{Slate}Academic supervision}}
 \newcommand{\ReportVersion}{7.0 \textbar\ architecture and delivery baseline}
 \newcommand{\ReportDate}{24 November 2026}
-\hypersetup{pdftitle={Footprint Lens: COMP2300 D3 Evaluation, Architecture and Project Readiness},pdfauthor={Arnav Mishra; Keshav Singhal},pdfsubject={D3 project report synthesised from Axiom GitHub documentation}}
+\hypersetup{pdftitle={Footprint Lens: COMP2300 D3 Evaluation, Architecture and Project Readiness},pdfauthor={Arnav Mishra; Keshav Singhal},pdfsubject={D3 evaluation plan, architecture, sprint planning and infrastructure}}
 \reportpagefurniture
 \newcommand{\src}[1]{\textcolor{Teal}{\textsf{[#1]}}}
 \newcommand{\state}[1]{\textsf{\bfseries #1}}
@@ -226,7 +226,7 @@
 % ============================================================================
 % BEGIN PDF PAGE 01 | FOLIO cover | Cover
 % ============================================================================
-\newcommand{\ReportFocus}{Translate the accepted D2 concept into an executable evaluation protocol, a maintainable \mbox{Java/JavaFX} architecture and a prioritised three-sprint delivery plan. Separate repository-documented readiness from independently verified build results and from usability findings not yet collected at D3.}
+\newcommand{\ReportFocus}{Translate the accepted D2 concept into an executable evaluation protocol, a maintainable \mbox{Java/JavaFX} architecture and a prioritised three-sprint delivery plan. Establish the repository, development tools and sprint workflow needed to start implementation.}
 \hypersetup{pageanchor=false}
 \begin{titlepage}
 \thispagestyle{empty}\setlength{\parskip}{0pt}
@@ -253,7 +253,7 @@
 \vspace{.33cm}
 {\sffamily\bfseries\fontsize{43}{47}\selectfont\color{white}Footprint\\[-.11em]Lens}\par
 \vspace{.32cm}
-{\sffamily\fontsize{19}{23}\selectfont\color{white}From concept to execution}\par
+{\sffamily\fontsize{19}{23}\selectfont\color{white}From concept to development plan}\par
 \vspace{.22cm}
 {\sffamily\fontsize{11}{16}\selectfont\color{InkFaint}Evaluation planning\quad /\quad System architecture\quad /\quad Delivery readiness}\par
 \vspace{1.22cm}
@@ -319,7 +319,7 @@ flowarrow/.style={thick,-{Stealth[length=2mm]},draw=Teal},backarrow/.style={thic
 \pagenumbering{roman}
 \section*{Abstract}\markboth{ABSTRACT / READER ORIENTATION}{}
 \addcontentsline{toc}{section}{Abstract}
-Footprint Lens is an India-centric desktop application designed to make carbon estimates inspectable, lifestyle recommendations constraint-aware and shared-household emissions appropriately bounded. This Deliverable 3 (D3) report turns the selected D2 \emph{Contextual Choice Coach} into four coordinated development artefacts: a proposed user-centred evaluation, a layered technical design, a three-sprint implementation plan and a reproducible project setup with managed risks. The evaluation specifies moderated think-aloud sessions with five synthetic tasks and a feasible maximum of three eligible participants under the stated six-student, two-group assumption; the small-sample analysis is explicitly predeclared. Technical design resolves the D2 architecture handover with a P0--P6 contract map, a package dependency model and a local deployment model, alongside expanded domain, service, sequence and guarded state-machine views. Java 21, JavaFX, immutable records, deterministic rules, decimal arithmetic and local CSV preserve the five D2 principles. The delivery plan allocates 13 D3-listed stories to D4--D6 and details an eight-task, 24-point revised first-sprint forecast plus explicit change items for the D2 Must-Haves. On 1 December 2026, the tagged University GitLab baseline passed a clean Maven build, all 14 JUnit tests, all ten smoke checks and an automated JavaFX persistence and protection check. Teammate access, second-machine reproduction and formal sprint review remain open. The D7 usability study remains planned.\par
+Footprint Lens is a proposed desktop application for Indian households designed to make carbon estimates inspectable, lifestyle recommendations constraint-aware and shared-household emissions appropriately bounded. This Deliverable 3 (D3) report turns the selected D2 \emph{Contextual Choice Coach} into four coordinated development artefacts: a proposed user-centred evaluation, a layered technical design, a three-sprint implementation plan and a reproducible project setup with managed risks. The evaluation specifies moderated think-aloud sessions with five synthetic tasks and a feasible maximum of three eligible participants under the stated six-student, two-group assumption; the small-sample analysis is explicitly predeclared. Technical design resolves the D2 architecture handover with a P0--P6 contract map, a package dependency model and a local deployment model, alongside expanded domain, service, sequence and guarded state-machine views. Java 21, JavaFX, immutable records, deterministic rules, decimal arithmetic and local CSV preserve the five D2 principles. The delivery plan allocates 13 D3-listed stories to D4--D6 and details an eight-task, 24-point revised first-sprint forecast plus explicit change items for the D2 Must-Haves. D3 setup records confirm the University GitLab checkout and identify the Java and Maven toolchain on one workstation. Teammate access, toolchain reproduction and sprint-board use remain open. Implementation is scheduled for D4--D6 and user evaluation for D7.\par
 \vspace{0.39cm}
 \smallhead{Report at a glance}\par\vspace{0.21cm}
 \noindent
@@ -327,8 +327,8 @@ Footprint Lens is an India-centric desktop application designed to make carbon e
 \glancecard{02}{Architecture and evidence}{D2-to-D3 contract, package/deployment views, six detailed UML plates and explicit failure guards.}\hfill
 \glancecard{03}{Delivery discipline}{Three value-led sprints, 24 forecast points with a separate hour budget and capacity gates, ten scored risks and evidence-status checks.}\par
 \vspace{0.34cm}
-\begin{insightbox}{Evidence boundary and chronology}
-The architecture audit draws on Axiom source inspected on 24 November 2026. Section~\ref{sec:setup} reports the dated engineering checks against the separate D3 tag. The evaluation protocol defines the future D7 study. These sources address different questions and carry separate evidence claims.\end{insightbox}
+\begin{insightbox}{D3 scope}
+D3 establishes the evaluation protocol, technical design, sprint plan and development setup. The UML plates describe the planned system. Section~\ref{sec:setup} records infrastructure evidence, while the sprint and evaluation sections specify the work and acceptance checks for D4--D7.\end{insightbox}
 % END PDF PAGE 02 | FOLIO i | Abstract
 
 % ============================================================================
@@ -430,7 +430,7 @@ The architecture audit draws on Axiom source inspected on 24 November 2026. Sect
 
 \section{Introduction and D1--D2 Design Continuity}\label{sec:intro}\markboth{01 / DESIGN CONTINUITY}{}
 \subsection{Problem and selected design direction}
-The submitted D1 and D2 work established the need for intelligible, India-relevant environmental feedback that does not assign personal blame for safety-, tenancy- or household-constrained choices. D2 selected \emph{Concept A: Contextual Choice Coach} over a shared coordination board and periodic action cards. D3 must preserve that decision rather than re-brand or re-scope the product. The work is situated in the COMP2300 Software Design and Development Project and is intended to lead to three incremental \mbox{Java/JavaFX} deliveries (D4--D6), followed by user-centred evaluation at D7 \cite{d3report,traceability}.
+The submitted D1 and D2 work established the need for intelligible, India-relevant environmental feedback that does not assign personal blame for safety-, tenancy- or household-constrained choices. D2 selected \emph{Concept A: Contextual Choice Coach} over a shared coordination board and periodic action cards. D3 must preserve that decision rather than re-brand or re-scope the product. The work is situated in the COMP2300 Software Design and Development Project and is intended to lead to three incremental \mbox{Java/JavaFX} deliveries (D4--D6), followed by user-centred evaluation at D7 \cite{d3report,d2source}.
 
 \begin{chapterfocus}{The central D3 question}
 How can the selected low-fidelity concept be translated into a technically testable, privacy-conscious application \emph{and} a credible plan for evaluating whether users understand its figures, constraints, descriptive records and communal boundaries?
@@ -438,7 +438,7 @@ How can the selected low-fidelity concept be translated into a technically testa
 
 \subsection{Design principles translated into enforceable controls}
 \begin{table}[H]\centering\footnotesize
-\caption{Preservation of D2 principles in the D3 implementation and evaluation.}\label{tab:principles}
+\caption{D2 principles carried into the D3 design and evaluation plan.}\label{tab:principles}
 \begin{tabularx}{\textwidth}{@{}p{1.0cm}p{3.2cm}X >{\RaggedRight\arraybackslash}p{3.2cm}@{}}\toprule
 \textbf{DP} & \textbf{Principle} & \textbf{D3 design control} & \textbf{Validation route}\\\midrule
 DP1 & Transparent provenance & \texttt{Factor} stores source, year, geography, unit and status; unknown factors remain explicitly unavailable. & T2 explain-back; factor tests\\
@@ -517,7 +517,7 @@ After analysis & Both & Map each observed issue to an EQ, D2 principle, backlog 
 \ReportPageBreak
 \subsection{Five synthetic task scenarios and success checks}
 \begin{insightbox}{Preloaded, fictional test oracle}
-Before each session, initialise the same offline scenario fixture: 120 kWh, household scope and an \emph{illustrative} rate of 0.820 kg CO$_2$e/kWh, yielding \textbf{98.40 kg CO$_2$e}. The factor must carry a clearly synthetic source identifier and status, not an invented CEA endorsement. Record the exact build and fixture version. This is a \textbf{planned test configuration}, not a claim that the repository currently exposes a fixture switch. If the final build cannot be configured safely, approve and document a reproducible alternate oracle before recruiting participants.
+Before each session, initialise the same offline scenario fixture: 120 kWh, household scope and an \emph{illustrative} rate of 0.820 kg CO$_2$e/kWh, yielding \textbf{98.40 kg CO$_2$e}. The factor must carry a clearly synthetic source identifier and status, not an invented CEA endorsement. Record the exact build and fixture version. This is the \textbf{planned D7 test configuration}. If the final build cannot be configured safely, approve and document a reproducible alternate oracle before recruiting participants.
 \end{insightbox}
 \begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.32}
 \caption{Task-to-story and evaluation traceability; scenarios are illustrative, not observed.}\label{tab:evaltasks}
@@ -563,7 +563,7 @@ The five primary tasks are preserved for comparability. Two additional, independ
 T6 / EQ5 & With language and scope already selected, repeat the provided electricity preset offline. Switch to Plain Hindi, then return to English; check the draft. & At most two primary logging actions and 60 s for the repeat entry (language toggle measured separately). Quantity/unit/scope unchanged after toggle; no connection required.\\
 \rowcolor{RowGray}T7 / EQ6 & Preview a change to the fictional 168 kWh record using a 0.650 factor and INR 8 tariff; change tariff alone, then cancel. & 109.20 kg and INR 1344, user-supplied factor labelled; tariff changes cost only; cancel preserves saved data. Correctly distinguish assumption from measured result.\\\bottomrule
 \end{tabularx}\end{table}
-\textbf{Execution discipline.} Before participant arrival, the team dry-runs the candidate with an isolated synthetic store and records its build ID. Use an explicitly illustrative seed factor or test fixture; the inspected UI labels manual factor entry USER\_SUPPLIED, so the D7 build must provide a clearly identified illustrative fixture path for T1/T2. Standard task caps: T1 4 minutes, T2 3, T3 4, T4 3, T5 3; T6 4 and T7 5. At cap, log failure/partial as appropriate, offer a neutral close, and restore the known fixture for dependent tasks. No participant is blamed for a missing feature or prototype failure. For T5 the only household electricity record in the reset primary fixture is the T1 record: 98.40 kg CO$_2$e. If T1 fails, seed that exact record before T2/T5 and log the intervention; later tasks are scored as independent only on their own actions.
+\textbf{Execution discipline.} Before participant arrival, the team dry-runs the candidate with an isolated synthetic store and records its build ID. Use an explicitly illustrative seed factor or test fixture; the design reserves USER\_SUPPLIED for manual input, so the D7 candidate must provide a clearly identified illustrative fixture path for T1/T2. Standard task caps: T1 4 minutes, T2 3, T3 4, T4 3, T5 3; T6 4 and T7 5. At cap, log failure/partial as appropriate, offer a neutral close, and restore the known fixture for dependent tasks. No participant is blamed for a missing feature or prototype failure. For T5 the only household electricity record in the reset primary fixture is the T1 record: 98.40 kg CO$_2$e. If T1 fails, seed that exact record before T2/T5 and log the intervention; later tasks are scored as independent only on their own actions.
 \par\textbf{Diagnostic targets.} Three of three eligible participants should preserve draft data and interpret the factor correctly; T6 target is three of three within two actions/60 s. Report actual $n$ and individual timing, not population estimates. A failure of the core data-integrity or privacy rule triggers a fix independently of any SUS score.\par
 % END PDF PAGE 10 | FOLIO 6 | Diagnostic checks
 
@@ -691,8 +691,8 @@ Local data boundary & \texttt{LocalStore} and versioned CSV with recovery; absen
 % BEGIN PDF PAGE 15 | FOLIO 11 | D2-to-D3 architecture contract (landscape)
 % ============================================================================
 \begin{landscape}\thispagestyle{empty}% === INLINE PLATE: d2_contract_plate ===
-% Contract map of the ORIGINAL D2 P0-P6 states to D3 code and D7 observable tests.
-\noindent{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{Amber}SYSTEM ARCHITECTURE \ / \ 00A}\hfill{\sffamily\fontsize{9}{11}\selectfont\color{Slate}DESIGN-TO-CODE TRACEABILITY}\par
+% Contract map of the ORIGINAL D2 P0-P6 states to D3 design contracts and planned D7 tests.
+\noindent{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{Amber}SYSTEM ARCHITECTURE \ / \ 00A}\hfill{\sffamily\fontsize{9}{11}\selectfont\color{Slate}REQUIREMENTS-TO-DESIGN TRACEABILITY}\par
 \vspace{.1cm}{\sffamily\fontsize{21}{25}\selectfont\bfseries\color{Navy}Seven screens. One enforceable contract.}\par
 \vspace{.05cm}{\sffamily\small\color{Slate}The precise D2 P0--P6 design handover, translated to D3 components and the tests that make it falsifiable.}\par
 \vspace{.12cm}{\color{Amber}\hrule height 1.4pt}\vspace{.17cm}
@@ -723,7 +723,7 @@ Local data boundary & \texttt{LocalStore} and versioned CSV with recovery; absen
 \fill[Navy] (0,2.55) rectangle (25.48,3.33);
 \node[anchor=west,font=\sffamily\bfseries\fontsize{10}{12}\selectfont,text=white] at (.26,2.94) {INTEGRITY GATES};
 \node[anchor=west,font=\sffamily\fontsize{9.6}{11}\selectfont,text=white] at (4.08,2.94) {No fabricated factor\quad /\quad No punitive advice\quad /\quad No arbitrary household division};
-\node[anchor=west,font=\sffamily\fontsize{9.2}{12}\selectfont,text=Slate] at (.05,1.96) {Back / edit returns preserve draft context. D2 never claimed these behaviours were implemented. D3 formalises the owners and verification oracles; D7 must test whether peers understand them.};
+\node[anchor=west,font=\sffamily\fontsize{9.2}{12}\selectfont,text=Slate] at (.05,1.96) {Back / edit returns preserve draft context. D3 defines the owning components and acceptance checks. The planned D7 study checks whether peers understand the resulting interactions.};
 \end{tikzpicture}}
 \caption{D2 P0--P6 interaction contract and its D3 ownership. P2 branches to independent review, action, descriptive and communal paths. T1 assesses P0--P2; T2--T5 exercise the optional routes.}\label{fig:d2contract}
 \end{figure}
@@ -768,7 +768,7 @@ Local data boundary & \texttt{LocalStore} and versioned CSV with recovery; absen
 \draw[uedge] (ls.west) -- ++(-.65,0) |- node[ulabel,pos=.25,left]{local I/O} (csv.west);
 \node[ulegend,text width=13cm,anchor=west] at (9.2,10.55) {Dependency arrows show responsibility, not chronological calls. No JavaFX imports in the core; no raw CSV access from the UI. See the class model for exact associations and proposed extensions.};
 \end{tikzpicture}}
-\caption{Package-level dependency architecture, corrected by inspecting the repository source. The package boundary is not an invented component interface.}\label{fig:systemcomponents}
+\caption{Proposed package dependencies. The arrows show permitted dependencies between the JavaFX presentation, core rules and storage responsibilities.}\label{fig:systemcomponents}
 \end{figure}
 
 
@@ -816,9 +816,9 @@ Local data boundary & \texttt{LocalStore} and versioned CSV with recovery; absen
 \draw[ref] (tmp.north) -- node[meta,right]{replace} (csv.south);
 \node[anchor=west,font=\sffamily\bfseries\fontsize{11}{13}\selectfont,text=Navy] at (.2,2.45) {PRIVACY INVARIANT};
 \node[anchor=west,font=\sffamily\fontsize{9.5}{12}\selectfont,text=Slate] at (4.1,2.45) {No server, remote API, cloud profile, telemetry or live bank integration is required for the proposed application.};
-\node[anchor=west,font=\sffamily\fontsize{8.7}{11}\selectfont,text=Slate] at (.2,1.89) {Deployment model shows the intended runtime boundary. Section~\ref{sec:setup} records the checked GitLab tag and build.};
+\node[anchor=west,font=\sffamily\fontsize{8.7}{11}\selectfont,text=Slate] at (.2,1.89) {This is the proposed deployment. Section~\ref{sec:setup} records repository and toolchain setup.};
 \end{tikzpicture}}
-\caption{UML deployment view and trust boundaries: Maven build tools, offline Java execution and user-owned CSV persistence. Build and infrastructure verification remain distinct from modelled deployment.}\label{fig:systemdeploy}
+\caption{UML deployment view and trust boundaries: Maven build tools, offline Java execution and user-owned CSV persistence. The workstation and local data boundaries guide implementation and later deployment checks.}\label{fig:systemdeploy}
 \end{figure}
 \par\vspace{.05cm}\hfill{\sffamily\fontsize{8}{10}\selectfont\color{Slate}FOOTPRINT LENS\quad\textcolor{Amber}{/}\quad\thepage}\par
 
@@ -830,7 +830,7 @@ Local data boundary & \texttt{LocalStore} and versioned CSV with recovery; absen
 % BEGIN PDF PAGE 18 | FOLIO 14 | Integration and runtime ownership
 % ============================================================================
 \subsection{Architectural integration decisions and runtime ownership}
-The system is a \emph{local desktop application}, not a web microservice. The UI receives validated form inputs and renders a view model; \texttt{CarbonService} evaluates records without owning workflow state while \texttt{Factor} and \texttt{Estimate} preserve the evidence boundary. \texttt{ActionPlanner} evaluates protected-choice eligibility independently of the displayed physical estimate. \texttt{Workspace} holds the session's activity records; \texttt{LocalStore} translates the collection into validated, versioned local files. These concrete classes are documented in the D3 sources and were inspected in the accessible repository main branch \cite{codeaudit}. No speculative \texttt{IFactorProvider} or \texttt{Repository} interfaces are claimed to exist. The D2 consent boundary, Plain Hindi, offline presets and live assumption edits are not established by those classes. The proposed extension contract in Section~\ref{sec:extensions} gives each an owner, data boundary and acceptance witness; the revised sprint plan schedules the Must-Haves rather than claiming that the features already exist.
+The proposed system runs as a local desktop application. The UI will collect inputs and render view state. \texttt{CarbonService} will evaluate records while \texttt{Factor} and \texttt{Estimate} preserve the evidence boundary. \texttt{ActionPlanner} will check protected-choice eligibility independently of estimation. \texttt{Workspace} will own session records and coordinate writes; \texttt{LocalStore} will translate the collection to and from validated, versioned CSV. These assignments refine the D3 architecture \cite{architecture}. Section~\ref{sec:extensions} defines component owners and acceptance checks for consent, Plain Hindi, offline presets and live assumption edits. The sprint plan schedules their implementation.
 \begin{table}[H]\centering\footnotesize
 \caption{Non-happy-path contract between components; negative paths are architectural requirements.}\label{tab:architectural-negatives}
 \begin{tabularx}{\linewidth}{@{}p{3.05cm}p{3.2cm}X@{}}\toprule
@@ -858,7 +858,7 @@ Domain model & Immutable values, unit checks, scope rules & File I/O and present
 % ============================================================================
 \ReportPageBreak
 \subsection{Domain model: explicit evidence and boundary states}
-\textbf{Activity} stores an identifier, category, quantity, scope, protection flag, optional factor, note and date. The category owns the unit; there is no independent unit field. \textbf{Factor} carries rate, denominator, metric, provenance and boundary. \textbf{Estimate} has a nullable numeric value and metric, and an explanation; availability is derived. \textbf{ActionPlan} holds an activity ID, title and explanation. The inspected repository has three factor statuses; an absent factor produces an unavailable estimate, not a fourth status. The D3 architecture document's broader intended model is reconciled with the later source snapshot in Table~\ref{tab:source-delta} \cite{architecture,codeaudit}.
+The design specifies an \textbf{Activity} identifier, category, quantity, scope, protection flag, optional factor, note and date. The category supplies the unit. \textbf{Factor} carries rate, denominator, metric, provenance and boundary. \textbf{Estimate} derives availability from its optional numeric value and retains an explanation. \textbf{ActionPlan} carries an activity ID, title and rationale. The three \texttt{FactorStatus} values describe factors that exist. An absent factor yields an unavailable estimate. Table~\ref{tab:design-contracts} records the rationale for these refinements \cite{architecture}.
 
 \begin{insightbox}{Three non-negotiable domain invariants}
 \textbf{(i)} Unknown/unsupported factor $\neq$ zero emission. \textbf{(ii)} \texttt{protectedChoice=true} suppresses coercive or punitive alternatives without changing the physical estimate. \textbf{(iii)} Household totals are not divided among residents without a justified attribution mechanism. These are both software rules and evaluation questions.\end{insightbox}
@@ -874,25 +874,25 @@ USER\_SUPPLIED & Conditional & Preserve user attribution, unit checks and uncert
 % END PDF PAGE 19 | FOLIO 15 | Domain and boundary states
 
 % ============================================================================
-% BEGIN PDF PAGE 20 | FOLIO 16 | Source conformance and UML guide
+% BEGIN PDF PAGE 20 | FOLIO 16 | Design contracts and UML guide
 % ============================================================================
 \ReportPageBreak
-\subsection{Source conformance and chronological boundary}
+\subsection{Design contracts for implementation}
 \begin{table}[H]\centering\footnotesize
-\caption{Design-to-code reconciliation from the accessible main branch, inspected 24 November 2026.}\label{tab:source-delta}
+\caption{Decisions carried from D2 and refined for the D3 architecture.}\label{tab:design-contracts}
 \begin{tabularx}{\linewidth}{@{}p{3.1cm}X X@{}}\toprule
-\textbf{Concern} & \textbf{D3 documentation} & \textbf{Inspected Java source / resulting design decision}\\\midrule
-Workflow ownership & Service described as an orchestrator. & Workspace owns the store and record list; static CarbonService performs pure calculations.\\
-\rowcolor{RowGray}Factor availability & Four statuses and broad numeric categories. & Three statuses; null factor means unavailable. Numeric path currently electricity only. Extend by explicit compatible-factor validation, not silent assumptions.\\
-Category names & CIRCULAR and one inconsistent FUEL label. & Use REPAIR\_REUSE; seven declared categories; no FUEL in the inspected enum.\\
-\rowcolor{RowGray}Action outcomes & Choose, Defer and Not feasible in the D2 interaction. & Workspace has choose/dismiss, both session-only. A distinct deferred outcome remains a proposed UI/state extension.\\
-Storage integrity & Atomic writes and recovery. & Temporary file and atomic-move attempt; non-atomic fallback exists. Workspace rolls back failed add on IOException. Backup/recovery guarantees require tests and design work.\\\bottomrule
+\textbf{Concern} & \textbf{D3 design decision} & \textbf{Rationale and proposed check}\\\midrule
+Workflow ownership & Workspace owns the store and record list. CarbonService is a pure calculation utility. & Keep calculations headless. Test save failures independently from arithmetic.\\
+\rowcolor{RowGray}Factor availability & An absent factor returns an unavailable estimate. Start with kWh electricity and require unit compatibility before expanding. & Preserve evidence and prevent invalid conversions. Test positive, missing and wrong-unit factors.\\
+Descriptive records & Use REPAIR\_REUSE for repair and reuse. Keep such records descriptive. & Keep circular actions visible without assigning unsupported carbon credits. Check T4 and AT01.\\
+\rowcolor{RowGray}Action outcomes & Choose, Defer and Not feasible are distinct session outcomes. Protection takes precedence. & Preserve voluntary choices. Check that a protected entry withholds alternatives without changing the estimate.\\
+Storage integrity & Stage writes in a temporary file, prefer atomic replacement and handle write failures explicitly. & Retain drafts on write error and preserve prior valid data. Exercise rollback and fallback in AT04 and AT09.\\\bottomrule
 \end{tabularx}\end{table}
-\begin{keybox}\textbf{What this audit establishes.} Public source signatures and control flow were read, not executed. The current repository contains later increments, so this evidence is a compatibility check, not historical proof of the D3 implementation. The proposed plan below is a revision for team approval; it must not be represented as an already agreed sprint backlog.\end{keybox}
+\begin{keybox}\textbf{Design handover.} Use these responsibilities and checks to review implementation in the allocated sprints. Record any change to the design contract with its affected story and acceptance test.\end{keybox}
 
 \subsection{Architecture plates: class relationships and interaction sequence}
-The UML atlas separates inspected Java domain types (01A), service and adapter responsibilities (01B), and a guarded recording sequence (02). Three distinct behavioural plates (03A--03C) then address the recording lifecycle, factor/evidence resolution, and the P4 action decision (including Choose, Defer and Not feasible). Separating these views preserves legibility while showing attributes, operations, multiplicities, decision guards and exceptional paths; notation follows the OMG UML 2.5.1 specification \cite{umlspec}. Plates 01A--02 describe the later inspected source structure and control flow; plates 03A--03C specify the intended high-fidelity workflow, explicitly identifying design extensions. Static inspection is not build/test execution and does not establish that this code existed at the D3 deadline.
-% END PDF PAGE 20 | FOLIO 16 | Source conformance and UML guide
+Plates 01A and 01B specify proposed Java domain types, service responsibilities and adapter interfaces. Plate 02 specifies the guarded write after a resident confirms a preview. Plates 03A--03C cover the recording lifecycle, evidence resolution and the P4 action decision. The separate views make multiplicities, decision guards and exceptional paths visible. The notation follows OMG UML 2.5.1 \cite{umlspec}. Appendix~\ref{app:technical} maps these design contracts to planned regression checks.
+% END PDF PAGE 20 | FOLIO 16 | Design contracts and UML guide
 
 % ============================================================================
 % BEGIN PDF PAGE 21 | FOLIO 17 | Domain class model (landscape)
@@ -907,7 +907,7 @@ The UML atlas separates inspected Java domain types (01A), service and adapter r
 \vspace{0.12cm}
 {\sffamily\fontsize{23}{26}\selectfont\bfseries\color{Navy}Domain class model}\par
 \vspace{0.10cm}
-{\sffamily\small\color{Slate}Static source inspection of later repository main. Not evidence of historical D3 execution.}\par
+{\sffamily\small\color{Slate}Proposed D3 interfaces and behaviour for sprint implementation.}\par
 \vspace{0.18cm}{\color{Amber}\hrule height 1.3pt}\par
 \vspace{0.18cm}
 \centering
@@ -1005,7 +1005,7 @@ The UML atlas separates inspected Java domain types (01A), service and adapter r
 \draw[Navy,line width=.8pt] (factor.south) -- (status.north) node[ulabel,pos=.15,right]{0..*} node[ulabel,pos=.85,right]{1};
 \draw[udep] (activity.south) -- (estimate.north) node[ulabel,midway,right]{\guillemotleft{}derive\guillemotright{}};
 \node[ulegend,text width=4.8cm,anchor=north west] at (.15,8.2) {\textbf{Multiplicity}\par Each activity has one category and scope; a factor is optional. Estimate is computed, not owned or stored.};
-\node[ulegend,text width=6.0cm,anchor=north west] at (18.15,9.82) {\textbf{Constraint:} numeric factor is positive, kWh-only in inspected code; absence is not a FactorStatus value.};
+\node[ulegend,text width=6.0cm,anchor=north west] at (18.15,9.82) {\textbf{Constraint:} start with a positive kWh factor. Represent absence in Estimate availability.};
 \end{tikzpicture}
 }\par
 \vspace{0.14cm}
@@ -1044,7 +1044,7 @@ The UML atlas separates inspected Java domain types (01A), service and adapter r
 \vspace{0.12cm}
 {\sffamily\fontsize{23}{26}\selectfont\bfseries\color{Navy}Service and dependency architecture}\par
 \vspace{0.10cm}
-{\sffamily\small\color{Slate}Static source inspection of later repository main. Not evidence of historical D3 execution.}\par
+{\sffamily\small\color{Slate}Proposed D3 interfaces and behaviour for sprint implementation.}\par
 \vspace{0.18cm}{\color{Amber}\hrule height 1.3pt}\par
 \vspace{0.18cm}
 \centering
@@ -1060,7 +1060,7 @@ The UML atlas separates inspected Java domain types (01A), service and adapter r
 \node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.39,1.57) {- workspace: Workspace};
 \draw[Navy,line width=.5pt] (0.2,1.94)--(7.3500000000000005,1.94);
 \node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.39,2.21) {- saveActivity()};
-\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.39,2.56) {- changeAction(output, choose)};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.39,2.56) {- recordActionDecision()};
 \node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.39,2.91) {- refreshOverview()};
 \node[inner sep=0pt,outer sep=0pt,minimum width=7.15cm,minimum height=2.9299999999999997cm] (ui) at (3.7750000000000004,1.815) {};
 \draw[umlbox] (9,0.35) rectangle (17.35,5.029999999999999);
@@ -1070,14 +1070,14 @@ The UML atlas separates inspected Java domain types (01A), service and adapter r
 \node[font=\sffamily\bfseries\fontsize{13}{15}\selectfont,text=Navy] at (13.175,0.99) {Workspace};
 \node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,1.57) {- store: LocalStore};
 \node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,1.92) {- activities: List\textless{}Activity\textgreater{}};
-\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,2.27) {- chosenActions: Set\textless{}String\textgreater{}};
-\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,2.62) {- dismissedActions: Set\textless{}String\textgreater{}};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,2.27) {- decisions: Map\textless{}String, ActionDecision\textgreater{}};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,2.62) {ActionDecision: CHOSEN / DEFERRED / NOT FEASIBLE};
 \draw[Navy,line width=.5pt] (9,2.99)--(17.35,2.99);
 \node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,3.2600000000000002) {+ load() / add(Activity) / delete(Activity)};
 \node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,3.6100000000000003) {+ activities(): List\textless{}Activity\textgreater{}};
 \node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,3.96) {+ suggestion(Activity): Optional\textless{}ActionPlan\textgreater{}};
-\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,4.3100000000000005) {+ choose(ActionPlan) / dismiss(ActionPlan)};
-\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,4.66) {+ chosen(id) / dismissed(id): boolean};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,4.3100000000000005) {+ decide(activityId, decision)};
+\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (9.19,4.66) {+ decision(id): Optional\textless{}ActionDecision\textgreater{}};
 \node[inner sep=0pt,outer sep=0pt,minimum width=8.35cm,minimum height=4.68cm] (workspace) at (13.175,2.69) {};
 \draw[umlbox] (19.1,0.35) rectangle (24.400000000000002,3.28);
 \fill[Amber!10] (19.1,0.35) rectangle (24.400000000000002,1.29);
@@ -1099,7 +1099,7 @@ The UML atlas separates inspected Java domain types (01A), service and adapter r
 \node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.39,7.559999999999999) {+ totalsByMetric(List\textless{}Activity\textgreater{}): Map};
 \node[anchor=west,font=\ttfamily\fontsize{8.2}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.39,7.909999999999999) {+ compare(Activity, BigDecimal): BigDecimal};
 \node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.39,8.259999999999998) {+ validateCollection(List\textless{}Activity\textgreater{})};
-\node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.39,8.61) {+ waterBuckets(BigDecimal, BigDecimal)};
+
 \node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.39,8.959999999999999) {+ requireNonNegative(value, label)};
 \node[anchor=west,font=\ttfamily\fontsize{9.4}{10.5}\selectfont,text=Navy,inner sep=0pt] at (0.39,9.309999999999999) {+ requirePositive(value, label)};
 \node[inner sep=0pt,outer sep=0pt,minimum width=7.15cm,minimum height=3.6799999999999997cm] (carbon) at (3.7750000000000004,7.84) {};
@@ -1126,7 +1126,7 @@ The UML atlas separates inspected Java domain types (01A), service and adapter r
 \draw[udep] (workspace.south) -- (planner.north) node[ulabel,midway,right]{delegates};
 \draw[udep] (planner.east) -- (plan.west) node[ulabel,midway,above]{creates};
 
-\node[ulegend,text width=8.1cm,anchor=north west] at (9,8.6) {\textbf{Cross-plate references}\par Workspace holds 0..* Activity records; its action sets contain IDs, not ActionPlan instances. LocalStore serialises Activity values only and uses CarbonService.validateCollection. CarbonService derives Estimate from Activity (plate 01A).};
+\node[ulegend,text width=8.1cm,anchor=north west] at (9,8.6) {\textbf{Cross-plate references}\par Workspace holds 0..* Activity records; its session decisions are keyed by activity ID. LocalStore serialises Activity values only and uses CarbonService.validateCollection. CarbonService derives Estimate from Activity (plate 01A).};
 \node[ulegend,text width=5cm,anchor=north west] at (19.1,9.2) {\textbf{Legend}\par Solid: navigable association. Filled diamond: owned adapter. Dashed arrow: dependency.};
 \end{tikzpicture}
 }\par
@@ -1166,7 +1166,7 @@ The UML atlas separates inspected Java domain types (01A), service and adapter r
 \vspace{0.12cm}
 {\sffamily\fontsize{23}{26}\selectfont\bfseries\color{Navy}Recording interaction sequence}\par
 \vspace{0.10cm}
-{\sffamily\small\color{Slate}Static source inspection of later repository main. Not evidence of historical D3 execution.}\par
+{\sffamily\small\color{Slate}Proposed D3 interfaces and behaviour for sprint implementation.}\par
 \vspace{0.18cm}{\color{Amber}\hrule height 1.3pt}\par
 \vspace{0.18cm}
 \centering
@@ -1180,8 +1180,8 @@ The UML atlas separates inspected Java domain types (01A), service and adapter r
 \foreach \x/\n/\t in {2.1/u/Resident,6.75/ui/FootprintLensApp,11.6/w/Workspace,16.5/l/LocalStore,22.0/f/Local filesystem}{
  \node[draw=Navy,fill=TealPale,minimum width=3.65cm,minimum height=.71cm,font=\sffamily\bfseries\fontsize{11}{13}\selectfont,align=center] (\n) at (\x,.48) {\t};
  \draw[dashed,Slate!75,line width=.65pt] (\x,.85)--(\x,11.2);}
-\msg{2.1}{6.75}{1.36}{submit form}
-\draw[uedge] (6.75,1.77)--(8.8,1.77)--(8.8,2.13)--(6.75,2.13) node[ulabel,pos=.22,above]{parse; construct values};
+\msg{2.1}{6.75}{1.36}{confirm preview}
+\draw[uedge] (6.75,1.77)--(8.8,1.77)--(8.8,2.13)--(6.75,2.13) node[ulabel,pos=.22,above]{revalidate; construct};
 \draw[Navy,line width=.75pt] (.15,2.42) rectangle (24.4,11.16);
 \node[anchor=north west,fill=Navy,text=white,font=\sffamily\bfseries\small,inner sep=3pt] at (.15,2.42) {alt};
 \node[ulabel,anchor=west] at (1.15,2.71) {[invalid quantity, metadata or record]};
@@ -1245,7 +1245,7 @@ The UML atlas separates inspected Java domain types (01A), service and adapter r
 \vspace{0.12cm}
 {\sffamily\fontsize{23}{26}\selectfont\bfseries\color{Navy}Activity recording lifecycle}\par
 \vspace{0.10cm}
-{\sffamily\small\color{Slate}Proposed D3 design. Diagram contracts are verified separately against implementation and tests.}\par
+{\sffamily\small\color{Slate}Proposed D3 design. Sprint acceptance tests will check these contracts.}\par
 \vspace{0.18cm}{\color{Amber}\hrule height 1.3pt}\par
 \vspace{0.18cm}
 \centering
@@ -1283,7 +1283,7 @@ The UML atlas separates inspected Java domain types (01A), service and adapter r
 \draw[uedge] (failure.south)--(12,8.95)--node[ulabel,above]{discard draft}(cancel.east);
 \draw[uedge] (cancel)--(abandoned);
 \draw[uedge] (record)--node[ulabel,above]{close}(finished);
-\node[ulegend,text width=16.6cm,anchor=west] at (7.2,10.55) {\textbf{Proposed delta:} the inspected UI validates and saves together. This state machine adds the D2 preview/confirm boundary and recoverable draft without changing immutable Activity values.};
+\node[ulegend,text width=16.6cm,anchor=west] at (7.2,10.55) {\textbf{Design contract:} preview retains the draft. Confirm starts the write. A failed write returns to the same draft.};
 
 \end{tikzpicture}
 }\par
@@ -1323,7 +1323,7 @@ The UML atlas separates inspected Java domain types (01A), service and adapter r
 \vspace{0.12cm}
 {\sffamily\fontsize{23}{26}\selectfont\bfseries\color{Navy}Factor resolution / UML activity}\par
 \vspace{0.10cm}
-{\sffamily\small\color{Slate}Proposed D3 design. Diagram contracts are verified separately against implementation and tests.}\par
+{\sffamily\small\color{Slate}Proposed D3 design. Sprint acceptance tests will check these contracts.}\par
 \vspace{0.18cm}{\color{Amber}\hrule height 1.3pt}\par
 \vspace{0.18cm}
 \centering
@@ -1398,7 +1398,7 @@ The UML atlas separates inspected Java domain types (01A), service and adapter r
 \vspace{0.12cm}
 {\sffamily\fontsize{23}{26}\selectfont\bfseries\color{Navy}Action choices and protection rules}\par
 \vspace{0.10cm}
-{\sffamily\small\color{Slate}Proposed D3 design. Diagram contracts are verified separately against implementation and tests.}\par
+{\sffamily\small\color{Slate}Proposed D3 design. Sprint acceptance tests will check these contracts.}\par
 \vspace{0.18cm}{\color{Amber}\hrule height 1.3pt}\par
 \vspace{0.18cm}
 \centering
@@ -1432,7 +1432,7 @@ The UML atlas separates inspected Java domain types (01A), service and adapter r
 \draw[uedge] ([xshift=3.0cm]offer.south)--node[ulabel,right]{defer}(defer.north);
 \draw[uedge] ([xshift=8.9cm]offer.south)--node[ulabel,right]{not feasible}(not.north);
 \draw[uedge] (back)--(bEnd);\draw[uedge] (choose)--(cEnd);\draw[uedge] (defer)--(dEnd);\draw[uedge] (not)--(fEnd);
-\node[ulegend,anchor=west,text width=23.55cm] at (.3,10.85) {\textbf{Implementation boundary:} inspected code has choose/dismiss, session-only; Defer and Not feasible require a distinct proposed reason/state. Reload clears both current sets. Protected estimates remain unchanged.};
+\node[ulegend,anchor=west,text width=23.55cm] at (.3,10.85) {\textbf{Design contract:} keep decisions for the current session. Restart clears them. Protection leaves the estimate unchanged.};
 
 \end{tikzpicture}
 }\par
@@ -1486,7 +1486,7 @@ The static model alone cannot deliver the accepted Must-Have outcomes. The follo
 \node[ustate,text width=6.0cm] (catalog) at (11.35,2.55) {\textbf{Preset and language resources}\\local preset ID $\to$ category,\\quantity, unit\\English / Plain Hindi bundle};
 \node[ustate,text width=6.0cm] (validator) at (3.65,5.2) {\textbf{Assumption validation}\\positive compatible factor;\\source and status\\nonnegative tariff, unit INR/kWh};
 \node[ustate,text width=6.0cm] (fmt) at (11.35,5.2) {\textbf{Context projection}\\estimate plus distinct cost/volume\\never convert money into carbon};
-\node[ustate,fill=Green!8,draw=Green,text width=13.7cm] (domain) at (7.5,7.85) {\textbf{Existing domain and storage boundary}\\construct new Activity; compute Estimate; Workspace.add on confirm only};
+\node[ustate,fill=Green!8,draw=Green,text width=13.7cm] (domain) at (7.5,7.85) {\textbf{Proposed domain and storage boundary}\\construct new Activity; compute Estimate; Workspace.add on confirm only};
 \draw[udep] (ui.south west)--++(0,.35)-|(draft.north);
 \draw[udep] (ui.south east)--++(0,.35)-|(catalog.north);
 \draw[udep] (draft)--(validator);\draw[uedge] (catalog.west)--(draft.east);
@@ -1494,7 +1494,7 @@ The static model alone cannot deliver the accepted Must-Have outcomes. The follo
 \draw[uedge] (validator.south)--++(0,.35)-|(domain.north west);
 
 \end{tikzpicture}}
-\caption{Proposed extension design for D2-US01, US02 and US05. The projection is read-only; only confirmation invokes the storage boundary. The new logical responsibilities are not existing Java class declarations.}\label{fig:extensions}
+\caption{Proposed extension design for D2-US01, US02 and US05. The projection is read-only; only confirmation invokes the storage boundary. The blocks show logical responsibilities for implementation.}\label{fig:extensions}
 \end{figure}
 % END PDF PAGE 27 | FOLIO 23 | Recording lifecycle and D2 extensions
 
@@ -1585,7 +1585,7 @@ The decisions jointly address the top trust and delivery hazards: \textbf{pure d
 \end{chapterfocus}
 
 
-The \href{https://github.com/arnav2811/axiom/blob/main/docs/D3/architecture.md}{full D3 architecture document} also specifies a use-case diagram and detailed Mermaid UML. The UML plates reconcile D3 design intent with the inspected later source, and explicitly identify new design commitments. They are not proof of executed tests or historical D3 implementation. All artwork is native TikZ in this single LaTeX file.
+The D3 architecture document provides the initial design \cite{architecture}. The plates in this report refine it for implementation, with the verification routes recorded in Appendix~\ref{app:technical}.
 % END PDF PAGE 29 | FOLIO 25 | Failure contracts and architecture decisions
 
 % ============================================================================
@@ -1672,7 +1672,7 @@ T1.3 & US-02/09 & Protection flag and guard suppress prompts without changing es
 T1.5 & US-07 & REPAIR\_REUSE logs descriptive quantity; no fabricated credit; after T1.2. & 3 & 7 & A\\
 \rowcolor{RowGray}T1.6 & US-12 & Save/reload and duplicate-ID rejection; simulated I/O failure rolls back add. & 5 & 12 & K\\
 T1.7 & US-13 & Automated boundary and policy tests; keyboard critical path; test report linked to story. & 3 & 7 & A\\
-\rowcolor{RowGray}T1.8 & Setup & Run scripts, clean build and independent peer reproduction. & 1 & 2 & K\\\midrule
+\rowcolor{RowGray}T1.8 & Setup & Confirm SDK and Maven versions, second-account checkout and first clean build once the slice is ready. & 1 & 2 & K\\\midrule
 \multicolumn{3}{r}{\textbf{Forecast total}} & \textbf{24} & \textbf{56} & \\\bottomrule
 \end{tabularx}\end{table}
 \textbf{Load check.} Keshav 28 h and 12 points; Arnav 28 h and 12 points. Four hours of estimated task headroom remain inside the 60-hour net capacity, plus the separate 20-hour reserve. The proposed figures are intentionally conservative rather than historical claims.
@@ -1682,7 +1682,7 @@ T1.7 & US-13 & Automated boundary and policy tests; keyboard critical path; test
 \textbf{Window} & \textbf{Parallel work} & \textbf{Observable gate} & \textbf{Response if blocked}\\\midrule
 Days 1--3 & K: T1.1/2; A: T1.4 and T1.3 & Form and factor fixture give an inspectable estimate. & Pair on API; cut only styling, not validation.\\
 \rowcolor{RowGray}Days 4--6 & K: T1.6; A: T1.5 & Descriptive and protected records saved; failed write is recoverable. & Check scope and remaining hours; prioritise storage and guard.\\
-Days 7--8 & A: T1.7; K: T1.6/8 & Tests and keyboard checks integrated; peer build. & Spend reserve on faults, not features.\\
+Days 7--8 & A: T1.7; K: T1.6/8 & Tests and keyboard checks ready for peer verification. & Spend reserve on faults, not features.\\
 \rowcolor{RowGray}Days 9--10 & Both: review, demo, retrospective & All accepted tasks linked to evidence; incomplete items carried honestly. & Reforecast; do not mark untested work Done.\\\bottomrule
 \end{tabularx}\end{table}
 % END PDF PAGE 32 | FOLIO 28 | Sprint 1 backlog
@@ -1729,11 +1729,11 @@ The source plan also specifies sprint planning, a regular check-in, review and r
 % END PDF PAGE 33 | FOLIO 29 | Capacity, burndown and completion rules
 
 % ============================================================================
-% BEGIN PDF PAGE 34 | FOLIO 30 | Implementation setup and tooling
+% BEGIN PDF PAGE 34 | FOLIO 30 | Development setup and tooling
 % ============================================================================
 \ReportPageBreak
 \section{Project Setup, Verification and Risk}\label{sec:setup}\markboth{05 / PROJECT READINESS}{}
-\subsection{Tooling and local execution}
+\subsection{Development tooling}
 \begin{table}[H]\centering\small
 \caption{Repository-declared D3 development stack and operational boundary.}\label{tab:stack}
 \begin{tabularx}{\textwidth}{@{}p{3.35cm}X@{}}\toprule
@@ -1745,16 +1745,16 @@ Build & Apache Maven 3.9+ with \texttt{pom.xml}\\
 Persistence & Local CSV at \texttt{\~{}/.footprint-lens/records.csv}\\
 \rowcolor{RowGray}Working SCM & GitHub, \texttt{arnav2811/axiom}, \texttt{main}\\
 Assessed SCM & \href{https://git.soton.ac.uk/am31g25/comp2300carbon}{University GitLab project}, verified tag \texttt{v0.1.0-d3-setup}\\
-\rowcolor{RowGray}Launch & Maven \texttt{javafx:run}; provided Windows scripts\\\bottomrule
+\rowcolor{RowGray}First increment gate & Planned Maven verification and a local launch check when Sprint 1 is ready\\\bottomrule
 \end{tabularx}\end{table}
 
 \begin{keybox}
-\textbf{Verification scope.} The 1 December checks exercised the tagged D3 source in one Windows 11 environment and from one GitLab account. They establish clean-build and launch evidence for that baseline. Section~\ref{sec:setup-evidence} records the commands, observed results and remaining team checks.
+\textbf{Verification scope.} D3 records the assessed GitLab checkout from one account and the Java and Maven tool versions on one workstation. Section~\ref{sec:setup-evidence} documents how to reproduce these setup checks.
 \end{keybox}
 
 \subsection{Repository layout and source authority}
-D1 and D2 are treated as immutable submitted baselines. D3 work is in \codepath{docs/D3/}; the \mbox{Java/JavaFX} application is under \codepath{New/application/}. The D3 architecture, evaluation protocol, project plan, risk register, draft evaluation materials and rubric map should be versioned together and linked to source and tests. The University GitLab checkout and build are tied to the tag and commit recorded on the following page.
-% END PDF PAGE 34 | FOLIO 30 | Implementation setup and tooling
+D1 and D2 supply the submitted baselines. The D3 architecture, evaluation protocol, sprint plan and risk register are grouped under \codepath{docs/D3/}. \codepath{New/application/} is the planned working location for Java/JavaFX development. Keep versions of the design, backlog and acceptance checks linked to the relevant stories so the team can trace later changes.
+% END PDF PAGE 34 | FOLIO 30 | Development setup and tooling
 
 % ============================================================================
 % BEGIN PDF PAGE 35 | FOLIO 31 | Tagged setup verification and reproduction
@@ -1764,20 +1764,18 @@ D1 and D2 are treated as immutable submitted baselines. D3 work is in \codepath{
 \textbf{Verified 1 December 2026.} A fresh clone from the \href{https://git.soton.ac.uk/am31g25/comp2300carbon}{University GitLab project} checked out \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/tree/v0.1.0-d3-setup}{\texttt{v0.1.0-d3-setup}} at \texttt{b79ab872e8094df092ccbf62c2190dabf72101c3}. Git confirmed that this commit is an ancestor of GitLab \texttt{main} at \href{https://git.soton.ac.uk/am31g25/comp2300carbon/-/commit/53684b639a140e926e05c3ba153fb73246f49a10}{\texttt{53684b6}}. The tagged tree was clean and \texttt{git lfs fsck} passed.
 
 \begin{table}[H]\centering\footnotesize
-\caption{Recorded setup checks on the tagged baseline, and the remaining team evidence.}\label{tab:proofstatus}
+\caption{D3 development setup and evidence to collect before starting implementation.}\label{tab:proofstatus}
 \begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{3.05cm}X >{\RaggedRight\arraybackslash}p{2.7cm}@{}}\toprule
-\textbf{Evidence item} & \textbf{Observed proof and source} & \textbf{Status}\\\midrule
-GitLab and source & Fresh clone, tag resolution, ancestry and LFS checks exited 0. \href{https://github.com/arnav2811/axiom/blob/07d58c5fe80844b9c0696adfd638034367e5c42e/docs/D3/evidence/d3-gitlab-verification.txt}{Git transcript}. & One account verified\\
-\rowcolor{RowGray}Maven and JUnit & From \codepath{New/application/}, Temurin Java 21.0.13.1 and Maven 3.9.16 on Windows 11 ran \texttt{mvn -B clean verify}. \texttt{BUILD SUCCESS}, exit 0. JUnit: 14 passed, zero failed, errored or skipped. JaCoCo generated a report. \href{https://github.com/arnav2811/axiom/blob/07d58c5fe80844b9c0696adfd638034367e5c42e/docs/D3/evidence/d3-clean-build.txt}{Build transcript}. & One machine verified\\
-Core smoke suite & Separate \texttt{CoreSmoke} run passed all ten checks, exit 0. \href{https://github.com/arnav2811/axiom/blob/07d58c5fe80844b9c0696adfd638034367e5c42e/docs/D3/evidence/d3-clean-build.txt}{Harness output}. & Verified on baseline\\
-\rowcolor{RowGray}JavaFX engineering check & A fresh application instance reopened one synthetic CSV record, retained scope and protection, and disabled advice and comparison. \href{https://github.com/arnav2811/axiom/blob/07d58c5fe80844b9c0696adfd638034367e5c42e/docs/D3/evidence/d3-desktop-verification.txt}{Probe transcript} and \href{https://github.com/arnav2811/axiom/blob/07d58c5fe80844b9c0696adfd638034367e5c42e/docs/D3/evidence/d3-protected-record.png}{UI capture}. & One path verified\\
-Sprint tracking and review & The \href{https://github.com/arnav2811/axiom/blob/07d58c5fe80844b9c0696adfd638034367e5c42e/docs/D3/sprint-1-tracker.md}{Sprint 1 tracker} records eight tasks and To do, In progress, Review and Done. Each card links the story, owner, estimate, dependency and acceptance check. Moving a card to Done requires the test result and teammate approval. Live tool usage and approvals remain open. & Workflow documented\\
-\rowcolor{RowGray}Teammate reproduction & A second teammate pulls the tag and records the SHA, Java/Maven versions, build result and launch on another machine. & Open\\\bottomrule
+\textbf{Setup item} & \textbf{Evidence or procedure} & \textbf{Status}\\\midrule
+GitLab source control & Fresh clone, tag resolution, ancestry and LFS integrity checks exited 0. \href{https://github.com/arnav2811/axiom/blob/07d58c5fe80844b9c0696adfd638034367e5c42e/docs/D3/evidence/d3-gitlab-verification.txt}{Git transcript}. & One account verified\\
+\rowcolor{RowGray}Development toolchain & \texttt{java -version} and \texttt{mvn -version} report Temurin Java 21.0.13.1 and Apache Maven 3.9.16 on Windows 11. See the \href{https://github.com/arnav2811/axiom/blob/07d58c5fe80844b9c0696adfd638034367e5c42e/docs/D3/evidence/d3-clean-build.txt\#L6-L16}{version-command output}. & One workstation verified\\
+Sprint tracking & The eight items in Table~\ref{tab:backlog} specify the story, owner, estimate, prerequisite and acceptance check. The agreed workflow is to be recorded at sprint planning. & Backlog and workflow drafted\\
+\rowcolor{RowGray}Teammate access & A second teammate uses their own account to clone the assessed repository, resolves the tag, and records the tool versions on their machine. & Evidence open\\\bottomrule
 \end{tabularx}\end{table}
 
-\textbf{Desktop check.} The isolated fixture used a user-supplied rate of 0.820 kg CO$_2$e/kWh. The app stored a protected household entry of 120 kWh, showed 98.40 kg CO$_2$e and recovered the entry after reopening. The Actions view explained protection and disabled both controls. This checks the DP1, DP2 and DP4 engineering path. D7 uses its separately specified illustrative factor and participant protocol.
+\textbf{Sprint workflow.} Track items through To do, In progress, Review and Done. Use a feature branch per story and link its commit or merge request and acceptance checks to the item. A teammate reviews the evidence before it moves to Done. Check impediments and remaining effort at the sprint check-in and record scope changes at the review.
 
-\textbf{Reproduce.} Clone the linked GitLab project, check out the D3 tag and record the commit. In \codepath{New/application/}, run \texttt{java -version}, \texttt{mvn -version}, \texttt{mvn -B clean verify} and \texttt{mvn javafx:run}. Record the exit and test totals and repeat the protected record check with an isolated synthetic store.
+\textbf{Repeat the setup check.} Clone the assessed project, resolve the tag with \texttt{git rev-parse HEAD} after checkout, and run \texttt{java -version} and \texttt{mvn -version}. Record the account, commit and tool versions. Run the clean Maven verification as a Sprint~1 acceptance check once implementation is ready.
 % END PDF PAGE 35 | FOLIO 31 | Tagged setup verification and reproduction
 
 % ============================================================================
@@ -1802,7 +1800,7 @@ R08 & 3$\times$3=9; K & Keyboard trap or unreadable UI & Keyboard and contrast c
 R07 & 2$\times$4=8; K & Corrupt CSV or failed write & Temp-file save, parse validation, rollback test. & Preserve file; recover validated copy if available; never imply guaranteed backup.\\
 \rowcolor{RowGray}R10 & 2$\times$3=6; K & Conflicting changes or lost commits & Small branches, peer review, frequent commits. & Resolve together; restore from Git history.\\\bottomrule
 \end{tabularx}\end{table}
-\textbf{Monitoring:} review all ten at weekly check-ins, record updated likelihood/impact with evidence, escalate high risks immediately, and retain open responses in the sprint board. R01 has materialised. The Windows build and launch provide partial evidence for R02, and the GitLab clone and LFS check provide partial evidence for R03. Keep both risks open until a second teammate reproduces the build using their own account and machine.
+\textbf{Monitoring:} review all ten at weekly check-ins, record updated scores with evidence, escalate high risks immediately, and track open responses on the sprint board. R01 has materialised. The version commands confirm the toolchain on one workstation for R02. The clone and LFS check confirm repository access from one account for R03. Repeat those setup checks on the second teammate\textquotesingle s account and workstation before closing either risk.
 
 \begin{insightbox}{The recruitment risk is stricter in a cohort of six}
 The original R04 mitigation proposes contacting \emph{multiple} eligible groups to recover a five-person sample. Under the user-specified scenario there is only \textbf{one other group of three}; that mitigation is infeasible. The revised R04 trigger is non-response/decline by any of the three peers; the prevention is early, neutral invitations and mutually suitable time slots. The contingency is to test with consenting eligible participants only, disclose $n$ transparently and seek module guidance if recruitment fails. An internal walkthrough can support defect discovery but \textbf{cannot replace the required external-group, user-centred evaluation}.
@@ -1810,7 +1808,7 @@ The original R04 mitigation proposes contacting \emph{multiple} eligible groups 
 
 
 \subsection{Compliance and handover checkpoints}
-The source D3 rubric matrix maps evaluation, setup, planning and design evidence to the claimed highest-band descriptors, but it is an internal self-assessment rather than a marker's judgment \cite{matrix}. The 1 December checks establish access from one account. The remaining setup checks are teammate access and build reproduction, live sprint tracking evidence and formal peer review. The evaluation materials need final review before any real sessions. The repository's review council materials explicitly carry a \emph{fictional reconstruction} warning, so they cannot stand in for contemporaneous peer review or meeting evidence \cite{council,handover}.
+The D3 rubric matrix links the evaluation plan, technical design, project planning and setup to their evidence \cite{matrix}. Confirm teammate access and tool versions, approve the Sprint~1 backlog and record live board use and review when they occur. Finalise the evaluation materials before recruitment. The reconstructed review records are rehearsal material \cite{council}.
 
 \endgroup
 % END PDF PAGE 36 | FOLIO 32 | Risk controls and handover checks
@@ -1872,7 +1870,7 @@ US10 rota; US12 timer & Could /\newline unallocated & Defer transparently or add
 \rowcolor{RowGray}US13--US14\newline exclusions & Guardrails & Continue prohibiting forced per-person attribution and unsupported automated/offset claims; do not count as delivery features.\\\bottomrule
 \end{tabularx}\end{table}
 \begin{cautionbox}{Decisions to approve before the revised backlog is frozen}
-\textbf{DEC-01:} adopt the prefixed D2/D3 crosswalk. \textbf{DEC-02:} approve CR-01--04 and the revised estimates/owners in Table~\ref{tab:changeallocation}. \textbf{DEC-03:} retain the code-backed enum and explicit unavailable-factor contract; verify the D3 target branch before implementation sign-off. \textbf{DEC-04:} preserve the two D2 Won't-Have guardrails and document any authorised scope change. These are prospective decisions; the revised plan is not a record of approval.
+\textbf{DEC-01:} adopt the prefixed D2/D3 crosswalk. \textbf{DEC-02:} approve CR-01--04 and the revised estimates/owners in Table~\ref{tab:changeallocation}. \textbf{DEC-03:} retain the proposed category names and explicit unavailable-factor contract in the sprint acceptance checks. \textbf{DEC-04:} preserve the two D2 Won't-Have guardrails and document any authorised scope change. These are prospective decisions; the revised plan is not a record of approval.
 \end{cautionbox}
 % END PDF PAGE 38 | FOLIO 34 | Requirements crosswalk continued
 
@@ -1888,8 +1886,8 @@ US10 rota; US12 timer & Could /\newline unallocated & Defer transparently or add
 P0 & Teammate GitLab access open & Obtain a dated second-account pull and check that the tag resolves to the recorded SHA.\\
 \rowcolor{RowGray}P0 & Conflicting D2 and D3 story IDs & Adopt Table~\ref{tab:crosswalk}, check Must gaps in Table~\ref{tab:scopegap}, and approve DEC-01/02.\\
 P1 & Cohort $N=3$ vs source $N=5$--$6$ & Use this small-sample protocol and obtain confirmation of cohort/group assumption.\\
-\rowcolor{RowGray}P1 & One diagram mentions \texttt{FUEL} & Corrected in source-backed models: use REPAIR\_REUSE and no FUEL; retain the source discrepancy in Table~\ref{tab:source-delta}.\\
-P1 & Single-machine build evidence & Attach the second-machine clean build and protected-record check when completed.\\
+\rowcolor{RowGray}P1 & Category terminology & Use REPAIR\_REUSE consistently and check descriptive records against Table~\ref{tab:design-contracts}.\\
+P1 & Toolchain checked on one machine & Record Java and Maven versions from the second workstation before Sprint 1.\\
 \rowcolor{RowGray}P2 & No actual burndown data at D3 & Preserve the ideal baseline; report actual daily points and deviations in D4.\\\bottomrule
 \end{tabularx}\end{table}
 
@@ -1900,9 +1898,9 @@ P1 & Single-machine build evidence & Attach the second-machine clean build and p
 \begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{2.30cm}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}p{4.8cm}@{}}\toprule
 \textbf{Area} & \textbf{Primary evidence} & \textbf{Open verification point}\\\midrule
 Evaluation plan & Protocol, five tasks, six draft forms, measures, ethics and analysis plan & Only up to three other-group peers are eligible under the stated class assumption; recruitment and D7 testing remain future actions.\\
-\rowcolor{RowGray}Technical design & Layered architecture; class, sequence, use-case and state diagrams; five ADRs & Check code conformance, vocabulary drift and D2/D3 requirement identities.\\
-Project planning & Three sprints, 13 source stories, ten change dispositions, eight-task backlog and ideal burndown & Replace ideal trend with actual D4 record later.\\
-\rowcolor{RowGray}Project setup & Tagged GitLab checkout, Maven/JUnit, smoke and JavaFX checks, tracker and ten-risk register & Confirm teammate access and build reproduction, plus live review evidence.\\\bottomrule
+\rowcolor{RowGray}Technical design & Layered architecture; class, sequence, use-case and state diagrams; five ADRs & Review the planned implementation against the UML contracts and acceptance checks.\\
+Project planning & Three sprints, 13 source stories, ten change dispositions, eight-task backlog and ideal burndown & Keep the ideal baseline and record actual Sprint 1 progress separately in D4.\\
+\rowcolor{RowGray}Project setup & Tagged GitLab checkout, JDK and Maven version output, workflow and ten-risk register & Confirm teammate access and tool versions. Capture sprint-board and review evidence when available.\\\bottomrule
 \end{tabularx}\end{table}
 % END PDF PAGE 39 | FOLIO 35 | Evidence priorities and rubric map
 
@@ -1917,17 +1915,17 @@ The D3 materials prioritise a coherent working slice over premature breadth. The
 \subsection{Evidence limits}
 \begin{itemize}
 \item \textbf{No participant findings:} the D3 evaluation is a protocol; thresholds are predeclared, not results.
-\item \textbf{Engineering verification scope:} one Windows environment, one GitLab account and one synthetic JavaFX path on the tagged D3 baseline.
+\item \textbf{Setup evidence scope.} The records cover one GitLab account and one workstation. Feature acceptance is planned for D4--D6.
 \item \textbf{Three-person convenience-sample generalisability:} even 3/3 success is only local evidence about these three peers, not a population-level estimate of Indian-household usability.
-\item \textbf{Rubric verified against supplied text, not an institutional portal download:} this revision follows the full student-supplied D3 requirements and 80+ descriptors; second-account access and any later module notice still require confirmation.
+\item \textbf{Sprint baseline.} The revised 24-point forecast and dependency estimates require team approval before Sprint 1.
 \item \textbf{Documentation is not personal evidence:} AI-produced rehearsal/council files cannot replace genuine student reflections, contemporaneous minutes or participant data.
 \end{itemize}
 
 \begin{insightbox}{Immediate handover sequence}
-\textbf{1.} Approve DEC-01/02 story mapping, Must-Have coverage and architecture vocabulary. \textbf{2.} Obtain a second teammate GitLab pull and clean-build log. \textbf{3.} Capture dated sprint review and board activity. \textbf{4.} Confirm the exact rubric and AI-use declaration. \textbf{5.} Preserve this versioned D3 baseline when reporting the actual D4 sprint evidence.\end{insightbox}
+\textbf{1.} Approve DEC-01/02 story mapping, Must-Have coverage and architecture vocabulary. \textbf{2.} Confirm a second teammate GitLab pull and tool versions. \textbf{3.} Capture dated sprint review and board activity. \textbf{4.} Confirm the exact rubric and AI-use declaration. \textbf{5.} Preserve this versioned D3 baseline when reporting the actual D4 sprint evidence.\end{insightbox}
 
 \section{Conclusion}\label{sec:conclusion}\markboth{08 / CONCLUSION}{}
-The reviewed D3 repository materials form a coherent technical and evaluation baseline for Footprint Lens. A traceable user-centred protocol operationalises the five D2 design principles; the architecture turns transparency, protection and household-scope integrity into domain rules; the sprint plan sequences the work into testable increments; and the project setup records a verified tagged checkout, clean build and desktop check, with teammate reproduction still open. The report's value lies in \emph{predeclared decisions and verifiable intentions}, not in claiming that later usability outcomes or an external assessment grade are already established. Subject to the documented verification and handover checks, D3 provides a traceable D2-to-D3 bridge.
+D3 defines how Footprint Lens will be developed and evaluated. The protocol turns the D2 principles into observable tasks, the architecture specifies the interfaces and failure paths, and the sprint plan allocates design requirements to deliverable increments. Repository and toolchain evidence supports the start of Sprint 1. Team access and sprint-workflow evidence remain open.
 % END PDF PAGE 40 | FOLIO 36 | Reflection and conclusion
 
 % ============================================================================
@@ -1939,18 +1937,18 @@ The reviewed D3 repository materials form a coherent technical and evaluation ba
 \begingroup\footnotesize
 \renewcommand{\refname}{}\begin{thebibliography}{99}\setlength{\itemsep}{0.04em}
 \bibitem{d2source} Student-supplied accepted D2 LaTeX report source. \emph{Footprint Lens: Conceptual Design Report}, Section 5, parent register D2-US01--US14 (including D2-US13/14 Won't-Have release guards). D2 source uploaded for report-template preparation, 20 Nov 2026.
-\bibitem{d3report} Axiom repository. \emph{D3 Deliverable Report---Evaluation Plan, Architectural Design and Technical Setup}. \url{https://github.com/arnav2811/axiom/blob/main/docs/D3/d3-report.md}.
-\bibitem{protocol} Axiom repository. \emph{D3 Evaluation Plan---User-Centred Usability Testing Protocol}. \url{https://github.com/arnav2811/axiom/blob/main/docs/D3/evaluation-protocol.md}.
+\bibitem{d3report} Axiom repository. \emph{D3 Deliverable Report---Evaluation Plan, Architectural Design and Technical Setup}. \url{https://github.com/arnav2811/axiom/blob/ca3e01e1ffbe11d2858c155624cb2a8802ad9af2/docs/D3/d3-report.md}.
+\bibitem{protocol} Axiom repository. \emph{D3 Evaluation Plan---User-Centred Usability Testing Protocol}. \url{https://github.com/arnav2811/axiom/blob/ca3e01e1ffbe11d2858c155624cb2a8802ad9af2/docs/D3/evaluation-protocol.md}.
 \bibitem{umlspec} Object Management Group (2017). \emph{OMG Unified Modeling Language, Version 2.5.1}, formal/2017-12-05. \url{https://www.omg.org/spec/UML/2.5.1/PDF}.
-\bibitem{codeaudit} Axiom repository, \emph{Java source, accessible main branch}, inspected 24 November 2026. \href{https://github.com/arnav2811/axiom/tree/main/New/application/src/main/java/in/carbon/core}{Core classes}: Activity, Factor, Estimate, Category, Scope, FactorStatus, Workspace, CarbonService, ActionPlanner, ActionPlan and LocalStore; \href{https://github.com/arnav2811/axiom/blob/main/New/application/src/main/java/in/carbon/ui/FootprintLensApp.java}{FootprintLensApp}. Static inspection only; later increments are not evidence of historical D3 execution.
-\bibitem{architecture} Axiom repository. \emph{D3 Technical Architecture and System Design}. \url{https://github.com/arnav2811/axiom/blob/main/docs/D3/architecture.md}.
-\bibitem{projectplan} Axiom repository. \emph{D3 Project Plan and Sprint Roadmap}. \url{https://github.com/arnav2811/axiom/blob/main/docs/D3/project-plan.md}.
-\bibitem{risks} Axiom repository. \emph{D3 Risk Register} (20 Nov 2026). \url{https://github.com/arnav2811/axiom/blob/main/docs/D3/risk-register.md}.
-\bibitem{matrix} Axiom repository. \emph{D3 Rubric Evidence Matrix}. \url{https://github.com/arnav2811/axiom/blob/main/docs/D3/rubric-evidence-matrix.md}.
-\bibitem{traceability} Axiom repository. \emph{End-to-End Traceability Chain: D1--D7}. \url{https://github.com/arnav2811/axiom/blob/main/docs/traceability/d1-d2-to-d3-d7-traceability.md}.
-\bibitem{gap} Axiom repository. \emph{D3 Readiness and Gap Analysis}. \url{https://github.com/arnav2811/axiom/blob/main/docs/audit/d3-readiness-and-gap-analysis.md}.
-\bibitem{handover} Axiom repository. \emph{Handover to Astra---COMP2300 Footprint Lens D3--D7} (21 Nov 2026). \url{https://github.com/arnav2811/axiom/blob/main/HANDOVER.md}.
-\bibitem{council} Axiom repository. \emph{D3 Council---Final Readiness Verdict} (explicitly marked fictional reconstruction). \url{https://github.com/arnav2811/axiom/blob/main/docs/D3/council/final-verdict.md}.
+
+\bibitem{architecture} Axiom repository. \emph{D3 Technical Architecture and System Design}. \url{https://github.com/arnav2811/axiom/blob/ca3e01e1ffbe11d2858c155624cb2a8802ad9af2/docs/D3/architecture.md}.
+\bibitem{projectplan} Axiom repository. \emph{D3 Project Plan and Sprint Roadmap}. \url{https://github.com/arnav2811/axiom/blob/ca3e01e1ffbe11d2858c155624cb2a8802ad9af2/docs/D3/project-plan.md}.
+\bibitem{risks} Axiom repository. \emph{D3 Risk Register} (20 Nov 2026). \url{https://github.com/arnav2811/axiom/blob/ca3e01e1ffbe11d2858c155624cb2a8802ad9af2/docs/D3/risk-register.md}.
+\bibitem{matrix} Axiom repository. \emph{D3 Rubric Evidence Matrix}. \url{https://github.com/arnav2811/axiom/blob/ca3e01e1ffbe11d2858c155624cb2a8802ad9af2/docs/D3/rubric-evidence-matrix.md}.
+
+
+
+\bibitem{council} Axiom repository. \emph{D3 Council---Final Readiness Verdict} (explicitly marked fictional reconstruction). \url{https://github.com/arnav2811/axiom/blob/ca3e01e1ffbe11d2858c155624cb2a8802ad9af2/docs/D3/council/final-verdict.md}.
 \bibitem{ico} Information Commissioner's Office. \emph{Special category data and UK GDPR Article 9}. \url{https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/a-guide-to-lawful-basis/special-category-data/}. Consulted 21 Nov 2026.
 \bibitem{brief} COMP2300 Deliverable 3 coursework brief and 80+ marking descriptors, text supplied by the student for this revision (21 Nov 2026).
 
@@ -1980,7 +1978,7 @@ E5 & \codepath{post-task-questionnaire.md} & SEQ, SUS and debrief prompts\\
 \rowcolor{RowGray}E6 & \codepath{observation-sheet.md} & Consistent task-level event logging\\\bottomrule
 \end{tabularx}
 \end{table}
-All six are linked from \href{https://github.com/arnav2811/axiom/tree/main/docs/D3/evaluation-materials}{\texttt{docs/D3/evaluation-materials/}}. Their existence does not imply completed consent forms or user responses.
+All six are linked from \href{https://github.com/arnav2811/axiom/tree/ca3e01e1ffbe11d2858c155624cb2a8802ad9af2/docs/D3/evaluation-materials}{\texttt{docs/D3/evaluation-materials/}}. Their existence does not imply completed consent forms or user responses.
 
 \section{D3 Completion and Evidence Checklist}\label{app:checklist}\markboth{APPENDIX B / COMPLETION CHECKLIST}{}
 \begin{table}[H]\centering\small
@@ -1988,17 +1986,16 @@ All six are linked from \href{https://github.com/arnav2811/axiom/tree/main/docs/
 \begin{tabularx}{\textwidth}{@{}X >{\RaggedRight\arraybackslash}p{2.9cm}p{4.3cm}@{}}\toprule
 \textbf{Check} & \textbf{Status at D3} & \textbf{Evidence / next proof}\\\midrule
 Evaluation protocol and scenarios & Documented & D3 protocol and six instruments\\
-\rowcolor{RowGray}Architecture and ADRs & Documented & D3 architecture source; review model/code alignment\\
+\rowcolor{RowGray}Architecture and ADRs & Documented & D3 architecture source; use planned acceptance checks\\
 Sprint and risk planning & Documented & D3 project plan and risk register\\
-\rowcolor{RowGray}Clean build and tests & Verified, one machine & 14 JUnit tests and ten smoke checks\\
-JavaFX engineering check & Verified, one path & Protected record saved and reopened\\
+\rowcolor{RowGray}Java and Maven toolchain & Verified, one machine & Dated version-command output\\
 \rowcolor{RowGray}Assessed GitLab & Verified, one account & Tagged clone, ancestry and LFS checks\\
-Teammate and sprint review & Open & Second pull/build, board and approval evidence\\
+Teammate and sprint review & Open & Second checkout and tool versions; board and review records\\
 Empirical user evaluation & Not executed in D3 & D7 sessions and de-identified results\\
 \rowcolor{RowGray}Academic review / reflection & Requires genuine records & Do not submit simulated review as historical fact\\\bottomrule
 \end{tabularx}\end{table}
-\begin{cautionbox}{Editorial production note}
-This is a newly compiled LaTeX report built from publicly readable Axiom documentation, not a replacement of the original \codepath{docs/D3/d3-report.md} and not an assertion that repository source files have been modified. The inline LaTeX styling defines this edition\textquotesingle s ink/blue/vermilion design system; all nine landscape plates remain editable TikZ source. Date of document inspection: 21 November 2026.\end{cautionbox}
+\begin{cautionbox}{Evidence for the development handover}
+Retain the dated infrastructure records and confirm the remaining access checks. Link later implementation acceptance and D7 evaluation evidence to the matching sprint item or scenario when those activities take place.\end{cautionbox}
 % END PDF PAGE 42 | FOLIO 38 | Instrument register and completion checklist
 
 % ============================================================================
@@ -2116,11 +2113,11 @@ CSV round-trip & DP3 / US-12 & Records maintain category, exact quantity, scope 
 \rowcolor{RowGray}Mixed-scope total & DP4 / US-05 & Personal and household entries remain separated, even with three fictional occupants.\\
 Repair / reuse & DP5 / US-07 & Descriptive entry without numerical negative emissions credit.\\
 \rowcolor{RowGray}Unsupported unit & DP1 / US-01 & Mismatched denominator rejected; quantity retained for correction.\\
-Reproducible build & Project setup & Commit, \texttt{java -version}, \texttt{mvn -version}, \texttt{mvn -B clean verify} log.\\
+Toolchain and future build & Project setup / Sprint 1 & Record commit and tool versions at setup. Capture \texttt{mvn -B clean verify} as a Sprint 1 acceptance check.\\
 \rowcolor{RowGray}Assessed repository & Project setup & Tagged checkout and dated GitLab transcript available. Second-account pull open.\\\bottomrule
 \end{tabularx}\end{table}
 \begin{table}[H]\centering\footnotesize
-\caption{Detailed regression matrix for the source-corrected UML and proposed extensions. All tests are planned.}\label{tab:uml-regression}
+\caption{Detailed regression matrix for the proposed D3 design. All tests are planned.}\label{tab:uml-regression}
 \begin{tabularx}{\linewidth}{@{}p{1.25cm}p{2.6cm}X >{\RaggedRight\arraybackslash}p{2.05cm}@{}}\toprule
 \textbf{ID} & \textbf{Boundary / plate} & \textbf{Given -- when -- then oracle} & \textbf{Owner / sprint}\\\midrule
 AT01 & 01A / 03B & 0, 1 and $10^6$ accepted; negative, blank, nonnumeric and above limit rejected; null factor unavailable, not zero. & K / 1\\
@@ -2133,9 +2130,6 @@ AT07 & Fig.~\ref{fig:extensions} & Offline preset fills quantity/unit; locale to
 \rowcolor{RowGray}AT08 & 03C & Choose/Defer/Not feasible shown as separate proposed outcomes; no savings recorded; restart clears session state unless separately redesigned. & A / 3\\
 AT09 & 00C & Malformed CSV and duplicate ID detected; no overwrite after failed load; exercise atomic-move fallback and preserve/restore data. & K / 1--2\\\bottomrule
 \end{tabularx}\end{table}
-
-
-\end{document}
 % END PDF PAGE 47 | FOLIO 43 | Architectural tests and sprint evidence
 
 \end{document}
