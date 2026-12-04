@@ -117,6 +117,8 @@ public final class KeyboardAcceptance {
         requireText(previewText, "98.40", "household", "illustrative", "D3 synthetic electricity fixture",
                 "Bengaluru", "2026", "Purchased household electricity use only", "kWh");
         check(new LocalStore(store).load().isEmpty(), "Preview modified persistent records");
+        check(fx(() -> !((Labeled) preview.getRoot().lookup("#confirm-activity")).isTextTruncated()),
+                "The preview save label is truncated");
         screenshot(preview, "02-protected-household-preview.png");
         focusByTab(preview, "edit-activity");
         press(KeyCode.SPACE);
