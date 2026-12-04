@@ -26,7 +26,7 @@ case "$(uname -s):$(uname -m)" in
   *) echo "This archive supports Linux x64 and Intel or Apple Silicon macOS." >&2; exit 2 ;;
 esac
 java_exec=java
-if [ -n "\${JAVA_HOME:-}" ]; then java_exec="$JAVA_HOME/bin/java"; fi
+if [ -n "${JAVA_HOME:-}" ]; then java_exec="$JAVA_HOME/bin/java"; fi
 exec "$java_exec" --module-path "lib/$platform" --add-modules javafx.controls \\
   -Dfootprint.lens.d4-only=true -cp footprint-lens-d4.jar in.carbon.ui.FootprintLensApp "$@"
 """
