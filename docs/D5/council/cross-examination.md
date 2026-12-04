@@ -1,5 +1,7 @@
 # D5 Council Cross-Examination
 
+> Historical generated draft. The [dated D5 review](../2026-12-04-review.md) and [Sprint 2 record](../sprint-2-review.md) provide the current evidence. Treat earlier approvals and findings in this file as draft material.
+
 ---
 
 ## Arnav challenges Keshav

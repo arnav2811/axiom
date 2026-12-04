@@ -24,3 +24,12 @@ baseline. This plan records targets. Executed evidence is dated separately.
 
 D4 and D5 pre-sprint builds may be recorded as engineering evidence. They
 do not supply later sprint burndown points, team hours, or human sign-off.
+
+## Evidence checkpoint, 4 December 2026
+
+| Area | Executed evidence | Open evidence |
+| --- | --- | --- |
+| Design | [Architecture delta](architecture.md) and [council review](2026-12-04-review.md) | Incorporate formal feedback when available. |
+| Application | [T6 and T7 desktop checks](evidence/desktop-scenarios.txt), isolated [archive launch](evidence/archive-verification.txt) and [Hindi viewport](evidence/03-hindi-draft.png) | Verify the current archive on Windows and macOS and gather teammate acceptance. |
+| Testing | [49 passing JUnit tests](evidence/build-verification.txt), [D4 desktop regression](evidence/d4-regression.txt), [D5 desktop scenarios](evidence/desktop-scenarios.txt) and [network trace](evidence/scenario-network.txt) | Display-backed checks use synthetic inputs. Human and screen-reader testing are separate. |
+| Planning | [Pre-sprint record, Definition of Done and task-hours plan](sprint-2-review.md) and [Sprint 3 forecast](sprint-3-plan.md) | Record dated in-sprint points, actual member hours and per-issue approval. |
