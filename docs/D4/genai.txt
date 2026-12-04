@@ -16,3 +16,6 @@ sample approvals and reflection drafts are not used as submission evidence.
 
 This document records AI assistance. Teammate approval and actual Sprint 1
 progress are recorded separately when they occur.
+
+A follow-up added deterministic atomic-move fallback and failure tests and
+regenerated the test evidence at the refreshed D4 source revision.
