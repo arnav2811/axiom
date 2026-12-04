@@ -1,43 +1,26 @@
-# D5 Rubric Evidence Matrix
+# D5 distinction evidence plan
 
-**Deliverable:** D5 — Increment 2 (7% of module mark)
-**Target Band:** 80+ Distinction
+Baseline recorded 4 December 2026 before Increment 2 changes. The submitted
+D3 design and [D4 Sprint 2 plan](../D4/sprint-2-plan.md) govern the scope.
+The first increment's 31-test and Linux desktop evidence is the regression
+baseline. This plan records targets. Executed evidence is dated separately.
 
----
+| D5 criterion | Deliverable and acceptance gate |
+| --- | --- |
+| Design | D4-to-D5 comparison, UML and review/commit sequence, documented alternatives, and attribution to the existing composition-root and localisation decisions. Separate context from emissions, keep core JavaFX-free and make review side-effect free. Preserve old activity data and the D4 entry path. |
+| Application | Runnable Increment 2 ZIP. Demonstrate local presets, bilingual in-progress entry, independent tariff and factor projection, readable scoped totals and two categories saved and reopened. Each path has a clear unavailable state and protects existing data on cancellation. |
+| Testing | Re-run D4 clean verification and desktop regression. Exercise D5 boundaries and equivalence partitions in JUnit. Reproduce D3 T6 and T7 on JavaFX with an isolated store, named expected results, fixtures, timing scope and retained evidence. |
+| Planning | Keep the 22-point / 56-hour Sprint 2 forecast with a dated pre-sprint checkpoint. Include a burndown, a Definition of Done gate by item, separate estimated and actual hours per person, explained reprioritisation, and an owner/dependency/acceptance plan for Sprint 3. Mark future observations and teammate review as pending. |
 
-## Criterion 1: Design (25%)
+| Sprint 2 item | Acceptance case |
+| --- | --- |
+| CR-01 | 168 kWh × INR 8/kWh gives INR 1,344.00 of variable electricity cost. 120 L ÷ 15 L/container gives 8 modelled containers. Quantities, costs and emissions remain separate and explicit when unavailable. |
+| CR-02 | The T7 draft with a user-supplied 0.650 kg CO₂/kWh factor shows 109.20 kg CO₂. Tariff-only changes change cost only. Factor-only changes preserve tariff. Cancel leaves the previous record and CSV intact. |
+| CR-03 | From an existing compatible local preset, two deliberate activations open review and confirm. Target ≤60 seconds after scope and language are set. No network or silent scope/protection overwrite. Record automated and human evidence separately. |
+| CR-04 | English and Plain Hindi share stable category and field identifiers. Switching in either direction preserves quantity text, scope, protection, tariff, factor and note. Verify focus and recovery at the supported minimum size. |
+| US-05 | Household estimates stay communal. Keep CO₂ and CO₂e separate and exclude unavailable estimates. Personal records remain outside the household total. |
+| US-06 | Save two different category-owned units consecutively and reopen both records from disk. |
+| Integration | Run the clean build, D4 regression and D5 scenarios at the released source revision. Team acceptance requires dated teammate review and linked issue evidence. |
 
-| Rubric Expectation | Evidence Location | Status |
-|--------------------|-------------------|--------|
-| Excellent design decisions justified | `docs/D5/d5-report.md` §3 — 3 design refinements (DR-04 to DR-06) | ✅ Distinction |
-| Updated architecture | TRAVEL factor extension, water equivalence, enhanced coaching | ✅ Distinction |
-| Feedback from D4 addressed | Activity constructor relaxed per council decision D4-DEC-01 | ✅ Distinction |
-
-## Criterion 2: Application (25%)
-
-| Rubric Expectation | Evidence Location | Status |
-|--------------------|-------------------|--------|
-| Improved breadth and depth | 2 numeric categories, household aggregation, coaching, badges | ✅ Distinction |
-| Correct outputs | Boundary tests verify edge cases | ✅ Distinction |
-| Multi-category support | Form clears and allows immediate re-entry | ✅ Distinction |
-
-## Criterion 3: Testing (25%)
-
-| Rubric Expectation | Evidence Location | Status |
-|--------------------|-------------------|--------|
-| Boundary and partition testing | `docs/D5/d5-report.md` §4 — 6 boundary tests with equivalence partitions | ✅ Distinction |
-| Tests against acceptance criteria | DoD verification table for all Sprint 2 stories | ✅ Distinction |
-| Definition of Done applied | `docs/D5/d5-report.md` §5 — per-story DoD checklist | ✅ Distinction |
-
-## Criterion 4: Planning (25%)
-
-| Rubric Expectation | Evidence Location | Status |
-|--------------------|-------------------|--------|
-| Burndown chart | `docs/D5/d5-report.md` §2.3 — planned vs actual | ✅ Distinction |
-| Sprint 3 plan | `docs/D5/sprint-3-plan.md` — 28 SP, 7 tasks | ✅ Distinction |
-| Task summary per member | `docs/D5/d5-report.md` §6 — Arnav and Keshav hours | ✅ Distinction |
-| DoD described | 8-point DoD checklist applied and verified | ✅ Distinction |
-
----
-
-*Authors: Arnav Mishra (rubric mapping), Keshav Singhal (testing evidence)*
+D4 and D5 pre-sprint builds may be recorded as engineering evidence. They
+do not supply later sprint burndown points, team hours, or human sign-off.
