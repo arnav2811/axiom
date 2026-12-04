@@ -467,7 +467,9 @@ public final class FootprintLensApp extends Application {
                 ? "Architectural Invariants & Provenance"
                 : "Selected Record & Provenance");
         detailsHeader.getStyleClass().add("section-header");
-        VBox right = new VBox(12, detailsHeader, detailScroll, controls);
+        VBox right = d4
+                ? new VBox(12, detailsHeader, controls, detailScroll)
+                : new VBox(12, detailsHeader, detailScroll, controls);
         right.getStyleClass().add("content-card");
         right.setPrefWidth(530);
         right.setMinWidth(0);
