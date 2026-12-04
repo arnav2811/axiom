@@ -1,0 +1,79 @@
+Command: mvn -B -ntp -o -f New/application/pom.xml clean verify (prepopulated dependency cache)
+Revision: 72e353069957aef4eb8f926a51594b886db83060
+openjdk version "21.0.13" 2026-10-20
+OpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)
+Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)
+Maven home: /tmp/d3-maven/apache-maven-3.9.16
+Java version: 21.0.13, vendor: Debian, runtime: /tmp/d3-jdk/unpacked/usr/lib/jvm/java-21-openjdk-amd64
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "6.18.64", arch: "amd64", family: "unix"
+[INFO] Scanning for projects...
+[INFO]
+[INFO] ----------------------< in.carbon:footprint-lens >----------------------
+[INFO] Building Footprint Lens 1.0.0-review
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ footprint-lens ---
+[INFO] Deleting /workspace/axiom/New/application/target
+[INFO]
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ footprint-lens ---
+[INFO] argLine set to -javaagent:/tmp/d3-maven/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/workspace/axiom/New/application/target/jacoco.exec
+[INFO]
+[INFO] --- resources:3.4.0:resources (default-resources) @ footprint-lens ---
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO]
+[INFO] --- compiler:3.13.0:compile (default-compile) @ footprint-lens ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 16 source files with javac [debug release 21] to target/classes
+[INFO]
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ footprint-lens ---
+[INFO] skip non existing resourceDirectory /workspace/axiom/New/application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ footprint-lens ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug release 21] to target/test-classes
+[INFO]
+[INFO] --- surefire:3.5.2:test (default-test) @ footprint-lens ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running in.carbon.core.D3InvariantVerificationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.069 s -- in in.carbon.core.D3InvariantVerificationTest
+[INFO] Running in.carbon.core.CarbonServiceTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.111 s -- in in.carbon.core.CarbonServiceTest
+[INFO] Running in.carbon.core.D4AcceptanceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.109 s -- in in.carbon.core.D4AcceptanceTest
+[INFO] Running in.carbon.core.WorkspacePersistenceTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.085 s -- in in.carbon.core.WorkspacePersistenceTest
+[INFO] Running in.carbon.core.D5AcceptanceTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.149 s -- in in.carbon.core.D5AcceptanceTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO]
+[INFO] --- jar:3.5.0:jar (default-jar) @ footprint-lens ---
+[INFO] Building jar: /workspace/axiom/New/application/target/footprint-lens-1.0.0-review.jar
+[INFO]
+[INFO] --- jacoco:0.8.12:report (report) @ footprint-lens ---
+[INFO] Loading execution data file /workspace/axiom/New/application/target/jacoco.exec
+[INFO] Analyzed bundle 'Footprint Lens' with 23 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.694 s
+[INFO] Finished at: 2026-12-04T21:05:48+05:30
+[INFO] ------------------------------------------------------------------------
+Footprint Lens core smoke: PASS (10 checks)
+
+JaCoCo, JUnit suite only
+Core line coverage: 293/325 (90.2%)
+Core branch coverage: 203/263 (77.2%)
+Whole application line coverage: 293/1560 (18.8%)
+Whole application branch coverage: 203/772 (26.3%)
+Display-backed regressions and scenarios run separately.
