@@ -1,17 +1,10 @@
-# D5 Contribution Plan
+# D5 contribution plan
 
-**Active Members:** Arnav Mishra, Keshav Singhal
+Arnav Mishra and Keshav Singhal are the active contributors. The
+[dated work allocation and hours table](sprint-2-review.md) records the
+planned owners from D4 and the current evidence status of each item.
 
-## Arnav — 3+ Contributions
-| # | Work Package | Evidence |
-|---|-------------|----------|
-| 1 | Action coaching engine (US-08) and protected enforcement (US-09) | `ActionPlanner.suggestion()`, coaching rules |
-| 2 | TRAVEL emission factor with TERI source and boundary testing | Activity constructor extension, 6+ tests |
-| 3 | D5 report, council review, design evolution documentation | `d5-report.md`, `council/arnav-review.md` |
-
-## Keshav — 3+ Contributions
-| # | Work Package | Evidence |
-|---|-------------|----------|
-| 1 | Household aggregate (US-05) and factor badges (US-04) | Dashboard totals, `FactorStatus.label()` |
-| 2 | Multi-category workflow (US-06) and DoD verification | `clearForm()`, DoD checklist |
-| 3 | Sprint 3 plan, build verification, test evidence | `sprint-3-plan.md`, BUILD SUCCESS |
+Keshav's existing D3 architecture decisions support the D5 composition root
+and bilingual presentation. His category invariant also guided the compatible
+preset and category-unit tests. New D5 authorship, hours and acceptance are
+recorded against the contribution that actually took place.

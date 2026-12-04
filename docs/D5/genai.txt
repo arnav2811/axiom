@@ -1,0 +1,15 @@
+COMP2300 GenAI disclosure
+Footprint Lens, D5 Increment 2
+4 December 2026
+
+OpenAI Codex (GPT-6.2 Sol and GPT-6.2 Astra for implementation and
+independent review) assisted with D5 rubric mapping, technical design,
+implementation, English and Plain Hindi resources, unit and display-backed
+tests, packaging, the LaTeX report and sprint planning. Tests and
+screenshots use synthetic inputs and an isolated CSV on Linux. The
+automated repeat timing measures the test harness.
+
+Antigravity (Claude-based, exact model version unavailable) assisted with
+the earlier repository draft. Sample minutes, prospective human review
+and placeholder reflections from that material are outside this hand-in.
+Team hours, human acceptance and sprint observations need real records.

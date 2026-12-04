@@ -1,5 +1,7 @@
 # D5 Team Tasks Breakdown & Hours Log (Sprint 2)
 
+> Historical draft. The [current Sprint 2 record](../../docs/D5/sprint-2-review.md) and [D5 report](../../docs/D5/d5-report.md) supersede the estimates, outcomes and review claims below.
+
 **Deliverable:** D5 Increment 2 (7% of total assessment)  
 **Status:** Distinction-Standard Project Management Pack (80+)  
 **Sprint 2 Cadence:** 2 Weeks (10 Working Days)  

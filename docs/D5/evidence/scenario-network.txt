@@ -1,0 +1,9 @@
+Source revision: 72e353069957aef4eb8f926a51594b886db83060
+4 December 2026, Linux x86_64 with Xvfb. Traced the Java process during the complete desktop scenario suite with strace -f -e trace=network.
+PASS T7 / CR-01 / CR-02 — 109.20 kg CO2 and INR 1344.00; independent live edits, provenance, byte-identical cancel
+PASS T6 / CR-03 — activate preset, activate Save: 2 actions, 0.43 s automated; preset carries no saved assumptions
+PASS CR-04 — English/Hindi switches at 780×670 preserve draft, scope, protection and Devanagari decimal; keyboard recovery and reverse traversal
+PASS CR-01 / US-06 — 120 L → 8 modelled 15 L buckets, no emissions; kWh and litres saved consecutively
+PASS US-05 / US-06 — four records reopened, distinct household CO2 and CO2e totals, personal water excluded
+No IPv4 or IPv6 connect syscall observed across T6 repeat, T7 review, language changes, water entry and restart.
+The automated timing in the report comes from the separate untraced acceptance run.

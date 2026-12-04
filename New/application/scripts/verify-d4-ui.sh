@@ -21,4 +21,4 @@ cd -- "$application_directory"
 XDG_CACHE_HOME="$runtime_cache" "${JAVA_HOME:+$JAVA_HOME/bin/}java" \
   -Dprism.order=sw -Djavafx.cachedir="$runtime_cache/javafx" \
   -cp "target/test-classes:target/classes:$(cat <"$classpath_file")" \
-  in.carbon.ui.KeyboardAcceptance "$evidence_directory"
+  "${FOOTPRINT_LENS_UI_PROBE:-in.carbon.ui.KeyboardAcceptance}" "$evidence_directory"

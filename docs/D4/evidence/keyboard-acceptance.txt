@@ -1,7 +1,5 @@
-4 December 2026, Linux x86_64 with Xvfb, OpenJDK 21.0.13, JavaFX 23.0.1
-Source revision: 129651ad2e188d5ce28fd9a81a1b2111cfb9b21a
-Command: bash New/application/scripts/verify-d4-ui.sh <evidence-directory> -o (prepopulated dependency cache)
-Classpath startup warning applies to this test harness; archive runs with module path.
+4 December 2026, Linux x86_64 with Xvfb, JDK 21
+Source revision: 6ba5863afefb22f9f8e6797976b0d57a44683554
 [INFO] Scanning for projects...
 [INFO]
 [INFO] ----------------------< in.carbon:footprint-lens >----------------------
@@ -10,7 +8,7 @@ Classpath startup warning applies to this test harness; archive runs with module
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO]
 [INFO] --- jacoco:0.8.12:prepare-agent (default) @ footprint-lens ---
-[INFO] argLine set to -javaagent:/tmp/d3-maven/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/workspace/axiom/New/application/target/jacoco.exec
+[INFO] argLine set to -javaagent:/tmp/d3-maven/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/workspace/axiom-d4-followup/New/application/target/jacoco.exec
 [INFO]
 [INFO] --- resources:3.4.0:resources (default-resources) @ footprint-lens ---
 [INFO] Copying 1 resource from src/main/resources to target/classes
@@ -19,20 +17,20 @@ Classpath startup warning applies to this test harness; archive runs with module
 [INFO] Nothing to compile - all classes are up to date.
 [INFO]
 [INFO] --- resources:3.4.0:testResources (default-testResources) @ footprint-lens ---
-[INFO] skip non existing resourceDirectory /workspace/axiom/New/application/src/test/resources
+[INFO] skip non existing resourceDirectory /workspace/axiom-d4-followup/New/application/src/test/resources
 [INFO]
 [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ footprint-lens ---
 [INFO] Nothing to compile - all classes are up to date.
 [INFO]
 [INFO] --- dependency:3.7.0:build-classpath (default-cli) @ footprint-lens ---
-[INFO] Wrote classpath file '/tmp/tmp.RMrjp1U6JX/classpath'.
+[INFO] Wrote classpath file '/tmp/tmp.ZjltFKuUsc/classpath'.
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  0.973 s
-[INFO] Finished at: 2026-12-04T15:47:02+05:30
+[INFO] Total time:  0.968 s
+[INFO] Finished at: 2026-12-04T20:56:44+05:30
 [INFO] ------------------------------------------------------------------------
-Dec 04, 2026 3:47:02 PM com.sun.javafx.application.PlatformImpl startup
+Dec 04, 2026 8:56:44 PM com.sun.javafx.application.PlatformImpl startup
 WARNING: Unsupported JavaFX configuration: classes were loaded from 'unnamed module @4534b60d'
 PASS T1.1 / AT01 — Blank quantity showed inline feedback, restored focus and wrote no record
 PASS T1.1 / T1.7 — Tab/Space surfaced inline validation, restored input focus and wrote no record

@@ -1,0 +1,197 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=1.9cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,tabularx,booktabs,array}
+\usepackage[table]{xcolor}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning}
+\pgfplotsset{compat=1.17}
+\usepackage{fancyhdr}
+\definecolor{Ink}{HTML}{172E3B}
+\definecolor{Teal}{HTML}{0E6252}
+\definecolor{Mist}{HTML}{EDF5F1}
+\definecolor{Quiet}{HTML}{425866}
+\usepackage[colorlinks=true,linkcolor=Ink,urlcolor=Teal,citecolor=Teal]{hyperref}
+\hypersetup{pdftitle={Footprint Lens — COMP2300 D5 Increment 2},pdfauthor={Arnav Mishra and Keshav Singhal}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.49em}
+\setlength{\headheight}{16pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\color{Ink}Footprint Lens}
+\fancyhead[R]{\sffamily\color{Quiet}COMP2300 / D5}
+\fancyfoot[R]{\sffamily\color{Teal}\thepage}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\repo}{https://git.soton.ac.uk/am31g25/comp2300carbon}
+\newcommand{\dlink}[2]{\href{\repo/-/blob/main/#1}{#2}}
+\newcommand{\band}[1]{\par\medskip\noindent{\color{Teal}\sffamily\bfseries #1}\par}
+\newcommand{\evidimage}[2]{\IfFileExists{docs/D5/evidence/#1}{\includegraphics[width=#2,keepaspectratio]{docs/D5/evidence/#1}}{\includegraphics[width=#2,keepaspectratio]{evidence/#1}}}
+\newcommand{\testedrevision}{72e3530}
+\newcommand{\corecoverage}{293 of 325 core lines (90.2\%) and 203 of 263 core branches (77.2\%)}
+\newcommand{\repeattime}{0.29}
+\begin{document}
+
+% Page 1 — cover, submission contents and evidence cutoff.
+\begin{titlepage}
+\hypersetup{pageanchor=false}
+\thispagestyle{empty}
+{\sffamily\bfseries\color{Teal} UNIVERSITY OF SOUTHAMPTON DELHI\par}
+\vspace{2.1cm}
+{\fontsize{44}{49}\selectfont\sffamily\bfseries\color{Ink} Footprint Lens\par}
+\vspace{.7cm}
+{\LARGE\sffamily\color{Teal} Deliverable 5 \enspace / \enspace Increment 2\par}
+\vspace{.45cm}
+{\Large\sffamily\color{Quiet} Bilingual offline entry and inspectable household estimates\par}
+\vspace{1cm}
+{\color{Teal}\rule{\linewidth}{1.1pt}\par}
+\vspace{.8cm}
+\begin{tabularx}{\linewidth}{@{}P{4cm}Y@{}}
+\textbf{Module} & COMP2300 — Software Design and Development Project\\
+\textbf{Authors} & Arnav Mishra (\href{mailto:am31g25@soton.ac.uk}{am31g25@soton.ac.uk})\\
+ & Keshav Singhal (\href{mailto:ks3e25@soton.ac.uk}{ks3e25@soton.ac.uk})\\
+\textbf{Version and date} & 1.0, 4 December 2026\\
+\textbf{Assessment repository} & \url{https://git.soton.ac.uk/am31g25/comp2300carbon}\\
+\textbf{Application archive} & \texttt{Footprint\_Lens\_D5.zip}\\
+\textbf{Disclosure} & \texttt{genai.txt}, supplied separately\\
+\end{tabularx}
+\vfill
+\textbf{Evidence cutoff.} Early engineering evidence was collected on 4 December 2026. Sprint 2 is forecast for 15–26 February 2027. In-sprint delivery, teammate acceptance and actual member hours will be recorded during that sprint.
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+% Page 2 — baseline, UML and design decisions.
+\section{Scope and design}
+D2 called for understandable local quantities, controllable assumptions and a low-burden journey \cite{d2}. D3 translated those needs into a versioned local store, stable identifiers and explicit acceptance scenarios \cite{d3}. D4 delivered the record, estimate, provenance, protection and restart path \cite{d4}. D5 adds the planned Sprint 2 scope and preserves the D4 path through a separate launcher and regression check.
+
+\begin{center}
+\begin{tikzpicture}[node distance=8mm and 9mm,
+box/.style={draw=Teal,rounded corners=2pt,fill=Mist,align=center,text width=39mm,minimum height=11mm},
+uses/.style={-{Stealth[length=2.3mm]},dashed,draw=Teal,semithick}]
+\node[box] (ui) {\texttt{D5Application}};
+\node[box,right=of ui] (state) {\texttt{Workspace}};
+\node[box,right=of state] (port) {\guillemotleft interface\guillemotright\\\texttt{RecordStore}};
+\node[box,below=of ui] (locale) {English / Plain Hindi\\resource bundles};
+\node[box,below=of state] (domain) {\texttt{Activity} +\\\texttt{CarbonService}};
+\node[box,below=of port] (disk) {\texttt{LocalStore}\\CSV v1 / v2};
+\draw[uses] (ui)--(state);
+\draw[uses] (ui)--(locale);
+\draw[uses] (ui)--(domain);
+\draw[uses] (state)--(port);
+\draw[uses] (state)--(domain);
+\draw[-{Triangle[open,length=2.8mm]},dashed,draw=Teal,semithick] (disk)--(port);
+\end{tikzpicture}
+\end{center}
+Figure 1. D5 retains Keshav Singhal's D3 composition-root and localisation decisions in \dlink{docs/D3/architecture.md}{the architecture record}. The JavaFX entry point uses the existing domain and storage interfaces.
+
+\begin{tabularx}{\linewidth}{@{}P{3.4cm}YY@{}}\toprule
+\textbf{Decision} & \textbf{Reason and trade-off} & \textbf{Verification}\\\midrule
+Separate projections & Cost and modelled volume have distinct assumptions and units. A composite score would imply an equivalence the data cannot support. & Tariff-only and factor-only edits plus the 15 L bucket model.\\
+Confirm immutable draft & Live writes would retain partial edits after cancellation. Draft calculation remains read-only until Save. & Confirm once, compare unchanged CSV on cancel.\\
+Keep old files readable & An optional column needs v2 only when a tariff exists. Old data preserves its original provenance and unavailable cost. & Legacy and v1/v2 reopen, including mixed rows and invalid rates.\\
+Bind stable IDs & Rebuilding the form on language change risks losing incomplete edits. Category and scope remain enum values. & Hindi/English switch with raw decimal, metadata and note intact.\\\bottomrule
+\end{tabularx}
+
+\band{Review response}
+D4's review emphasised transparent units and safe failure. D5 applies those rules to live projections and presets. The D5 review also caught narrow labels at minimum window size. The delivered grid reserves label width. Comparison, consent views and audit export stay in Sprint 3. Formal marker comments were unavailable at the evidence cutoff.
+
+% Page 3 — visible Increment 2 interaction and installation.
+\clearpage
+\section{Application and user journeys}
+\band{Inspect and revise a household estimate}
+Open the D5 ZIP with Java 21 and choose Home electricity and Household. Enter 168 kWh. Set the user factor to 0.650 kg CO$_2$/kWh with a fictional source, year, place and boundary, then set INR 8/kWh. Live output shows \textbf{109.20 kg CO$_2$} and \textbf{INR 1,344.00}. A tariff of 10 changes cost to INR 1,680.00. Changing the factor to 0.700 changes emissions to 117.60 kg CO$_2$. The form keeps both assumptions available for inspection. Review and Save persist one record, or Back to draft leaves the file intact.
+
+\begin{center}
+\evidimage{01-t7-projections.png}{.83\linewidth}\\[.2em]
+\parbox{.88\linewidth}{Figure 2. Scenario T7 live projection. The \dlink{docs/D5/evidence/02-t7-review.png}{confirmation screenshot} shows the separately labelled revised cost.}
+\end{center}
+
+\band{Repeat offline and switch language}
+With a matching previous record, select Repeat last entry, then Save. The proposal uses that category's quantity and unit with the user's current scope and protection. It leaves any separate working draft untouched. English and Plain Hindi can be switched in either direction without changing the draft. See the \dlink{docs/D5/evidence/03-hindi-draft.png}{minimum-window Hindi capture}. The displayed 15 L bucket count is a volume model. Saved-record totals keep household scope communal and separate CO$_2$ from CO$_2$e.
+
+\band{Run and rebuild}
+Extract the archive. Use \texttt{Run-D5.cmd} on x64 Windows or \texttt{sh Run-D5.sh} on x64 Linux or Intel/Apple Silicon macOS with Java 21. The archive includes the JavaFX modules. Run \texttt{mvn -B clean verify} inside its source directory to rebuild. The smoke launch exercised Linux. D5's default CSV is separate from D4's; to verify migration, point the D5 store property to a copy of a D4 CSV.
+
+% Page 4 — run results, partitions and scenario trace.
+\clearpage
+\section{Boundary, partition and scenario testing}
+\textbf{Tested source.} \texttt{\testedrevision}. Java 21 on Linux completed 49 JUnit tests, including 15 D5 cases and all 34 D4/shared cases, and 10 additional core smoke checks. JaCoCo, JUnit only, measured \corecoverage. The scripted UI tests exercise the running JavaFX stage separately.
+\begin{verbatim}
+Tests run: 49, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+Footprint Lens core smoke: PASS (10 checks)
+\end{verbatim}
+
+\begin{tabularx}{\linewidth}{@{}P{3.3cm}YY@{}}\toprule
+\textbf{Story and test} & \textbf{Boundary / partition} & \textbf{Observed result}\\\midrule
+CR-01 / T7 & Tariff absent, $-0.01$, 0, 0.01 and 8. Water at 0, 1, 15 and 120 L. & Absent is unavailable. Reject negative. Explicit zero gives zero cost. 120 L gives eight 15 L units with unavailable emissions.\\
+CR-02 / AT06, T7 & Valid independent inputs, malformed v2 tariff, v1/v2 persistence and cancel. & 168 at 0.650 and 8 gives 109.20 kg CO$_2$ and INR 1,344.00. Independent changes and byte-identical cancellation verified.\\
+CR-03 / AT07, T6 & No saved match, wrong scope/category, latest matching save after reopen. & Two deliberate activations in \repeattime\ s of automated time after setup. Prior assumptions and open draft remain separate.\\
+CR-04 / AT07 & Both locale directions, Devanagari decimal and malformed decimal at 780 $\times$ 670. & Preserved draft and metadata. Invalid entry restored focus. Tab and Shift+Tab traversed the fields.\\
+US-05/06 / AT05 & Mixed CO$_2$/CO$_2$e, missing factor, both scopes, then restart with two category units. & Household metrics stayed distinct. Personal water did not alter the household total. kWh and litres reopened.\\\bottomrule
+\end{tabularx}
+
+\band{Regression and verification limits}
+D4's keyboard journey passed again on the D5 codebase. The extracted ZIP launched successfully. Linux tracing observed no IPv4 or IPv6 connections during the complete \dlink{docs/D5/evidence/scenario-network.txt}{desktop scenario run}. The T6 timing measures automation. Participant speed, screen-reader behaviour and launchers on Windows and macOS require separate checks. See the \dlink{docs/D5/evidence/build-verification.txt}{build transcript}, \dlink{docs/D5/evidence/desktop-scenarios.txt}{D5 scenarios}, \dlink{docs/D5/evidence/d4-regression.txt}{D4 regression} and \dlink{docs/D5/evidence/archive-verification.txt}{archive transcript}.
+
+% Page 5 — progress, carefully qualified forecasts and hours.
+\clearpage
+\section{Sprint 2 progress and hours}
+The D4 forecast carries \textbf{22 points and 56 person-hours} into 15–26 February 2027 \cite{d4}. At the 4 December pre-sprint checkpoint, 22 points remained for team acceptance. The pre-sprint checks establish engineering evidence for the planned stories. All sprint days remain unrecorded.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.87\linewidth,height=5.2cm,xmin=0,xmax=10,ymin=0,ymax=24,
+xlabel={Working day},ylabel={Remaining points},xtick={0,1,...,10},ytick={0,5.5,11,16.5,22},
+grid=major,grid style={gray!25},legend pos=north east]
+\addplot[Teal,very thick,domain=0:10,samples=2]{22-2.2*x};
+\addlegendentry{Sprint 2 forecast}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Figure 3. Forecast burndown. Compare actual remaining points with 11 on day 5. Actual sprint days are recorded when observed.
+
+\begin{tabularx}{\linewidth}{@{}P{2.2cm}YP{2cm}P{3.1cm}@{}}\toprule
+\textbf{Planned owner} & \textbf{Task} & \textbf{Plan, pt/h} & \textbf{Actual hours}\\\midrule
+Arnav & CR-01 context & 3 / 8 & Awaiting log\\
+Arnav & CR-04 locale & 5 / 12 & Awaiting log\\
+Arnav & Integration and acceptance & 3 / 6 & Awaiting log\\
+Keshav & CR-02 assumptions & 5 / 12 & Awaiting log\\
+Keshav & CR-03 repeat & 3 / 10 & Awaiting log\\
+Keshav & US-05 scope totals & 2 / 5 & Awaiting log\\
+Keshav & US-06 multiple categories & 1 / 3 & Awaiting log\\\midrule
+Total & Arnav 26 h / Keshav 30 h forecast & 22 / 56 & Unreported\\\bottomrule
+\end{tabularx}
+
+\band{Definition of Done and change control}
+A story enters Done after peer review, linked acceptance and regression results, updated documentation, applicable keyboard checks and resolution of high-severity defects. The issue records the evidence and closes before points are burned. No human gate is recorded as passed. Prioritise correct projections, data migration and safe cancellation over polish. If a Must is blocked at midpoint, defer US-06 and apply the four-hour reserve to the dependency. The \dlink{docs/D5/sprint-2-review.md}{progress record} holds the checkpoint and per-person evidence status.
+
+% Page 6 — capacity, dependencies and acceptance for the third increment.
+\clearpage
+\section{Sprint 3 delivery plan}
+\textbf{8–19 March 2027.} Deliver an inspectable monthly review, bounded comparison, voluntary own-data access, and a reproducible release archive. Carry the submitted D3 forecast of 23 points and 54 hours. Arnav is forecast 26 hours and Keshav 28, leaving six net hours to absorb risk. Confirm capacity and carry-over at the Sprint 2 review.
+
+\begin{tabularx}{\linewidth}{@{}P{2.05cm}P{2.25cm}YY@{}}\toprule
+\textbf{Item} & \textbf{Owner, pt/h} & \textbf{Dependency} & \textbf{Acceptance}\\\midrule
+CR-05 Should & Arnav 3/8 & D5 scope and metric totals & One month's category and scope totals with an incomplete-data rule.\\
+CR-06 Should & Keshav 5/10 & D5 factor and review state & Comparable baseline, assumptions and unavailable/protected guards.\\
+CR-07 Should & Keshav 5/10 & Scope rules and access design & Grant and revoke voluntary own-data access while preserving the shared record.\\
+CR-08 Should & Keshav 3/8 & Stable v1/v2 projection & Local export documents units and provenance and respects the selected scope.\\
+US-08 Should & Arnav 2/6 & CR-05 and D4 guard & Optional coaching explains its rationale and respects protected choices.\\
+Release & Arnav 5/12 & D4/D5 Must regression and selected Sprint 3 items & Reproduce launch, document key flows, run regression, and record peer checks.\\\bottomrule
+\end{tabularx}
+
+\band{Checkpoints and carry-over}
+Days 1–3 establish the summary and consent contracts. Days 4–6 integrate the scope and comparison paths and review remaining effort on day 5. Days 7–10 verify revocation, provenance, keyboard use and release reproducibility. Apply the six-hour reserve to carry-over or a scope defect. Defer optional coaching first. Preserve inherited Must behaviour and privacy guards in every release. See the \dlink{docs/D5/sprint-3-plan.md}{detailed Sprint 3 forecast}.
+
+% Page 7 — references.
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{d2} COMP2300 project team. 2026. \emph{Footprint Lens D2 conceptual design submission}. University of Southampton Delhi. \dlink{Submitted\%20D2/COMP2300\_D2\_Report.pdf}{Submitted D2}.
+\bibitem{d3} Arnav Mishra and Keshav Singhal. 2026. \emph{Footprint Lens: From Concept to Development Plan}. University of Southampton Delhi. \dlink{Submitted\%20D3/COMP2300\_D3.pdf}{Submitted D3}.
+\bibitem{d4} Arnav Mishra and Keshav Singhal. 2026. \emph{Footprint Lens: Deliverable 4, Increment 1}. University of Southampton Delhi. \dlink{docs/D4/COMP2300\_D4.pdf}{D4 report}.
+\bibitem{guide} University of Southampton. 2026. \emph{COMP2300 Project Guide}, 12 October 2026. \dlink{COMP2300\_PG\_Updated\_12\_10\_26.pdf}{Project Guide}.
+\end{thebibliography}
+\end{document}

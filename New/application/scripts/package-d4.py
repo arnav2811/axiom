@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bundle the tested D4 application, source and platform JavaFX libraries."""
+"""Bundle a Footprint Lens increment, source and platform JavaFX libraries."""
 
 import argparse
 import hashlib
@@ -28,7 +28,7 @@ esac
 java_exec=java
 if [ -n "${JAVA_HOME:-}" ]; then java_exec="$JAVA_HOME/bin/java"; fi
 exec "$java_exec" --module-path "lib/$platform" --add-modules javafx.controls \\
-  -Dfootprint.lens.d4-only=true -cp footprint-lens-d4.jar in.carbon.ui.FootprintLensApp "$@"
+  @OPTIONS@-cp @JAR@ @MAIN@ "$@"
 """
 
 WINDOWS_RUNNER = """@echo off
@@ -40,11 +40,11 @@ if /I not "%PROCESSOR_ARCHITECTURE%"=="AMD64" (
 )
 set "JAVA_EXE=java"
 if defined JAVA_HOME set "JAVA_EXE=%JAVA_HOME%\\bin\\java.exe"
-"%JAVA_EXE%" --module-path "lib\\win" --add-modules javafx.controls -Dfootprint.lens.d4-only=true -cp footprint-lens-d4.jar in.carbon.ui.FootprintLensApp %*
+"%JAVA_EXE%" --module-path "lib\\win" --add-modules javafx.controls @OPTIONS@-cp @JAR@ @MAIN@ %*
 exit /b %errorlevel%
 """
 
-README = """Footprint Lens — COMP2300 D4 Increment 1
+README_D4 = """Footprint Lens — COMP2300 D4 Increment 1
 
 Use Java 21 or later with a graphical desktop. The archive includes the
 application JAR and JavaFX 23 runtime libraries for x64 Windows, x64 Linux
@@ -72,6 +72,44 @@ The packaged launchers restrict the product to the D4 increment.
 """
 
 
+README_D5 = """Footprint Lens — COMP2300 D5 Increment 2
+
+Use Java 21 or later with a graphical desktop. The archive includes the
+application JAR and JavaFX libraries for Linux x64, Windows x64 and Intel or
+Apple Silicon macOS. Linux needs GTK and a display server. Launch requires
+no Maven or network connection.
+
+1. Extract the ZIP, then run Run-D5.cmd on Windows or sh Run-D5.sh on
+   Linux and macOS.
+2. Choose Home electricity and Household. Enter 168 kWh. Enter a user factor
+   of 0.650 kg CO2/kWh with the fictional place, source, year and boundary
+   stated in the report. Enter an example electricity rate of INR 8/kWh.
+   The readouts show 109.20 kg CO2 and INR 1344.00 before saving.
+3. Try INR 10/kWh, then Back to draft from review. Change language from the
+   header and check the same draft. Review and Save to keep the record.
+4. Use Repeat last entry and Save for a two-activation offline repeat in the
+   selected category and scope. The proposal carries quantity only. New
+   assumptions can be entered through the normal form.
+5. Record 120 litres of water. The model displays eight 15 L buckets and an
+   unavailable emissions estimate. Saved records retain both category units.
+
+D5 uses ~/.footprint-lens/d5-records.csv by default. To check existing D4
+data, copy that CSV first and set the footprint.lens.store Java property
+to the copy. A D5 record with a tariff uses the version 2 CSV format.
+
+Source and pom.xml are under source/. Run mvn -B clean verify there on
+Java 21 to rebuild. A first build needs the standard Maven dependencies.
+"""
+
+
+def launcher(template, increment, jar_name):
+    options = "-Dfootprint.lens.d4-only=true " if increment == 4 else ""
+    main_class = "FootprintLensApp" if increment == 4 else "D5Application"
+    return (template.replace("@OPTIONS@", options)
+            .replace("@JAR@", jar_name)
+            .replace("@MAIN@", f"in.carbon.ui.{main_class}"))
+
+
 def artifact(directory, module, version, platform):
     filename = f"{module}-{version}-{platform}.jar"
     remote = f"{CENTRAL}/{module}/{version}/{filename}"
@@ -90,6 +128,7 @@ def artifact(directory, module, version, platform):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--increment", type=int, choices=(4, 5), default=4)
     parser.add_argument("--jar", required=True, type=Path, help="JAR produced by mvn clean verify")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--cache", required=True, type=Path, help="JavaFX artifact download cache")
@@ -106,11 +145,14 @@ def main():
     with tempfile.TemporaryDirectory(dir=args.output.parent) as temporary:
         bundle = Path(temporary) / "bundle.zip"
         with zipfile.ZipFile(bundle, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-            prefix = "Footprint-Lens-D4/"
-            archive.writestr(prefix + "README.txt", README)
-            archive.writestr(prefix + "Run-D4.sh", UNIX_RUNNER)
-            archive.writestr(prefix + "Run-D4.cmd", WINDOWS_RUNNER.replace("\n", "\r\n"))
-            archive.write(args.jar, prefix + "footprint-lens-d4.jar")
+            increment = args.increment
+            prefix = f"Footprint-Lens-D{increment}/"
+            jar_name = f"footprint-lens-d{increment}.jar"
+            archive.writestr(prefix + "README.txt", README_D4 if increment == 4 else README_D5)
+            archive.writestr(prefix + f"Run-D{increment}.sh", launcher(UNIX_RUNNER, increment, jar_name))
+            windows_runner = launcher(WINDOWS_RUNNER, increment, jar_name).replace("\n", "\r\n")
+            archive.writestr(prefix + f"Run-D{increment}.cmd", windows_runner)
+            archive.write(args.jar, prefix + jar_name)
             archive.write(APP / "pom.xml", prefix + "source/pom.xml")
             for source in sorted((APP / "src").rglob("*")):
                 if source.is_file():
