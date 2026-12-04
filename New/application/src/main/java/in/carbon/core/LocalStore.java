@@ -3,6 +3,7 @@ package in.carbon.core;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.CopyOption;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
@@ -10,16 +11,28 @@ import java.nio.file.StandardOpenOption;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
-/** Small versioned CSV store with atomic replacement and no network dependency. */
+/** Small versioned CSV store that prefers atomic replacement and has no network dependency. */
 public final class LocalStore implements RecordStore {
     private static final List<String> HEADER = List.of("FOOTPRINT-LENS", "1");
     private static final List<String> LEGACY_HEADER = List.of("CARBON-SAATHI", "1");
     private final Path path;
+    private final FileMove moveFile;
 
     public LocalStore(Path path) {
+        this(path, Files::move);
+    }
+
+    LocalStore(Path path, FileMove moveFile) {
         if (path == null) throw new IllegalArgumentException("Store path is required");
         this.path = path.toAbsolutePath().normalize();
+        this.moveFile = Objects.requireNonNull(moveFile, "Store file move");
+    }
+
+    @FunctionalInterface
+    interface FileMove {
+        void move(Path source, Path target, CopyOption... options) throws IOException;
     }
 
     public Path path() { return path; }
@@ -82,9 +95,9 @@ public final class LocalStore implements RecordStore {
         try {
             Files.writeString(temp, write(rows), StandardCharsets.UTF_8, StandardOpenOption.TRUNCATE_EXISTING);
             try {
-                Files.move(temp, path, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+                moveFile.move(temp, path, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
             } catch (AtomicMoveNotSupportedException unsupported) {
-                Files.move(temp, path, StandardCopyOption.REPLACE_EXISTING);
+                moveFile.move(temp, path, StandardCopyOption.REPLACE_EXISTING);
             }
         } finally {
             Files.deleteIfExists(temp);
