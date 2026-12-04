@@ -145,6 +145,10 @@
     -fx-font-weight: 700;
 }
 
+.d4-mode .tab-pane .tab .tab-label {
+    -fx-text-fill: #475569;
+}
+
 .d4-mode .tab-pane .tab:selected .tab-label {
     -fx-text-fill: #065f46;
     -fx-font-weight: 700;

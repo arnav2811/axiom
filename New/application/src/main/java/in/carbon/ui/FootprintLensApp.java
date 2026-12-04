@@ -40,6 +40,7 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -931,7 +932,9 @@ public final class FootprintLensApp extends Application {
         ButtonType save = new ButtonType("Save record", ButtonBar.ButtonData.OK_DONE);
         ButtonType edit = new ButtonType("Edit draft", ButtonBar.ButtonData.CANCEL_CLOSE);
         pane.getButtonTypes().addAll(save, edit);
-        pane.lookupButton(save).setId("confirm-activity");
+        Button saveButton = (Button) pane.lookupButton(save);
+        saveButton.setId("confirm-activity");
+        saveButton.setMinWidth(Region.USE_PREF_SIZE);
         pane.lookupButton(edit).setId("edit-activity");
         VBox evidence = new VBox(6);
         addRecordEvidence(evidence, activity);
