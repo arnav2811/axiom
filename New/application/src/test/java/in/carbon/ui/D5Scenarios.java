@@ -154,6 +154,8 @@ public final class D5Scenarios {
         fx(() -> { fire("d5-language"); return null; });
         check(value("d5-tariff").equals("10"), "Switching back changed the tariff");
         screenshot(window.getScene(), "03-hindi-draft.png");
+        check(fx(() -> node("d5-category-label").getBoundsInLocal().getWidth() > 100),
+                "Minimum window collapses the category label");
 
         set("d5-quantity", "१२..५");
         fx(() -> { fire("d5-review"); return null; });

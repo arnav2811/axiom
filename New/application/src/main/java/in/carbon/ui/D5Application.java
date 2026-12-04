@@ -35,9 +35,11 @@ import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
@@ -205,7 +207,9 @@ public final class D5Application extends Application {
         units.textProperty().bind(Bindings.createStringBinding(
                 () -> message("quantity") + " (" + category.getValue().unit() + ")", category.valueProperty(), locale));
         GridPane base = grid();
-        row(base, 0, label("category"), category);
+        Label categoryLabel = label("category");
+        categoryLabel.setId("d5-category-label");
+        row(base, 0, categoryLabel, category);
         row(base, 1, units, quantity);
         row(base, 2, label("scope"), scope);
         row(base, 3, label("note"), note);
@@ -247,10 +251,13 @@ public final class D5Application extends Application {
         liveCost.setId("d5-live-cost");
         liveVolume.setId("d5-live-volume");
         VBox live = card(heading("live.title"), label("live.help"),
-                measure("emissions", liveEmissions), measure("cost", liveCost), measure("volume", liveVolume));
+                measure("emissions", liveEmissions), measure("cost", liveCost), label("estimated.cost"),
+                measure("volume", liveVolume));
         live.setPrefWidth(260);
         live.setMinWidth(200);
+        live.setMaxHeight(Region.USE_PREF_SIZE);
         HBox columns = new HBox(16, form, live);
+        columns.setAlignment(Pos.TOP_LEFT);
         columns.setPadding(new Insets(18));
         return scroll(columns);
     }
@@ -419,6 +426,8 @@ public final class D5Application extends Application {
         if (selected != null) {
             records.getSelectionModel().select(selected);
             records.scrollTo(selected);
+        } else if (!records.getItems().isEmpty()) {
+            records.getSelectionModel().selectFirst();
         }
         refreshRecordDetails();
     }
@@ -428,7 +437,9 @@ public final class D5Application extends Application {
         personalTotal.setText(totalsText(totals.get(Scope.PERSONAL)));
         householdTotal.setText(totalsText(totals.get(Scope.HOUSEHOLD)));
         Activity current = records.getSelectionModel().getSelectedItem();
-        inspector.getChildren().setAll(current == null ? label("records.empty") : recordEvidence(current));
+        inspector.getChildren().setAll(current == null
+                ? label(records.getItems().isEmpty() ? "records.empty" : "records.select")
+                : recordEvidence(current));
     }
 
     private VBox recordEvidence(Activity record) {
@@ -625,6 +636,11 @@ public final class D5Application extends Application {
         GridPane grid = new GridPane();
         grid.setHgap(10);
         grid.setVgap(7);
+        ColumnConstraints labels = new ColumnConstraints(130, 155, 180);
+        ColumnConstraints values = new ColumnConstraints();
+        values.setMinWidth(115);
+        values.setHgrow(Priority.ALWAYS);
+        grid.getColumnConstraints().setAll(labels, values);
         return grid;
     }
 
