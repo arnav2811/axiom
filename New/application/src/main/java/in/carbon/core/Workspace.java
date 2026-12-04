@@ -6,42 +6,72 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
 /** Application state separated from the JavaFX scene graph. */
 public final class Workspace {
-    private final LocalStore store;
+    private final RecordStore store;
     private final List<Activity> activities = new ArrayList<>();
     private final Set<String> chosenActions = new HashSet<>();
     private final Set<String> dismissedActions = new HashSet<>();
+    private boolean loadFailed;
 
-    public Workspace(Path storePath) { this.store = new LocalStore(storePath); }
-    public Path path() { return store.path(); }
+    public Workspace(Path storePath) {
+        this(new LocalStore(storePath));
+    }
+
+    public Workspace(RecordStore store) {
+        this.store = Objects.requireNonNull(store, "Record store");
+    }
+
+    public Path path() {
+        if (store instanceof LocalStore localStore) {
+            return localStore.path();
+        }
+        throw new IllegalStateException("This record store has no local file path");
+    }
+
     public List<Activity> activities() { return Collections.unmodifiableList(activities); }
 
     public void load() throws IOException {
-        List<Activity> loaded = store.load();
+        List<Activity> loaded;
+        try {
+            loaded = store.load();
+        } catch (IOException e) {
+            loadFailed = true;
+            throw e;
+        }
         activities.clear();
         activities.addAll(loaded);
         chosenActions.clear();
         dismissedActions.clear();
+        loadFailed = false;
     }
 
     public void add(Activity activity) throws IOException {
-        if (activities.stream().anyMatch(existing -> existing.id().equals(activity.id())))
-            throw new IllegalArgumentException("An activity with this id already exists");
-        activities.add(activity);
-        try { store.save(activities); }
-        catch (IOException ex) { activities.remove(activity); throw ex; }
+        List<Activity> updated = new ArrayList<>(activities);
+        updated.add(activity);
+        commit(updated);
     }
 
     public void delete(Activity activity) throws IOException {
-        if (!activities.remove(activity)) return;
+        List<Activity> updated = new ArrayList<>(activities);
+        if (!updated.remove(activity)) return;
+        commit(updated);
         chosenActions.remove(activity.id());
         dismissedActions.remove(activity.id());
-        try { store.save(activities); }
-        catch (IOException ex) { activities.add(activity); throw ex; }
+    }
+
+    private void commit(List<Activity> updated) throws IOException {
+        if (loadFailed) {
+            throw new IOException("Reload the record store successfully before making changes");
+        }
+        CarbonService.validateCollection(updated);
+        store.save(List.copyOf(updated));
+        activities.clear();
+        activities.addAll(updated);
     }
 
     public Optional<ActionPlan> suggestion(Activity activity) {

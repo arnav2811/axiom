@@ -2,6 +2,7 @@ package in.carbon.core;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
@@ -11,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Small versioned CSV store with atomic replacement and no network dependency. */
-public final class LocalStore {
+public final class LocalStore implements RecordStore {
     private static final List<String> HEADER = List.of("FOOTPRINT-LENS", "1");
     private static final List<String> LEGACY_HEADER = List.of("CARBON-SAATHI", "1");
     private final Path path;
@@ -23,8 +24,9 @@ public final class LocalStore {
 
     public Path path() { return path; }
 
+    @Override
     public List<Activity> load() throws IOException {
-        if (!Files.exists(path)) return new ArrayList<>();
+        if (Files.notExists(path)) return new ArrayList<>();
         if (!Files.isRegularFile(path)) throw new IOException("Store is not a regular file");
         List<List<String>> rows = parse(Files.readString(path, StandardCharsets.UTF_8));
         if (rows.isEmpty() || !(rows.getFirst().equals(HEADER) || rows.getFirst().equals(LEGACY_HEADER)))
@@ -50,10 +52,15 @@ public final class LocalStore {
                 throw new IOException("Invalid activity row " + (i + 1) + ": " + ex.getMessage(), ex);
             }
         }
-        CarbonService.validateCollection(result);
+        try {
+            CarbonService.validateCollection(result);
+        } catch (IllegalArgumentException ex) {
+            throw new IOException("Invalid record store: " + ex.getMessage(), ex);
+        }
         return result;
     }
 
+    @Override
     public void save(List<Activity> activities) throws IOException {
         CarbonService.validateCollection(activities);
         Path parent = path.getParent();
@@ -72,11 +79,11 @@ public final class LocalStore {
         Path temp = Files.createTempFile(parent == null ? Path.of(".") : parent, ".footprint-lens-", ".tmp");
         try {
             Files.writeString(temp, write(rows), StandardCharsets.UTF_8, StandardOpenOption.TRUNCATE_EXISTING);
-                try {
-                    Files.move(temp, path, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
-                } catch (java.nio.file.AtomicMoveNotSupportedException unsupported) {
-                    Files.move(temp, path, StandardCopyOption.REPLACE_EXISTING);
-                }
+            try {
+                Files.move(temp, path, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            } catch (AtomicMoveNotSupportedException unsupported) {
+                Files.move(temp, path, StandardCopyOption.REPLACE_EXISTING);
+            }
         } finally {
             Files.deleteIfExists(temp);
         }
@@ -96,7 +103,7 @@ public final class LocalStore {
 
     private static String escape(String value) {
         String safe = value == null ? "" : value;
-        return safe.contains(",") || safe.contains("\"") || safe.contains("\n")
+        return safe.contains(",") || safe.contains("\"") || safe.contains("\n") || safe.contains("\r")
                 ? "\"" + safe.replace("\"", "\"\"") + "\"" : safe;
     }
 
@@ -121,12 +128,19 @@ public final class LocalStore {
             } else if (c == '"' && field.isEmpty() && !closedQuote) quoted = true;
             else if (closedQuote && c != ',' && c != '\n' && c != '\r') throw new IOException("Malformed CSV after closing quote");
             else if (c == ',') { row.add(field.toString()); field.setLength(0); closedQuote = false; }
-            else if (c == '\n') { row.add(field.toString()); rows.add(row); row = new ArrayList<>(); field.setLength(0); closedQuote = false; }
+            else if (c == '\n' || c == '\r') {
+                row.add(field.toString());
+                rows.add(row);
+                row = new ArrayList<>();
+                field.setLength(0);
+                closedQuote = false;
+                if (c == '\r' && i + 1 < text.length() && text.charAt(i + 1) == '\n') i++;
+            }
             else if (c == '"') throw new IOException("Unexpected quote in unquoted CSV field");
-            else if (c != '\r') field.append(c);
+            else field.append(c);
         }
         if (quoted) throw new IOException("Unclosed quoted CSV field");
-        if (!field.isEmpty() || !row.isEmpty()) { row.add(field.toString()); rows.add(row); }
+        if (!field.isEmpty() || !row.isEmpty() || closedQuote) { row.add(field.toString()); rows.add(row); }
         return rows;
     }
 }
