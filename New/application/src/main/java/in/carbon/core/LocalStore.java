@@ -1,6 +1,7 @@
 package in.carbon.core;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.CopyOption;
@@ -15,8 +16,10 @@ import java.util.Objects;
 
 /** Small versioned CSV store that prefers atomic replacement and has no network dependency. */
 public final class LocalStore implements RecordStore {
-    private static final List<String> HEADER = List.of("FOOTPRINT-LENS", "1");
+    private static final List<String> V1_HEADER = List.of("FOOTPRINT-LENS", "1");
+    private static final List<String> V2_HEADER = List.of("FOOTPRINT-LENS", "2");
     private static final List<String> LEGACY_HEADER = List.of("CARBON-SAATHI", "1");
+    private static final int V2_TARIFF_COLUMN = 16;
     private final Path path;
     private final FileMove moveFile;
 
@@ -42,27 +45,32 @@ public final class LocalStore implements RecordStore {
         if (Files.notExists(path)) return new ArrayList<>();
         if (!Files.isRegularFile(path)) throw new IOException("Store is not a regular file");
         List<List<String>> rows = parse(Files.readString(path, StandardCharsets.UTF_8));
-        if (rows.isEmpty() || !(rows.getFirst().equals(HEADER) || rows.getFirst().equals(LEGACY_HEADER)))
+        if (rows.isEmpty()) throw new IOException("Unsupported Footprint Lens store version");
+        List<String> header = rows.getFirst();
+        boolean legacy = LEGACY_HEADER.equals(header);
+        boolean hasTariffColumn = V2_HEADER.equals(header);
+        if (!(legacy || hasTariffColumn || V1_HEADER.equals(header)))
             throw new IOException("Unsupported Footprint Lens store version");
-        boolean legacyHeader = rows.getFirst().equals(LEGACY_HEADER);
+        int factorEnd = legacy ? 15 : 16;
+        int expectedColumns = hasTariffColumn ? V2_TARIFF_COLUMN + 1 : factorEnd;
         List<Activity> result = new ArrayList<>();
         for (int i = 1; i < rows.size(); i++) {
             List<String> row = rows.get(i);
-            int expectedColumns = legacyHeader ? 15 : 16;
             if (!(row.size() == expectedColumns && row.getFirst().equals("A")))
                 throw new IOException("Invalid store row " + (i + 1));
-            if (row.get(8).isBlank() && row.subList(9, expectedColumns).stream().anyMatch(value -> !value.isBlank()))
+            if (row.get(8).isBlank() && row.subList(9, factorEnd).stream().anyMatch(value -> !value.isBlank()))
                 throw new IOException("Factor metadata has no rate on store row " + (i + 1));
             try {
-                boolean legacyRow = legacyHeader;
                 Factor factor = row.get(8).isBlank() ? null : new Factor(
-                        new java.math.BigDecimal(row.get(8)), legacyRow ? "kWh" : row.get(9),
-                        legacyRow ? row.get(9) : row.get(10), legacyRow ? row.get(10) : row.get(11),
-                        legacyRow ? row.get(11) : row.get(12), legacyRow ? row.get(12) : row.get(13),
-                        legacyRow ? row.get(13) : row.get(14), FactorStatus.valueOf(legacyRow ? row.get(14) : row.get(15)));
-                result.add(new Activity(row.get(1), Category.valueOf(row.get(2)), new java.math.BigDecimal(row.get(3)),
+                        new BigDecimal(row.get(8)), legacy ? "kWh" : row.get(9),
+                        legacy ? row.get(9) : row.get(10), legacy ? row.get(10) : row.get(11),
+                        legacy ? row.get(11) : row.get(12), legacy ? row.get(12) : row.get(13),
+                        legacy ? row.get(13) : row.get(14), FactorStatus.valueOf(legacy ? row.get(14) : row.get(15)));
+                BigDecimal tariff = hasTariffColumn && !row.get(V2_TARIFF_COLUMN).isBlank()
+                        ? new BigDecimal(row.get(V2_TARIFF_COLUMN)) : null;
+                result.add(new Activity(row.get(1), Category.valueOf(row.get(2)), new BigDecimal(row.get(3)),
                         Scope.valueOf(row.get(4)), parseBoolean(row.get(5)), factor,
-                        row.get(7), LocalDate.parse(row.get(6))));
+                        row.get(7), LocalDate.parse(row.get(6)), tariff));
             } catch (RuntimeException ex) {
                 throw new IOException("Invalid activity row " + (i + 1) + ": " + ex.getMessage(), ex);
             }
@@ -78,18 +86,24 @@ public final class LocalStore implements RecordStore {
     @Override
     public void save(List<Activity> activities) throws IOException {
         CarbonService.validateCollection(activities);
+        boolean writeTariffs = activities.stream().anyMatch(activity -> activity.tariffInrPerKwh() != null);
         Path parent = path.getParent();
         if (parent != null) Files.createDirectories(parent);
         List<List<String>> rows = new ArrayList<>();
-        rows.add(HEADER);
+        rows.add(writeTariffs ? V2_HEADER : V1_HEADER);
         for (Activity activity : activities) {
             Factor factor = activity.factor();
-            rows.add(List.of("A", activity.id(), activity.category().name(), activity.quantity().toPlainString(),
+            List<String> row = new ArrayList<>(List.of("A", activity.id(), activity.category().name(), activity.quantity().toPlainString(),
                     activity.scope().name(), Boolean.toString(activity.protectedChoice()), activity.recordedOn().toString(), activity.note(),
                     factor == null ? "" : factor.value().toPlainString(), factor == null ? "" : factor.denominatorUnit(),
                     factor == null ? "" : factor.metric(), factor == null ? "" : factor.source(),
                     factor == null ? "" : factor.year(), factor == null ? "" : factor.geography(),
                     factor == null ? "" : factor.boundary(), factor == null ? "" : factor.status().name()));
+            if (writeTariffs) {
+                BigDecimal tariff = activity.tariffInrPerKwh();
+                row.add(tariff == null ? "" : tariff.toString());
+            }
+            rows.add(row);
         }
         Path temp = Files.createTempFile(parent == null ? Path.of(".") : parent, ".footprint-lens-", ".tmp");
         try {

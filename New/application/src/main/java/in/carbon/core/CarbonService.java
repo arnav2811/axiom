@@ -7,9 +7,12 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /** Pure domain rules; no JavaFX or filesystem dependencies. */
 public final class CarbonService {
+    public static final BigDecimal MODELLED_BUCKET_CAPACITY_LITRES = BigDecimal.valueOf(15);
+
     private CarbonService() { }
 
     public static Estimate estimate(Activity activity) {
@@ -61,6 +64,19 @@ public final class CarbonService {
         requireNonNegative(litres, "Water volume");
         requirePositive(bucketCapacity, "Bucket capacity");
         return litres.divide(bucketCapacity, 2, RoundingMode.HALF_UP);
+    }
+
+    /** Estimated cost in INR, derived independently of the carbon factor. */
+    public static Optional<BigDecimal> electricityCost(Activity activity) {
+        Objects.requireNonNull(activity, "Activity");
+        return Optional.ofNullable(activity.tariffInrPerKwh()).map(activity.quantity()::multiply);
+    }
+
+    /** Modelled count of 15-litre buckets for a water record. */
+    public static Optional<BigDecimal> modelledWaterBuckets(Activity activity) {
+        Objects.requireNonNull(activity, "Activity");
+        if (activity.category() != Category.WATER) return Optional.empty();
+        return Optional.of(waterBuckets(activity.quantity(), MODELLED_BUCKET_CAPACITY_LITRES));
     }
 
     /** Positive means the alternative would avoid this amount under the same factor. */
