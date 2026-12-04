@@ -84,10 +84,18 @@ public final class KeyboardAcceptance {
         press(KeyCode.TAB);
         check(fx(() -> window.getScene().getFocusOwner() == node("quantity-input")),
                 "Tab did not return to the quantity");
+        focusByTab(window.getScene(), "preview-activity");
+        press(KeyCode.SPACE);
+        await("blank quantity validation appeared", () -> text(node("entry-feedback")).contains("quantity"));
+        check(fx(() -> window.getScene().getFocusOwner() == node("quantity-input")),
+                "Blank submission did not restore quantity focus");
+        check(new LocalStore(store).load().isEmpty(), "Blank input created a record");
+        pass("T1.1 / AT01", "Blank quantity showed inline feedback, restored focus and wrote no record");
+
         paste("invalid");
         focusByTab(window.getScene(), "preview-activity");
         press(KeyCode.SPACE);
-        await("inline validation appeared", () -> !text(node("entry-feedback")).isBlank());
+        await("nonnumeric validation appeared", () -> text(node("entry-feedback")).contains("valid number"));
         check(fx(() -> window.getScene().getFocusOwner() == node("quantity-input")),
                 "Invalid submission did not restore quantity focus");
         check(new LocalStore(store).load().isEmpty(), "Invalid input created a record");
