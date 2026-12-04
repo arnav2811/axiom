@@ -646,6 +646,7 @@ public final class D5Application extends Application {
 
     private static void row(GridPane grid, int index, Label label, Control input) {
         label.setLabelFor(input);
+        label.setMaxWidth(Double.MAX_VALUE);
         input.setMaxWidth(Double.MAX_VALUE);
         GridPane.setHgrow(input, Priority.ALWAYS);
         grid.addRow(index, label, input);
