@@ -86,6 +86,21 @@ class WorkspacePersistenceTest {
     }
 
     @Test
+    void missingRateWithProvenanceBlocksWritesAndPreservesTheFile() throws IOException {
+        Path path = temporaryDirectory.resolve("activities.csv");
+        LocalStore store = new LocalStore(path);
+        store.save(List.of(record("original", "")));
+        String damaged = Files.readString(path).replace(",0.820,kWh,", ",,kWh,");
+        Files.writeString(path, damaged);
+
+        Workspace workspace = new Workspace(store);
+        IOException error = assertThrows(IOException.class, workspace::load);
+        assertTrue(error.getMessage().contains("Factor metadata has no rate"));
+        assertThrows(IOException.class, () -> workspace.add(record("new", "")));
+        assertEquals(damaged, Files.readString(path));
+    }
+
+    @Test
     void quotedCarriageReturnAndRichProvenanceRoundTrip() throws IOException {
         LocalStore store = new LocalStore(temporaryDirectory.resolve("activities.csv"));
         Activity original = record("source", "line one\rline two, \"quoted\"");

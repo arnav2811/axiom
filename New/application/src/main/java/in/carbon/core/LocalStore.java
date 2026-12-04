@@ -38,6 +38,8 @@ public final class LocalStore implements RecordStore {
             int expectedColumns = legacyHeader ? 15 : 16;
             if (!(row.size() == expectedColumns && row.getFirst().equals("A")))
                 throw new IOException("Invalid store row " + (i + 1));
+            if (row.get(8).isBlank() && row.subList(9, expectedColumns).stream().anyMatch(value -> !value.isBlank()))
+                throw new IOException("Factor metadata has no rate on store row " + (i + 1));
             try {
                 boolean legacyRow = legacyHeader;
                 Factor factor = row.get(8).isBlank() ? null : new Factor(
