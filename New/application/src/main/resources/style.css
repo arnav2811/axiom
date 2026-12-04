@@ -67,7 +67,7 @@
 
 .d4-mode .subtitle {
     -fx-font-size: 12.5px;
-    -fx-text-fill: #a7f3d0;
+    -fx-text-fill: #dcfce7;
     -fx-font-weight: 500;
 }
 
@@ -276,8 +276,8 @@
 }
 
 .filter-chip-active {
-    -fx-background-color: #059669;
-    -fx-border-color: #047857;
+    -fx-background-color: #047857;
+    -fx-border-color: #065f46;
     -fx-border-width: 1px;
     -fx-border-radius: 18px;
     -fx-background-radius: 18px;
@@ -328,8 +328,8 @@
 }
 
 .primary-button {
-    -fx-background-color: #059669;
-    -fx-border-color: #047857;
+    -fx-background-color: #047857;
+    -fx-border-color: #065f46;
     -fx-border-radius: 8px;
     -fx-background-radius: 8px;
     -fx-text-fill: #ffffff;
@@ -339,7 +339,7 @@
 }
 
 .primary-button:hover {
-    -fx-background-color: #047857;
+    -fx-background-color: #065f46;
 }
 
 .d3-mode .primary-button {
@@ -364,6 +364,18 @@
 .danger-button:hover {
     -fx-background-color: #fef2f2;
     -fx-border-color: #fca5a5;
+}
+
+.button:focused,
+.check-box:focused > .box,
+.list-view:focused,
+.tab-pane:focused .tab:selected {
+    -fx-border-color: #1d4ed8;
+    -fx-border-width: 2px;
+}
+
+.tab-pane:focused .tab:selected {
+    -fx-border-radius: 9px;
 }
 
 /* ==========================================================================
@@ -501,7 +513,6 @@
     -fx-font-size: 11px;
     -fx-font-weight: 700;
     -fx-text-fill: #64748b;
-    -fx-text-transform: uppercase;
 }
 
 .inspector-val {
@@ -529,6 +540,15 @@
     -fx-background-color: #fffbeb;
     -fx-border-color: #fde68a;
     -fx-text-fill: #92400e;
+}
+
+.entry-feedback {
+    -fx-background-color: #fef2f2;
+    -fx-border-color: #fecaca;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 12px;
+    -fx-text-fill: #991b1b;
 }
 
 .callout-info {
