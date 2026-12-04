@@ -15,7 +15,7 @@ unallocated. Estimates are reviewed at kickoff using the Sprint 1 carry-over.
 | CR-03 / Must: local presets and repeat entry | Keshav | 3 / 10 | D4 category/unit checks | Test offline action count and time against the D2 two-action, 60-second target. Never apply an incompatible factor or scope silently. |
 | CR-04 / Must: English and Plain Hindi | Arnav | 5 / 12 | Stable draft state and keys from CR-02/03 | Switch locale without clearing an in-progress form. Confirm keyboard recovery and visible text at supported layouts. |
 | D3-US-05 / Must: household aggregate | Keshav | 2 / 5 | Scope and metric grouping from D4 | Keep CO₂ and CO₂e separate and the household total undivided. Unavailable records contribute no numeric total. |
-| D3-US-06 / Should: categorical expansion | Keshav | 1 / 3 | Stable CR-03 and US-05 | Keep units category-specific. Without a documented factor, retain descriptive data. Defer if a Must item falls behind. |
+| D3-US-06 / Should: categorical expansion | Keshav | 1 / 3 | Stable CR-03 and US-05 | Save two different categories consecutively in one session. Check each category-owned unit and reopen both records with the stored quantities. Defer if a Must item falls behind. |
 | Integration and acceptance | Arnav | 3 / 6 | Must paths together, peer checks | Run the D4 regression suite, capture D5 evidence, reproduce the build and record peer review in the relevant issues. |
 | **Total** | | **22 / 56** | | |
 

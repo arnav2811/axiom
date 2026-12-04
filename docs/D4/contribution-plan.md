@@ -1,26 +1,14 @@
-# D4 Contribution Plan
+# D4 work allocation
 
-**Deliverable:** D4 — Increment 1
-**Active Members:** Arnav Mishra, Keshav Singhal
+The active contributors are Arnav Mishra and Keshav Singhal. The [submitted
+D3 report](../../Submitted%20D3/COMP2300_D3.pdf) and the dated Sprint 1 tracker
+are the sources for task ownership. These are planned responsibilities.
 
----
+| Contributor | Sprint 1 work items | Role in acceptance |
+| --- | --- | --- |
+| Arnav Mishra | T1.3 protection, T1.4 provenance, T1.5 descriptive records, T1.7 boundary and accessibility checks | Review the evidence in Keshav's assigned items and record the outcome. |
+| Keshav Singhal | T1.1 validation, T1.2 estimate availability, T1.6 persistence and T1.8 build reproducibility | Review the evidence in Arnav's assigned items and record the outcome. |
 
-## Arnav Mishra — 3+ Meaningful Contributions
-
-| # | Work Package | Deliverable | Evidence |
-|---|-------------|-------------|----------|
-| 1 | **Initialise D4 structure:** Report outline, rubric matrix, evidence mapping, sprint review template | `d4-report.md`, `rubric-evidence-matrix.md` | Report structure, rubric mapping |
-| 2 | **Factor provenance inspector and descriptive path:** Design and implement US-03 (provenance detail view) and US-07 (REPAIR_REUSE descriptive handling) | `FootprintLensApp.showDetails()`, `Estimate.unavailable()` | Inspector panel code, test method |
-| 3 | **Council review, test expansion, integration:** Lead council review, expand JUnit tests to 14, integrate feedback into report | `council/arnav-review.md`, `CarbonServiceTest` additions | Review findings, test methods |
-
-## Keshav Singhal — 3+ Meaningful Contributions
-
-| # | Work Package | Deliverable | Evidence |
-|---|-------------|-------------|----------|
-| 1 | **Activity recording form and validation:** Implement US-01 (category-aware form with validation) and US-02 (protected choice checkbox) | `FootprintLensApp.buildEntryForm()`, `saveActivity()` | Form code, validation logic |
-| 2 | **LocalStore persistence engine:** Implement US-12 (atomic CSV save/load with header validation, legacy migration, error handling) | `LocalStore.java` (132 lines) | Save/load methods, 3 CSV tests |
-| 3 | **Build verification, run scripts, test evidence:** Verify `mvn clean test` passes, update run scripts, document test output | `pom.xml`, run scripts, test output | BUILD SUCCESS log |
-
----
-
-*Both members share UX review, accessibility checks, and council review responsibilities.*
+Codex support and the AI council are disclosed in [genai.txt](../../genai.txt).
+Commit attribution follows the repository identity. Actual individual activity,
+human review and acceptance have their own records.

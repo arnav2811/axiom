@@ -97,3 +97,13 @@ architecture, set up the sprint issues and recorded their status, and ran a
 standalone Java/Maven toolchain check. The probe used no application code.
 Codex then verified a build of the archived D3 application source, checked the
 published sprint deadlines, and recorded the setup review handover in the tracker.
+
+### D4 engineering and evidence revision — 4 December 2026
+
+OpenAI Codex (GPT-6.2 Sol and GPT-6.2 Astra for delegated work and review)
+assisted with the D4 rubric matrix, source fixes, JavaFX keyboard verification,
+application packaging, report, and sprint planning. The independent AI review
+roles were architecture, implementation, QA, UX and academic criteria. Their
+findings informed design and test changes. Build logs and screenshots document
+automated execution on Linux using synthetic input. No user sessions, future
+sprint activity, teammate approval or human contributions were generated.

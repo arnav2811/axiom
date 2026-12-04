@@ -33,3 +33,12 @@ D4 surface. The university GitLab project remains the assessment reference.
 Prior feedback used here is the documented D3 setup and design review and
 the submitted D3 acceptance contracts. Add any official D3 marker feedback
 to the review record when available.
+
+## Evidence checkpoint, 4 December 2026
+
+| Criterion | Delivered evidence | Open evidence |
+| --- | --- | --- |
+| Design | [Architecture delta](architecture.md), report UML and save workflow, D1–D3 design lineage, and [review dispositions](council/2026-12-04-review.md) | Incorporate formal marker feedback when released. |
+| Application | [Preview](evidence/02-protected-household-preview.png), [reopened record](evidence/04-reopened-household-record.png), [keyboard evidence](usability-evidence.md) and [extracted archive launch](evidence/archive-verification.txt) | Current archive execution on Windows and macOS, and human acceptance. |
+| Testing | [31 passing JUnit tests and core smoke](evidence/build-verification.txt), [display-backed keyboard checks](evidence/keyboard-acceptance.txt), and [minimum viewport](evidence/minimum-viewport.txt) | AT09 atomic-move fallback and crash behaviour are outside the executed cases. |
+| Planning | [Dated tracker observations and changes](sprint-1-review.md), report forecast, and [Sprint 2 plan](sprint-2-plan.md) | Record actual remaining points and teammate decisions during Sprint 1. |

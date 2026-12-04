@@ -13,7 +13,7 @@ database, cloud call or framework dependency enters the runtime.
    saves the candidate collection before publishing it to the in-memory
    list. Failed deletion also preserves prior ordering and action decisions.
 3. The CSV reader accepts both existing version-1 headers. It preserves
-   quoted carriage returns and rejects duplicate IDs as an I/O error.
+   quoted carriage returns and rejects duplicate IDs and provenance without a rate as I/O errors.
    After a failed load, the workspace blocks writes until a successful load.
 4. The store temp file and target live under the same parent. Use atomic
    replacement where available, with the existing non-atomic fallback.

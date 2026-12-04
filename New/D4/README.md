@@ -1,5 +1,7 @@
 # Footprint Lens — D4 Increment 1 (Sprint 1 Delivery)
 
+> Historical draft. See the [current D4 report and evidence](../../docs/D4/d4-report.md) for the submitted D3 forecast, actual verification and review status.
+
 **Deliverable:** D4 Increment 1 (7% of total assessment)  
 **Status:** Distinction-Standard Submission Pack (80+)  
 **Authors:** Arnav Mishra, Keshav Singhal, Hiranya Makkar  
