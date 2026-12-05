@@ -1,0 +1,15 @@
+D5 archive verification · 2026-12-05T13:56:13+05:30
+Source revision: 72e353069957aef4eb8f926a51594b886db83060
+Archive SHA-256: 598dbd32261b4850366e5d2ccc0e2db01ce96cc587a287e97b46285927b45dfe
+Host: Linux 6.18.64, x86_64; JavaFX classifier: linux
+openjdk version "21.0.13" 2026-10-20
+OpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)
+PASS: compiled the shipped source probes against the packaged application and JavaFX.
+Footprint Lens core smoke: PASS (10 checks)
+PASS T7 / CR-01 / CR-02 — 109.20 kg CO2 and INR 1344.00; independent live edits, provenance, byte-identical cancel
+PASS T6 / CR-03 — activate preset, activate Save: 2 actions, 0.23 s automated; preset carries no saved assumptions
+PASS CR-04 — English/Hindi switches at 780×670 preserve draft, scope, protection and Devanagari decimal; keyboard recovery and reverse traversal
+PASS CR-01 / US-06 — 120 L → 8 modelled 15 L buckets, no emissions; kWh and litres saved consecutively
+PASS US-05 / US-06 — four records reopened, distinct household CO2 and CO2e totals, personal water excluded
+PASS: D5 packaged D5Scenarios completed on an isolated synthetic store.
