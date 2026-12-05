@@ -22,3 +22,12 @@ baseline is the D5 candidate at b6fbdef. D6 is the final increment.
 
 This release candidate can be verified before Sprint 3 starts. Sprint-day
 progress, actual hours and teammate acceptance need dated human records.
+
+## 5 December evidence checkpoint
+
+| Area | Delivered evidence | Remaining observations |
+| --- | --- | --- |
+| Working Code | [Release scenarios](evidence/desktop-scenarios.txt) and [extracted ZIP](evidence/archive-verification.txt). | Windows and macOS launch and teammate acceptance. |
+| Design and Planning | [Architecture](architecture.md), [council findings](2026-12-05-review.md), [task and hours table](sprint-3-review.md), and report forecast. | Actual in-sprint records, actual hours and dated human acceptance. |
+| Testing | [73 JUnit tests](evidence/build-verification.txt), [D4 regression](evidence/d4-regression.txt), [D5 regression](evidence/d5-regression.txt), and [packaged end-to-end run](evidence/archive-verification.txt). | The executed run used Linux and synthetic data. |
+| User guide | The [task-based guide](user-guide.md) is included in the report and archive. | Platform-specific experience and participant use remain outside the test scope. |

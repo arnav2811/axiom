@@ -1,5 +1,7 @@
 # D6 report — Increment 3 and release candidate
 
+> Historical generated draft. The [current D6 report](../../docs/D6/d6-report.md) carries the verified scope, evidence and sprint status. Earlier approval or outcome examples are draft material.
+
 **Status:** draft complete for team review.  
 **Product stage:** review-ready release candidate.
 

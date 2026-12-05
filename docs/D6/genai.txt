@@ -1,0 +1,15 @@
+COMP2300 GenAI disclosure
+Footprint Lens, D6 Increment 3
+5 December 2026
+
+OpenAI Codex (GPT-6.2 Sol and GPT-6.2 Astra for delegated work and review)
+assisted with rubric mapping, Java implementation, bilingual labels,
+automated tests, release packaging, technical writing and the user guide.
+Architecture, implementation, QA, UX and academic review roles provided
+separate AI-assisted engineering findings. Evidence captures used the
+included fictional fixture and an isolated local store on Linux.
+
+Antigravity (Claude-based, exact model version unavailable) assisted with
+an earlier D6 draft. Earlier sample approvals and meeting material are
+outside the submission evidence. Actual sprint hours, dated observations
+and teammate acceptance require contributor records.

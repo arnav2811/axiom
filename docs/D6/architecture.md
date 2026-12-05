@@ -1,136 +1,21 @@
-# D6 Architecture — Final Release Candidate
+# D6 release architecture
 
-**Version:** v1.0.0-rc
-**Sprint:** 3 (Final)
-**Authors:** Arnav Mishra, Keshav Singhal
+The D6 JavaFX entry point reuses the D5 record form and composes a release
+review pane with the same Workspace and RecordStore boundary. D4 and D5
+launchers retain their existing surfaces. Release data has a separate
+default filename. The D6 reader preserves the earlier v1/v2 file format.
 
----
+| Decision | Reason and alternative | Acceptance |
+| --- | --- | --- |
+| Derive the month review from saved records | Filter by calendar month and explicit scope. Group by the existing category IDs and exact CO₂/CO₂e metrics. Record unavailable counts separately from zero. A total cached or rounded per entry would hide omissions and introduce drift. | CR-05 calendar, empty, unavailable, zero and precision partitions. |
+| Enforce comparison in the core | The alternative uses the same stored factor, metric and tariff, with a bounded quantity. A slider helps explore the local range and the field accepts an exact quantity. A comparison never replaces the recorded baseline. | CR-06 protected/factorless guards, two boundaries and the submitted D2 oracle. |
+| Treat own-use consent as session-only | Grant requires a selected shared utility and a measured quantity supplied by the current user. Revoke, selection changes and leaving the view drop it. Earlier personal records have no owner identity, so the shared release does not show them. | CR-07 active session and reopen, 40 kWh beside unchanged communal 168 kWh. |
+| Export a limited snapshot | Select one month and scope. Keep provenance, units and estimates while excluding notes, internal IDs and transient readings. Compare with direct overwrite and choose a new-file-only export with staged content. | CR-08 preview/cancel, attempted store/existing-file replacement, structured UTF-8 content and no network. |
+| Keep one voluntary coaching outcome | Select one eligible item per month/scope from the visible records. Choose, Defer and Not feasible are distinct states. Protection wins and the decision changes neither the activity nor computed results. | AT08 outcomes, protected precedence, original bytes and reset on reopen. |
 
-## 1. Architecture Overview
-
-Footprint Lens follows a **clean layered architecture** with strict dependency flow: UI → Domain → Persistence. No upward dependencies exist. The architecture has evolved through three sprints:
-
-| Layer | Responsibility | Key Classes |
-|-------|---------------|-------------|
-| **UI** | User interaction, form handling, visualisation | `FootprintLensApp`, `FactorEditor`, Dashboard |
-| **Domain** | Business logic, calculations, coaching | `CarbonService`, `ActionPlanner`, records |
-| **Persistence** | Data storage, export | `LocalStore`, `Workspace` |
-
-## 2. Sprint 3 Design Refinements
-
-### DR-06: CSV Export via LocalStore Reuse
-
-**Decision:** Reuse `LocalStore`'s existing CSV format for the export feature.
-**Rationale:** The `records.csv` persistence format is already RFC 4180 compliant. Exporting to a user-chosen location requires only a `FileChooser` dialog and a file copy/write operation. No new data format needed.
-**Trade-off:** Export format is tied to internal storage format. If we change persistence, export changes too. Acceptable for this scope.
-
-### DR-07: JavaFX BarChart for Dashboard
-
-**Decision:** Use JavaFX's built-in `BarChart<String, Number>` for the emissions dashboard.
-**Rationale:** Native JavaFX component — no external dependency. Renders category-wise totals with automatic axis scaling. Integrates with the existing `totalsByMetric()` aggregation.
-**Trade-off:** Limited customisation compared to third-party charting libraries. Sufficient for assessment scope.
-
-### DR-08: FactorEditor as Separate Component
-
-**Decision:** Extract factor management into a dedicated `FactorEditor` class.
-**Rationale:** Single Responsibility Principle — `FootprintLensApp` was growing too large (938 lines in D4). Factor CRUD operations are distinct from emission recording. Testable independently.
-**Trade-off:** Slight increase in class count. Improves maintainability and testability.
-
-## 3. Architectural Decision Records (Sprint 3)
-
-### ADR-006: CSV Export Format
-
-| Field | Value |
-|-------|-------|
-| **Status** | Accepted |
-| **Context** | Users need to export their emission data for external analysis or record-keeping |
-| **Decision** | Reuse LocalStore CSV format; add `exportCsv(Path)` method |
-| **Consequences** | Minimal new code; consistent format; couples export to persistence format |
-| **Requirement** | US-10 |
-
-### ADR-007: Dashboard Visualisation
-
-| Field | Value |
-|-------|-------|
-| **Status** | Accepted |
-| **Context** | Users want a visual overview of their emissions by category |
-| **Decision** | JavaFX `BarChart` with category on X-axis, kgCO2e on Y-axis |
-| **Consequences** | No external dependencies; native look; limited chart types |
-| **Requirement** | US-11 |
-
-### ADR-008: Factor Editor Extraction
-
-| Field | Value |
-|-------|-------|
-| **Status** | Accepted |
-| **Context** | `FootprintLensApp` exceeds 900 lines; factor management is a distinct concern |
-| **Decision** | Extract `FactorEditor` class with its own FXML (or programmatic) layout |
-| **Consequences** | Cleaner separation; independently testable; slight refactoring effort |
-| **Requirement** | US-14, code quality |
-
-## 4. Final Component Diagram
-
-```
-┌─────────────────────────────────────────────────────┐
-│                    JavaFX Runtime                     │
-│  ┌──────────────────┐  ┌──────────┐  ┌───────────┐  │
-│  │FootprintLensApp  │  │FactorEdit│  │ Dashboard │  │
-│  │  - Forms         │  │  - CRUD  │  │ - BarChart│  │
-│  │  - Table         │  │  - Valid. │  │ - Totals  │  │
-│  │  - Navigation    │  └────┬─────┘  └─────┬─────┘  │
-│  └────────┬─────────┘       │              │         │
-│           │                 │              │         │
-├───────────┼─────────────────┼──────────────┼─────────┤
-│           ▼                 ▼              ▼         │
-│  ┌──────────────┐  ┌──────────────┐  ┌───────────┐  │
-│  │CarbonService │  │ ActionPlanner│  │  Records  │  │
-│  │  - estimate() │  │ - suggestion│  │ Activity  │  │
-│  │  - totals()  │  │ - isProtect.│  │ Factor    │  │
-│  │  - compare() │  └──────────────┘  │ Estimate  │  │
-│  └──────┬───────┘                    │ ActionPlan│  │
-│         │                            └───────────┘  │
-├─────────┼───────────────────────────────────────────┤
-│         ▼                                           │
-│  ┌──────────────┐  ┌──────────────┐                 │
-│  │  LocalStore   │  │  Workspace   │                 │
-│  │  - save()     │  │  - dataDir() │                 │
-│  │  - loadAll()  │  │  - ensure()  │                 │
-│  │  - delete()   │  └──────────────┘                 │
-│  │  - exportCsv()│                                   │
-│  └──────────────┘                                   │
-│         │                                           │
-│         ▼                                           │
-│  ~/.footprint-lens/records.csv                      │
-└─────────────────────────────────────────────────────┘
-```
-
-## 5. Requirements Traceability (Final)
-
-| Requirement | D3 Design | D4 Implementation | D5 Testing | D6 Completion |
-|-------------|-----------|-------------------|------------|---------------|
-| US-01 Record electricity | ADR-001 | ✅ Activity + Factor | ✅ 14 tests | ✅ Maintained |
-| US-02 View emissions list | ADR-002 | ✅ TableView | ✅ Smoke tests | ✅ Maintained |
-| US-03 Persist across sessions | ADR-003 | ✅ LocalStore CSV | ✅ Persistence tests | ✅ Maintained |
-| US-04 Factor badges | ADR-004 | — | ✅ Sprint 2 | ✅ All 3 statuses |
-| US-05 Household aggregate | ADR-005 | — | ✅ Sprint 2 | ✅ Dashboard view |
-| US-06 Multi-category | — | — | ✅ Sprint 2 | ✅ All 7 categories |
-| US-07 India-specific factors | ADR-001 | ✅ TERI data | ✅ Factor tests | ✅ TERI sourced |
-| US-08 Reduction advice | — | — | ✅ Sprint 2 | ✅ Coaching tab |
-| US-09 No punitive coaching | — | — | ✅ Constraint test | ✅ Protected |
-| US-10 Data export | — | — | — | ✅ CSV export |
-| US-11 Dashboard charts | — | — | — | ✅ BarChart |
-| US-12 View estimate detail | ADR-002 | ✅ Detail panel | ✅ Smoke | ✅ Maintained |
-| US-13 Edit/delete records | — | — | — | ✅ CRUD complete |
-| US-14 Factor editor | — | — | — | ✅ User factors |
-| US-15 UI accessibility | — | — | — | ✅ KB nav, contrast |
-
-## 6. Quality Attributes
-
-| Attribute | Measure | Status |
-|-----------|---------|--------|
-| **Correctness** | All 28+ tests pass | ✅ |
-| **Usability** | 7 categories, coaching, dashboard | ✅ |
-| **Maintainability** | <1000 lines per class; 3 layers | ✅ |
-| **Portability** | Java 21 + JavaFX 23 cross-platform | ✅ |
-| **Data Integrity** | RFC 4180 CSV; no data loss on edit/delete | ✅ |
-| **Accessibility** | Keyboard navigation; high-contrast | ✅ |
+The own-use control changes presentation. It does not provide account
+authentication or prevent someone with operating-system access reading CSV
+files. Personal entries saved during a D6 session can be inspected in that
+session. Earlier personal entries are retained in the local store but are
+outside the D6 visible set. The audit export is scoped to visible records.
+A newly exported file is independent of later changes to the app view.

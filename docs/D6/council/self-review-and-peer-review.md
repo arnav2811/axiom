@@ -1,5 +1,7 @@
 # D6 Self-Review and Peer Review
 
+> Historical generated draft. The [current D6 report](../d6-report.md) carries the verified scope, evidence and sprint status. Earlier approval or outcome examples are draft material.
+
 > **⚠ FICTIONAL RECONSTRUCTION:** This review is a simulated self-assessment and peer-review for assessment portfolio completeness.
 
 ---

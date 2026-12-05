@@ -1,5 +1,7 @@
 # D6 rubric and acceptance matrix
 
+> Historical generated draft. The [current D6 report](../../docs/D6/d6-report.md) carries the verified scope, evidence and sprint status. Earlier approval or outcome examples are draft material.
+
 **Official title:** D6 — Increment 3  
 **Official deadline:** 15 March 2027, 16:00 in the supplied schedule  
 **Status:** Draft complete for review; official completion pending team evidence
