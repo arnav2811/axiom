@@ -4,18 +4,17 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.Set;
 
 /** Application state separated from the JavaFX scene graph. */
 public final class Workspace {
     private final RecordStore store;
     private final List<Activity> activities = new ArrayList<>();
-    private final Set<String> chosenActions = new HashSet<>();
-    private final Set<String> dismissedActions = new HashSet<>();
+    private final Map<String, ActionDecision> actionDecisions = new HashMap<>();
     private boolean loadFailed;
 
     public Workspace(Path storePath) {
@@ -53,8 +52,7 @@ public final class Workspace {
         }
         activities.clear();
         activities.addAll(loaded);
-        chosenActions.clear();
-        dismissedActions.clear();
+        actionDecisions.clear();
         loadFailed = false;
     }
 
@@ -68,8 +66,7 @@ public final class Workspace {
         List<Activity> updated = new ArrayList<>(activities);
         if (!updated.remove(activity)) return;
         commit(updated);
-        chosenActions.remove(activity.id());
-        dismissedActions.remove(activity.id());
+        actionDecisions.remove(activity.id());
     }
 
     private void commit(List<Activity> updated) throws IOException {
@@ -83,12 +80,28 @@ public final class Workspace {
     }
 
     public Optional<ActionPlan> suggestion(Activity activity) {
-        if (activity == null || chosenActions.contains(activity.id()) || dismissedActions.contains(activity.id())) return Optional.empty();
+        if (activity == null || actionDecisions.containsKey(activity.id())) return Optional.empty();
         return ActionPlanner.suggestion(activity);
     }
 
-    public void choose(ActionPlan action) { dismissedActions.remove(action.activityId()); chosenActions.add(action.activityId()); }
-    public void dismiss(ActionPlan action) { chosenActions.remove(action.activityId()); dismissedActions.add(action.activityId()); }
-    public boolean chosen(String id) { return chosenActions.contains(id); }
-    public boolean dismissed(String id) { return dismissedActions.contains(id); }
+    /** Record a decision only for the current, eligible plan of a saved record. */
+    public void recordDecision(ActionPlan action, ActionDecision decision) {
+        Objects.requireNonNull(action, "Action");
+        Objects.requireNonNull(decision, "Decision");
+        boolean eligible = activities.stream()
+                .filter(activity -> activity.id().equals(action.activityId()))
+                .flatMap(activity -> ActionPlanner.suggestion(activity).stream())
+                .anyMatch(action::equals);
+        if (!eligible) throw new IllegalArgumentException("Select an eligible plan for a saved activity");
+        actionDecisions.put(action.activityId(), decision);
+    }
+
+    public Optional<ActionDecision> actionDecision(String activityId) {
+        return Optional.ofNullable(actionDecisions.get(activityId));
+    }
+
+    public void choose(ActionPlan action) { recordDecision(action, ActionDecision.CHOSEN); }
+    public void dismiss(ActionPlan action) { recordDecision(action, ActionDecision.NOT_FEASIBLE); }
+    public boolean chosen(String id) { return actionDecisions.get(id) == ActionDecision.CHOSEN; }
+    public boolean dismissed(String id) { return actionDecisions.get(id) == ActionDecision.NOT_FEASIBLE; }
 }

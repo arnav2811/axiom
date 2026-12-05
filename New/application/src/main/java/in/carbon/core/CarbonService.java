@@ -2,6 +2,8 @@ package in.carbon.core;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.YearMonth;
+import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
@@ -17,12 +19,15 @@ public final class CarbonService {
 
     public static Estimate estimate(Activity activity) {
         Objects.requireNonNull(activity, "Activity");
-        if (activity.factor() == null) {
+        return estimate(activity.quantity(), activity.factor());
+    }
+
+    static Estimate estimate(BigDecimal quantity, Factor factor) {
+        if (factor == null) {
             return Estimate.unavailable("No defensible factor is configured for this record. The quantity is retained.");
         }
-        BigDecimal result = activity.quantity().multiply(activity.factor().value());
-        return Estimate.numeric(result, activity.factor().metric(),
-                "quantity × factor; " + activity.factor().summary());
+        return Estimate.numeric(quantity.multiply(factor.value()), factor.metric(),
+                "quantity × factor; " + factor.summary());
     }
 
     /**
@@ -60,6 +65,55 @@ public final class CarbonService {
         return totals;
     }
 
+    /** Exact category totals for one calendar month and scope, in category order. */
+    public static List<MonthlyCategoryTotal> monthlyReview(List<Activity> visibleRecords, YearMonth month, Scope scope) {
+        requireMonthlySelection(visibleRecords, month, scope);
+        EnumMap<Category, List<Activity>> recordsByCategory = new EnumMap<>(Category.class);
+        for (Activity activity : visibleRecords) {
+            if (matchesMonthAndScope(activity, month, scope)) {
+                recordsByCategory.computeIfAbsent(activity.category(), category -> new ArrayList<>()).add(activity);
+            }
+        }
+        return recordsByCategory.entrySet().stream()
+                .map(entry -> summarizeCategory(entry.getKey(), entry.getValue()))
+                .toList();
+    }
+
+    private static MonthlyCategoryTotal summarizeCategory(Category category, List<Activity> records) {
+        BigDecimal quantity = BigDecimal.ZERO;
+        Map<String, BigDecimal> estimatesByMetric = new java.util.HashMap<>();
+        int unavailableCount = 0;
+        for (Activity record : records) {
+            quantity = quantity.add(record.quantity());
+            Estimate estimate = record.estimate();
+            if (estimate.available()) {
+                estimatesByMetric.merge(estimate.metric(), estimate.value(), BigDecimal::add);
+            } else {
+                unavailableCount++;
+            }
+        }
+        return new MonthlyCategoryTotal(category, quantity, records.size(), unavailableCount, estimatesByMetric);
+    }
+
+    /** Pick the latest eligible entry in the caller's visible records and selected month and scope. */
+    public static Optional<ActionPlan> monthlyChallenge(List<Activity> visibleRecords, YearMonth month, Scope scope) {
+        requireMonthlySelection(visibleRecords, month, scope);
+        return visibleRecords.reversed().stream()
+                .filter(activity -> matchesMonthAndScope(activity, month, scope))
+                .flatMap(activity -> ActionPlanner.suggestion(activity).stream())
+                .findFirst();
+    }
+
+    private static void requireMonthlySelection(List<Activity> records, YearMonth month, Scope scope) {
+        Objects.requireNonNull(records, "Visible records");
+        Objects.requireNonNull(month, "Month");
+        Objects.requireNonNull(scope, "Scope");
+    }
+
+    private static boolean matchesMonthAndScope(Activity activity, YearMonth month, Scope scope) {
+        return activity.scope() == scope && month.equals(YearMonth.from(activity.recordedOn()));
+    }
+
     public static BigDecimal waterBuckets(BigDecimal litres, BigDecimal bucketCapacity) {
         requireNonNegative(litres, "Water volume");
         requirePositive(bucketCapacity, "Bucket capacity");
@@ -87,6 +141,11 @@ public final class CarbonService {
         if (baseline.factor() == null) throw new IllegalArgumentException("A compatible factor is required for comparison");
         return baseline.quantity().subtract(alternativeQuantity).multiply(baseline.factor().value())
                 .setScale(3, RoundingMode.HALF_UP);
+    }
+
+    /** Compare a bounded alternative using the saved record's assumptions. */
+    public static ScenarioComparison compareScenario(Activity baseline, BigDecimal alternativeQuantity) {
+        return new ScenarioComparison(baseline, alternativeQuantity);
     }
 
     public static void validateCollection(List<Activity> activities) {
