@@ -13,20 +13,30 @@ Footprint Lens helps Indian households understand their carbon footprint through
 | **Arnav Mishra** | Product Owner, Research Lead, Evaluation Design, Documentation |
 | **Keshav Singhal** | Scrum Master, Engineering Lead, Architecture, Testing, Build |
 
-## Current Stage
+## Deliverables
 
-- **D1:** ✅ Submitted (`Submitted D1/`)
-- **D2:** ✅ Submitted (`Submitted D2/`)
-- **D3:** ✅ Complete — evaluation plan, architecture, project plan, project setup
-- **D4:** ✅ Complete — Sprint 1 delivery, 14 tests, design evolution
-- **D5:** ✅ Complete — boundary/partition testing, TRAVEL extension, 20+ tests
-- **D6:** ✅ Complete — release candidate, all 7 categories, dashboard, user guide, 28+ tests
-- **D7:** ✅ Complete — evaluation design, materials, analysis plan (results [PENDING])
+The first three folders hold the submitted reports. Each later increment has its
+own folder for the report, LaTeX source, design notes and test evidence. The
+links below open the latest reviewed report versions.
+
+| Deliverable | Folder | Report | Status |
+| --- | --- | --- | --- |
+| D1 — Problem space | [Submitted D1](Submitted%20D1/) | [PDF](Submitted%20D1/COMP2300_Team1_AM_KS_HM.pdf) | Submitted |
+| D2 — Conceptual design | [Submitted D2](Submitted%20D2/) | [PDF](Submitted%20D2/COMP2300_D2_Report.pdf) | Submitted |
+| D3 — Evaluation plan, architecture and setup | [Submitted D3](Submitted%20D3/) · [Supporting material](docs/D3/) | [PDF](Submitted%20D3/COMP2300_D3.pdf) | Submitted |
+| D4 — Increment 1 | [docs/D4](https://github.com/arnav2811/axiom/tree/6d2278c77e3a58c39bbb1344f6f0907b56d1c7ed/docs/D4) | [PDF](https://github.com/arnav2811/axiom/blob/6d2278c77e3a58c39bbb1344f6f0907b56d1c7ed/docs/D4/COMP2300_D4.pdf) | Baseline on `main`. Updated report in [draft #14](https://github.com/arnav2811/axiom/pull/14) |
+| D5 — Increment 2 | [docs/D5](https://github.com/arnav2811/axiom/tree/6d2278c77e3a58c39bbb1344f6f0907b56d1c7ed/docs/D5) | [PDF](https://github.com/arnav2811/axiom/blob/6d2278c77e3a58c39bbb1344f6f0907b56d1c7ed/docs/D5/COMP2300_D5.pdf) | Implementation in [draft #11](https://github.com/arnav2811/axiom/pull/11). Updated report in draft #14 |
+| D6 — Increment 3 | [docs/D6](https://github.com/arnav2811/axiom/tree/6d2278c77e3a58c39bbb1344f6f0907b56d1c7ed/docs/D6) | [PDF](https://github.com/arnav2811/axiom/blob/6d2278c77e3a58c39bbb1344f6f0907b56d1c7ed/docs/D6/COMP2300_D6.pdf) | Application candidate in [draft #12](https://github.com/arnav2811/axiom/pull/12). Updated report in draft #14 |
+| D7 — Evaluation | [docs/D7](https://github.com/arnav2811/axiom/tree/781e466b362b92ec2e616c0c6ae310e8f6ac2475/docs/D7) | [Pre-session PDF](https://github.com/arnav2811/axiom/blob/781e466b362b92ec2e616c0c6ae310e8f6ac2475/docs/D7/COMP2300_D7_PreSession.pdf) | Materials and analysis plan in [draft #13](https://github.com/arnav2811/axiom/pull/13). In-person sessions and results pending |
+
+See the [release verification guide](https://github.com/arnav2811/axiom/blob/6d2278c77e3a58c39bbb1344f6f0907b56d1c7ed/docs/release-verification.md)
+for the D4–D6 archive names, checksums and launch instructions. The application
+ZIPs are packaged separately from the report folders.
 
 ## Repository
 
 - **Working Repository:** [GitHub](https://github.com/arnav2811/axiom.git) (branch: `main`)
-- **Assessed Repository:** UoS GitLab (configuration pending)
+- **Assessed Repository:** [University of Southampton GitLab](https://git.soton.ac.uk/am31g25/comp2300carbon)
 
 ## Technology Stack
 
@@ -44,6 +54,7 @@ Footprint Lens helps Indian households understand their carbon footprint through
 comp2300/
   Submitted D1/                   # Immutable D1 baseline
   Submitted D2/                   # Immutable D2 baseline
+  Submitted D3/                   # Submitted D3 report
   New/application/                # Java/JavaFX application source
     src/main/java/in/carbon/
       core/                       # Pure domain logic (zero JavaFX deps)
@@ -60,8 +71,8 @@ comp2300/
       council/                    # 6 council review files
     D6/                           # Sprint 3 review, user guide, final architecture
       council/                    # 6 council review files
-    D7/                           # Final evaluation report, analysis plan
-      evaluation-materials/       # 6 updated evaluation materials
+    D7/                           # Evaluation materials and report source
+      evaluation-materials/       # Evaluation forms and task instructions
       council/                    # 6 council review files
     audit/                        # Repository audit documents
     assessment/                   # Rubric compliance matrix
