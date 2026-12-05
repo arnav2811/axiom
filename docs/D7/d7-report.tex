@@ -1,0 +1,175 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=1.9cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,tabularx,booktabs,array}
+\usepackage[table]{xcolor}
+\usepackage{amssymb}
+\usepackage{fancyhdr}
+\definecolor{Ink}{HTML}{172E3B}
+\definecolor{Teal}{HTML}{0E6252}
+\definecolor{Mist}{HTML}{EDF5F1}
+\definecolor{Quiet}{HTML}{425866}
+\usepackage[colorlinks=true,linkcolor=Ink,urlcolor=Teal,citecolor=Teal]{hyperref}
+\hypersetup{pdftitle={Footprint Lens — COMP2300 D7 Summative Evaluation},pdfauthor={Arnav Mishra and Keshav Singhal}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.49em}
+\setlength{\headheight}{16pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\color{Ink}Footprint Lens}
+\fancyhead[R]{\sffamily\color{Quiet}COMP2300 / D7}
+\fancyfoot[R]{\sffamily\color{Teal}\thepage}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\repo}{https://git.soton.ac.uk/am31g25/comp2300carbon}
+\newcommand{\dlink}[2]{\href{\repo/-/blob/main/#1}{#2}}
+\newcommand{\band}[1]{\par\medskip\noindent{\color{Teal}\sffamily\bfseries #1}\par}
+\newcommand{\material}[1]{\IfFileExists{docs/D7/materials/#1}{\input{docs/D7/materials/#1}}{\input{materials/#1}}}
+\begin{document}
+
+% Page 1 — document status, submission identity and lab scope.
+\begin{titlepage}
+\hypersetup{pageanchor=false}
+\thispagestyle{empty}
+{\sffamily\bfseries\color{Teal} UNIVERSITY OF SOUTHAMPTON DELHI\par}
+\vspace{2.1cm}
+{\fontsize{44}{49}\selectfont\sffamily\bfseries\color{Ink} Footprint Lens\par}
+\vspace{.7cm}
+{\LARGE\sffamily\color{Teal} Deliverable 7 \enspace / \enspace Summative Evaluation\par}
+\vspace{.45cm}
+{\Large\sffamily\color{Quiet} In-person protocol, evaluation materials and analysis plan\par}
+\vspace{1cm}
+{\color{Teal}\rule{\linewidth}{1.1pt}\par}
+\vspace{.8cm}
+\begin{tabularx}{\linewidth}{@{}P{4cm}Y@{}}
+\textbf{Module} & COMP2300 — Software Design and Development Project\\
+\textbf{Authors} & Arnav Mishra (\href{mailto:am31g25@soton.ac.uk}{am31g25@soton.ac.uk})\\
+ & Keshav Singhal (\href{mailto:ks3e25@soton.ac.uk}{ks3e25@soton.ac.uk})\\
+\textbf{Version and date} & Pre-session version 0.9, 5 December 2026\\
+\textbf{Prototype} & D6 final increment, tested source \texttt{c26ed47}\\
+\textbf{Assessment repository} & \url{https://git.soton.ac.uk/am31g25/comp2300carbon}\\
+\textbf{Disclosure} & \texttt{genai.txt}, supplied separately\\
+\end{tabularx}
+\vfill
+\textbf{Study status.} The in-person sessions are still to run. This document contains the proposed conduct, scoring rules and printable materials. Participant results and findings-based recommendations require retained field evidence.
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+% Page 2 — preserve submitted D3 method, environment and consent.
+\section{Evaluation method}
+The D7 group submission is due 7 May 2027 at 16:00 under the module schedule \cite{guide}. The study assesses whether eligible users can complete and interpret the central Footprint Lens workflows on the frozen high-fidelity D6 JavaFX prototype \cite{d3,d6}. It uses individually moderated task-based usability testing with concurrent think-aloud \cite{ericsson}. Observed actions show where a participant reaches or misses a goal, while neutral explain-back probes reveal whether a technically correct action produced a correct interpretation. Post-task SEQ and post-session SUS add task-specific effort and perceived usability. These measures address different questions.
+
+\band{People, setting and consent}
+Invite up to three voluntary students from the other COMP2300 group. Confirm eligibility independently of recruitment interest. Use individual 45-minute slots in a quiet controlled room on campus with the same offline workstation and freshly reset fictional data. Assign a moderator and observer. Rotate team roles where practicable and record who moderates each session. The submitted D3 records previous verbal interest. Final participation and consent are confirmed separately.
+
+Agree the approved storage, retention, withdrawal process and information-sheet wording before scheduling. Collect consent using that process. The session uses fictional examples and paper or local coded notes. The consent record and any code key stay apart from observations. No audio or screen recording is planned. A participant can stop, skip or decline without academic consequences. Record only actual outcomes and use de-identified evidence in the report within the agreed permission.
+
+\begin{tabularx}{\linewidth}{@{}P{4.8cm}P{2.3cm}Y@{}}\toprule
+\textbf{Phase} & \textbf{Plan} & \textbf{Control}\\\midrule
+Welcome and consent & 4 min & Explain rights, purpose and synthetic examples.\\
+Think-aloud practice & 2 min & Use an unrelated practice example.\\
+T1--T5 primary & 16--17 min & Fixed D3 order and one card at a time. Record SEQ after each task.\\
+T6--T7 diagnostics & 7--9 min & Isolate the preset and assumptions fixtures.\\
+SUS and debrief & 6--9 min & Ten standard items first, then neutral questions.\\
+Close & 2 min & Thank the participant and reiterate withdrawal.\\\bottomrule
+\end{tabularx}
+
+\band{Bias and execution controls}
+The 37--43 minute session fits a 45-minute slot. T2 depends on T1, so preserve the source order. Compare only performances under documented conditions. Record workstation, release identity, display/input, initial locale, offline status, starting fixture and any intervention. Stop an attempt at its time cap. Use neutral reminders and log location or interpretation cues as instructional help. A readiness failure leaves a task unavailable for the affected participant and should be examined before any further use.
+
+% Page 3 — primary acceptance, diagnostics, and D6 adaptations.
+\clearpage
+\section{Task and acceptance trace}
+The core goals and caps come from submitted D3 section 2 and Appendix C \cite{d3}. Facilitators retain the detailed scoring key. Participant cards give the situation and goal.
+
+\begin{tabularx}{\linewidth}{@{}P{2.65cm}P{1.2cm}YY@{}}\toprule
+\textbf{Task / EQ / story} & \textbf{Cap} & \textbf{Goal} & \textbf{Independent evidence}\\\midrule
+\shortstack[l]{T1 / EQ1\\D3-US01} & 4 min & Log household electricity. & 120 kWh, Household, 98.40 kg CO$_2$e with illustrative 0.820 rate.\\
+\shortstack[l]{T2 / EQ1\\D3-US03} & 3 min & Investigate the evidence for T1. & Identifies named source, geography and illustrative tier. Does not infer official verification.\\
+\shortstack[l]{T3 / EQ2\\D3-US02/09} & 4 min & Log a protected fictional taxi trip. & One passenger over 12 km, protection retained, advice suppression understood.\\
+\shortstack[l]{T4 / EQ3\\D3-US07} & 3 min & Log a repaired mixer-grinder. & Item recorded. Unavailable emissions imply neither zero nor credited savings.\\
+\shortstack[l]{T5 / EQ4\\D3-US05} & 3 min & Interpret communal electricity. & 98.40 kg CO$_2$e belongs to the shared record. No automatic share is attributed.\\
+\shortstack[l]{T6 / EQ5\\D2-US05} & 4 min & Repeat offline, then check a separate bilingual draft. & Repeat in at most two primary actions and 60 s. Score English--Hindi--English preservation separately.\\
+\shortstack[l]{T7 / EQ6\\D2-US02} & 5 min & Inspect and revise an assumption preview. & 168 kWh at 0.650 gives 109.20 kg CO$_2$; INR 8 gives INR 1,344. Tariff-only edit and cancellation leave saved bytes intact.\\\bottomrule
+\end{tabularx}
+
+\band{Documented adaptations to the D6 release}
+Preselect Household and Example factor in T1. D6 dates records when saved, so T5 uses the session month. If T1 fails, restore the exact 120 kWh row and log the reset before T2. Score T2 and T5 on their own actions.
+
+Specify one passenger in T3 so the 12 km trip uses the app's passenger-distance unit. Use saved details to check protection.
+
+T7 stages a separate unsaved draft beside the 168 kWh saved fixture. D6 keeps saved records read-only. This arrangement tests independent rate changes and cancellation. The \dlink{docs/D7/lab/README.md}{lab runbook} defines the setup and reset.
+
+% Page 4 — analysis, observation units and quantitative rules.
+\clearpage
+\section{Analysis specification}
+\band{Task performance and questionnaires}
+Use S (independent success), P (partial or assisted), F (failed) and NA (not attempted). Attach outcomes to the corresponding explain-back, help, time, critical-event flag and SEQ. Count every attempted result in its denominator. Start the timer on the first task action and stop at the outcome or cap. Record missing times and answers as missing. Use task-level independent counts and median successful independent time with IQR or raw values as data permit. A timed attempt may later fail comprehension.
+
+Administer the 1--7 SEQ after each attempted task \cite{d7-seq}. Report task-level summaries and the pooled mean of valid primary ratings against the 5.5 aspiration and 5.0 floor. Present diagnostic ratings separately. Score complete SUS questionnaires only, using each odd item response minus 1 and 5 minus each even item response. Multiply the sum by 2.5. Report valid individual scores, median and range \cite{d7-sus}. The 0--100 value is a scale score. Maintain the raw response scale before computing a score.
+
+\band{Criteria and small-sample decisions}
+At full coverage, 14/15 independent primary attempts meets the D3 aspiration and 12/15 the floor. Report observed denominators when fewer than three peers or five primary attempts per peer are retained. Report T2 and T3 correct responses separately against the 3/3 targets. SUS thresholds are median 80 and 70, with valid response count. T6 has a separate two-action and 60 s target. Any critical safety, privacy or record-integrity failure requires correction and retest regardless of ease or SUS.
+
+\band{Qualitative coding and interpretation}
+Use a single observed interaction or statement as the unit. Attach a private P-code, task, source and context. Begin with the D3 lenses of comprehension, provenance trust, constraint respect, scope boundaries, interaction friction and accessibility. Add inductive codes where the evidence warrants them. The two reviewers independently code retained de-identified material, compare interpretations and log the reason for adjudicated or unresolved disagreements. Preserve neutral, contrasting and duplicate observations by traceable keys.
+
+Triangulate each finding across behaviour, explain-back, rating and debrief evidence where available. Keep disagreements visible. A low time or high rating alone cannot resolve a critical misunderstanding. Classify an issue as critical for unsafe advice, invalid zero, privacy or data loss; major for a blocked common task; minor for recoverable friction. Report the number of participants affected out of actual opportunities. Use exact behaviour or permitted de-identified evidence. The \dlink{docs/D7/analysis-plan.md}{analysis protocol} and \dlink{docs/D7/analysis/README.md}{scoring workflow} document further rules.
+
+% Page 5 — participant results remain unobserved.
+\clearpage
+\section{Conduct and results record}
+As of 5 December 2026, field sessions were still to run. The results below will use actual retained observations only. The engineering dry run uses fictional data and confirms that scripted routes are available. It is recorded separately from study measures.
+
+\begin{tabularx}{\linewidth}{@{}P{4.5cm}YY@{}}\toprule
+\textbf{Record} & \textbf{Current status} & \textbf{Evidence for final report}\\\midrule
+Recruitment and consent & Awaiting the approved process and individual sessions. & Actual eligible, consented, completed and retained counts.\\
+Conduct and deviations & Quiet in-person room, fixed order and standard device planned. & Actual conditions, date and roles, fixture and offline state, caps, departures and disposition.\\
+Primary T1--T5 & Uncollected. & S/P/F/NA matrix, actual denominators, assistance, times, SEQ and comprehension.\\
+Diagnostic T6--T7 & Uncollected. & Separate task outcomes, repeat timing and actions, locale switch, saved-state and explain-back evidence.\\
+SUS and debrief & Uncollected. & Valid individual composites, group distribution, de-identified codes and evidence examples.\\
+Critical-event count & Unobserved. & Observed incidents, scope, decisions, and regression or retest status.\\\bottomrule
+\end{tabularx}
+
+\band{Technical readiness}
+The frozen archive passed the scripted T1--T7 routes on Java 21 and Linux. See the \dlink{docs/D7/evidence/engineering-readiness.txt}{technical transcript}. Prototype SHA-256 and fixture configuration are in the \dlink{docs/D7/lab/README.md}{lab instructions}. The D6 demo's multi-record file is unsuitable for the primary 98.40 kg CO$_2$e household oracle, so each primary session starts with a dedicated isolated fixture. Reconfirm the exact technical path on the lab device before the first peer session. No questionnaires, responses, timing estimates or participant quotations come from the dry run.
+
+% Page 6 — link discussion to evidence after the study.
+\clearpage
+\section{Discussion and recommendation record}
+Interpretation is pending until the retained lab records are available. The following evaluation questions guide the discussion. Report a convergent or conflicting case, its observed context and uncertainty, the user/design implication, and a specific change only where the evidence supports it.
+
+\begin{tabularx}{\linewidth}{@{}P{3.65cm}YY@{}}\toprule
+\textbf{Discussion lens} & \textbf{What to compare} & \textbf{How follow-up is specified}\\\midrule
+Trust and explanation & EQ1 and EQ6. Completion vs interpretation of source, illustrative status, tariff and measurement. & Link a specific label, control or evidence presentation to the observed misunderstanding and a repeatable explanation check.\\
+Constraints and group scope & EQ2 and EQ4. Protected record, advice meaning and communal attribution. & Any critical failure gets a regression case and an observed, protocol-approved follow-up.\\
+Descriptive and repeat use & EQ3 and EQ5. Missing vs zero, ease, assistance, time and bilingual recovery. & Describe actual friction or exceptions and define an objective replay of that path.\\\bottomrule
+\end{tabularx}
+
+\band{Limits to interpret after collection}
+The convenience sample and fixed task order constrain inference. Concurrent think-aloud may affect timing, and a dependent or reset task may no longer represent an unaided first encounter. Synthetic fixtures improve control while limiting realism. Report realised limits such as actual sample size, familiarity with the app or deviation from scripted conditions. Do not infer population performance or changed environmental behaviour.
+
+The \dlink{docs/D7/analysis/issue-register-template.csv}{issue register} records findings, counterexamples, the affected component, proposed target release and acceptance retest. Rank by criticality, recurrence and remediation effort. Critical faults require prompt action. Preserve actual outcomes and limitations in the final PDF. Separate technical regression after a change from repeated participant evaluation.
+
+% Page 7 — references, followed by printable materials.
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{d3} Arnav Mishra and Keshav Singhal. 2026. \emph{Footprint Lens: From Concept to Development Plan}, section 2 and Appendix C. University of Southampton Delhi. \dlink{Submitted\%20D3/COMP2300\_D3.pdf}{Submitted D3}.
+\bibitem{d6} Arnav Mishra and Keshav Singhal. 2026. \emph{Footprint Lens: Deliverable 6, Increment 3}. University of Southampton Delhi. \dlink{docs/D6/COMP2300\_D6.pdf}{D6 report}.
+\bibitem{guide} University of Southampton. 2026. \emph{COMP2300 Project Guide}, 12 October 2026, D7 brief and presentation rules. \dlink{COMP2300\_PG\_Updated\_12\_10\_26.pdf}{Project Guide}.
+\bibitem{ericsson} K. Anders Ericsson and Herbert A. Simon. 1993. \emph{Protocol Analysis: Verbal Reports as Data}. Revised edition. MIT Press.
+\bibitem{d7-seq} Jeff Sauro and Joseph S. Dumas. 2009. Comparison of Three One-Question, Post-Task Usability Questionnaires. In \emph{Proceedings of CHI '09}, 1599--1608. ACM.
+\bibitem{d7-sus} John Brooke. 1996. SUS: A Quick and Dirty Usability Scale. In \emph{Usability Evaluation in Industry}, Patrick W. Jordan et al. (eds.). Taylor \& Francis, 189--194.
+\end{thebibliography}
+
+% Appendices — participant and moderator copies, with consent kept separate.
+\appendix
+\clearpage
+\material{participant-pack.tex}
+\clearpage
+\material{questionnaires.tex}
+\clearpage
+\material{facilitator-pack.tex}
+\end{document}

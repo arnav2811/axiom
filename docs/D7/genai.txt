@@ -1,0 +1,15 @@
+COMP2300 GenAI disclosure
+Footprint Lens, D7 summative evaluation preparation
+5 December 2026
+
+OpenAI Codex (GPT-6.2 Sol and GPT-6.2 Astra for delegated work and review)
+assisted with rubric mapping, reconciliation of the submitted D3 plan with
+D6, recruitment and blank materials, scoring and analysis code, a technical
+fixture walkthrough, and the pre-session LaTeX report. The technical checks
+used fictional input only.
+
+Antigravity (Claude-based, exact model version unavailable) assisted with
+an earlier repository draft. The current preparation replaces its scope,
+assumptions and unsupported sign-off examples. No names, consent documents,
+recordings, observations, ratings or responses from actual participants were
+used to prepare this version.

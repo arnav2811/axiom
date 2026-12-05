@@ -1,5 +1,7 @@
 # Facilitator Script — Footprint Lens Usability Evaluation
 
+> Historical generated draft. The [current D7 pack](../d7-report.md) supersedes these earlier methods, sample claims and materials. Use the current forms and submitted D3 protocol for the actual study.
+
 **Version:** Final (Updated for v1.0.0)
 **Facilitator:** Arnav Mishra
 
