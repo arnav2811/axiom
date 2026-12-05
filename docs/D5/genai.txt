@@ -13,3 +13,7 @@ Antigravity (Claude-based, exact model version unavailable) assisted with
 the earlier repository draft. Sample minutes, prospective human review
 and placeholder reflections from that material are outside this hand-in.
 Team hours, human acceptance and sprint observations need real records.
+
+A 5 December follow-up used Codex to improve the report traceability and
+reproduce engineering checks on the original frozen ZIP. Teammate, native
+laptop and sprint evidence retain their separately observed status.

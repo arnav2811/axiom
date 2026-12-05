@@ -51,7 +51,7 @@
 \textbf{Module} & COMP2300 — Software Design and Development Project\\
 \textbf{Authors} & Arnav Mishra (\href{mailto:am31g25@soton.ac.uk}{am31g25@soton.ac.uk})\\
  & Keshav Singhal (\href{mailto:ks3e25@soton.ac.uk}{ks3e25@soton.ac.uk})\\
-\textbf{Version and date} & 1.1, 4 December 2026\\
+\textbf{Version and date} & 1.2, 5 December 2026\\
 \textbf{Assessment repository} & \url{https://git.soton.ac.uk/am31g25/comp2300carbon}\\
 \textbf{Application archive} & \texttt{Footprint\_Lens\_D4.zip}\\
 \textbf{Disclosure} & \texttt{genai.txt}, supplied separately\\
@@ -75,7 +75,7 @@ DP5: meaningful descriptive records & Repair or reuse retains its quantity while
 \end{tabularx}
 
 \band{Response to prior work}
-D1 framed provenance, constrained choices and communal attribution as trust problems \cite{d1}. D2 made those concerns visible in the prototype \cite{d2}. D3 retained them and prescribed an explicit storage port, fictional fixture, keyboard check and planned feature acceptance. The inherited entry form promised a verified default it did not save, and the inspector presented manually entered factors as verified. D4 corrects both against the D3 contract. The D3 tracker and merge evidence record the team review of the setup. No separate official marker comments were available for this revision.
+D1 framed provenance, constrained choices and communal attribution as trust problems \cite{d1}. D2 made those concerns visible in the prototype \cite{d2}. D3 specified a storage interface, a fictional factor and a keyboard check. The D3 team review covered setup. During the \dlink{docs/D4/council/2026-12-04-review.md}{4 December AI engineering review}, the inherited form offered a verified default it did not save, and the inspector labelled manual factors verified. D4 now reads the status from each saved factor. The keyboard test checked illustrative and user-supplied records in the same store. Formal marker comments were unavailable at the evidence cutoff.
 
 \band{Scope decision}
 The dedicated D4 launcher keeps later-mode previews outside this increment. Hindi resources, offline repeat presets, live tariff edits and the richer D5 journey stay in Sprint 2, where they can be tested against their own acceptance criteria.
@@ -120,9 +120,9 @@ Figure 2. Only confirmation invokes the write. A failed write preserves the draf
 
 \begin{tabularx}{\linewidth}{@{}P{3.2cm}YY@{}}\toprule
 \textbf{Decision} & \textbf{Reason and trade-off} & \textbf{Verification}\\\midrule
-Write through a port & Keep the local adapter and avoid a framework dependency. Inject I/O failures at the boundary, then commit in-memory changes only after saving. & Fail save and delete; compare collection, ordering and action state; retry once.\\
+Write through a port & A direct CSV call would tie the workspace test to filesystem failures. An injected store can fail deterministically. The workspace publishes changes only after the write succeeds. & Fail save and delete; compare collection, ordering and action state; retry once.\\
 Keep the v1 format & The reader handles current and legacy headers. Preserve existing personal files and quoted line breaks. Prefer atomic move to direct writes, which can expose partial content. Use the tested fallback for unsupported providers. & Parse legacy and corrupt inputs, reject duplicates, and block writes after a failed load.\\
-Use saved metadata & Explicit illustrative and user-supplied provenance replace guessed source labels. A missing factor stays unavailable. & Exact fixture and monitored inspection during the JavaFX run.\\\bottomrule
+Use saved metadata & A label derived from category cannot distinguish two electricity records with different sources. Reading each saved factor preserves its status after restart. & Exact fixture and monitored inspection during the JavaFX run.\\\bottomrule
 \end{tabularx}
 
 % Page 4 — user path and observability.
@@ -140,12 +140,12 @@ Extract the ZIP on a supported desktop with Java 21, then use its D4 launcher. S
 Keyboard testing checks the entry, preview, confirmation and recovery path. Focus feedback, visible units and textual statuses make critical decisions legible without depending on colour alone. At 780 $\times$ 670 on Linux, Refresh stayed visible, the entry fields fit horizontally, and the preview control was reachable by scrolling. The checks used synthetic records in an isolated store.
 
 \band{Run and build}
-The archive includes the application JAR, source, launcher scripts and JavaFX libraries for x64 Windows, x64 Linux and Intel or Apple Silicon macOS. Use \texttt{Run-D4.cmd} on Windows and \texttt{sh Run-D4.sh} on Linux or macOS. The project requires a Java 21 installation and a graphical environment. To rebuild, run \texttt{mvn -B clean verify} inside the extracted \texttt{source/} directory. The offline archive launch was checked on Linux. Platform bundling is separate from testing the current package on Windows and macOS.
+The archive includes the application JAR, source, launcher scripts and JavaFX libraries for x64 Windows, x64 Linux and Intel or Apple Silicon macOS. Use \texttt{Run-D4.cmd} on Windows and \texttt{sh Run-D4.sh} on Linux or macOS. The project requires a Java 21 installation and a graphical environment. To rebuild, run \texttt{mvn -B clean verify} inside the extracted \texttt{source/} directory. On 5 December, the exact ZIP passed the core and keyboard checks from its extracted JAR on Linux. Windows and macOS executions remain open. See the \dlink{docs/D4/evidence/packaged-rerun.txt}{packaged rerun} and \dlink{docs/release-verification.md}{laptop checks}.
 
 % Page 5 — test results and expected oracles.
 \clearpage
 \section{Testing and acceptance evidence}
-\textbf{Build revision.} \coderev. A clean Maven build under JDK 21 compiled the application, ran \checkcounts\ and produced the JAR. The separate JavaFX checks exercise a running stage and an isolated store. JaCoCo measured 254 of 288 core lines (88.2\%) and 167 of 237 core branches (70.5\%) from the JUnit suite. The \dlink{docs/D4/evidence/build-verification.txt}{build transcript}, \dlink{docs/D4/evidence/keyboard-acceptance.txt}{keyboard transcript}, \dlink{docs/D4/evidence/minimum-viewport.txt}{viewport transcript} and \dlink{docs/D4/evidence/archive-verification.txt}{archive transcript} record the results.
+\textbf{Build revision.} \coderev. A clean Java 21 build passed \checkcounts\ and produced the JAR. JavaFX used a running stage and isolated store. JaCoCo measured 254 of 288 core lines (88.2\%) and 167 of 237 core branches (70.5\%) from the JUnit suite. The \dlink{docs/D4/evidence/build-verification.txt}{build transcript}, \dlink{docs/D4/evidence/keyboard-acceptance.txt}{keyboard transcript}, \dlink{docs/D4/evidence/minimum-viewport.txt}{viewport transcript} and \dlink{docs/D4/evidence/archive-verification.txt}{archive transcript} hold the results.
 
 \begin{verbatim}
 Tests run: 34, Failures: 0, Errors: 0, Skipped: 0
@@ -155,17 +155,17 @@ Footprint Lens core smoke: PASS (10 checks)
 
 \begin{tabularx}{\linewidth}{@{}P{3.6cm}YY@{}}\toprule
 \textbf{D3 trace} & \textbf{Design oracle} & \textbf{Executed evidence}\\\midrule
-\shortstack[l]{T1.1 · US-01\\AT01} & Accept zero and the upper bound. Reject blank, nonnumeric, negative and above bound without saving. & Numeric partition tests and live blank and nonnumeric recovery checks.\\
-\shortstack[l]{T1.2 · US-01\\T1.4 · US-03/04\\AT02} & Exact result and genuine status. Reject incompatible factor units and missing metadata. & Unit assertions on the real catalogue and available/unavailable estimates; live synthetic fixture inspection.\\
+\shortstack[l]{T1.1 · US-01\\AT01} & Accept zero and the upper bound. Reject blank, nonnumeric, negative and above bound without saving. & Accepted 0, 1 and 1,000,000. Rejected $-0.01$ and 1,000,000.01. Blank and nonnumeric UI input wrote no row and restored focus.\\
+\shortstack[l]{T1.2 · US-01\\T1.4 · US-03/04\\AT02} & Exact result and genuine status. Reject incompatible factor units and missing metadata. & 98.40 kg CO$_2$e with saved provenance. Manual factor stayed user-supplied in preview, CSV and inspector.\\
 \shortstack[l]{T1.3 · US-02/09\\AT03} & Protection suppresses advice and preserves the physical estimate. & Paired headless assertions and live protected-action check.\\
-\shortstack[l]{T1.5 · US-07\\DP5} & Repair remains descriptive. & Unit assertions and observed record on the JavaFX path.\\
-\shortstack[l]{T1.6 · US-12\\AT04, AT09} & Failure leaves saved data and draft intact. Retry creates one record. Legacy data loads. & Injected save/delete failure, duplicate and malformed CSV, missing-rate corruption, legacy CSV, interrupted write preparation and fallback replacement.\\
-\shortstack[l]{T1.7 · US-13\\DP3} & Keyboard activation and feedback reach a valid saved record. & Robot input on a display-backed JavaFX stage.\\
+\shortstack[l]{T1.5 · US-07\\DP5} & Repair remains descriptive. & Saved one repaired item with no numeric credit or available emissions.\\
+\shortstack[l]{T1.6 · US-12\\AT04, AT09} & Failure leaves saved data and draft intact. Retry creates one record. Legacy data loads. & Injected save/delete failures and retry. Tested malformed and legacy CSV, duplicates and atomic-move fallback.\\
+\shortstack[l]{T1.7 · US-13\\DP3} & Keyboard activation and feedback reach a valid saved record. & Tab and Space reached validation, preview and confirmation. Reopening the store restored the protected household entry.\\
 T1.8 / setup & Repeatable build and runnable archive. & Clean verification, archive integrity check and isolated Linux launch.\\\bottomrule
 \end{tabularx}
 
 \band{Limits}
-AT09 forces an unsupported atomic move on a real temporary file, verifies fallback replacement and checks byte-for-byte preservation after failure before replacement. Recovery during a non-atomic move and after a crash remains open. The current archive was tested on Linux. Teammate review and user acceptance remain open.
+AT09 forced real fallback replacement and proved byte preservation when failure preceded replacement. Crash recovery, native laptop runs and teammate acceptance remain open.
 
 % Page 6 — forecast burndown and genuine dated progress.
 \clearpage
@@ -173,7 +173,7 @@ AT09 forces an unsupported atomic move on a real temporary file, verifies fallba
 The submitted forecast allocates \textbf{24 points and 56 person-hours} across eight tasks for 25 January to 5 February 2027 \cite{d3,guide}. The team definition of Done requires the acceptance test, documentation and teammate review. Before sprint kickoff, no points have met those conditions. The tracker already records eight issues, including setup evidence in Review.
 \begin{center}
 \begin{tikzpicture}
-\begin{axis}[width=.92\linewidth,height=6.4cm,xmin=0,xmax=10,ymin=0,ymax=25,
+\begin{axis}[width=.92\linewidth,height=5.8cm,xmin=0,xmax=10,ymin=0,ymax=25,
 xlabel={Working day},ylabel={Remaining points},xtick={0,1,...,10},ytick={0,6,12,18,24},
 grid=major,grid style={gray!25},legend pos=north east]
 \addplot[Teal,very thick,domain=0:10,samples=2]{24-2.4*x};
@@ -190,7 +190,10 @@ Figure 4. Sprint forecast. Compare with 12 remaining points on day 5. Actual spr
 \end{tabularx}
 
 \band{Changes and rationale}
-Repair misleading factor copy before new features, verify persistence recovery before adding integrations, and keep the first-increment package limited to Sprint 1. Re-estimate at kickoff before accepting further work. The \dlink{docs/D4/sprint-1-review.md}{dated change record} and \dlink{docs/D3/evidence/d3-sprint-1-tracker.md}{tracker evidence} provide the working baseline.
+On 4 December, changes to preview and inspection (\texttt{9845656}) addressed the misleading provenance labels. Save-before-publish (\texttt{99ff5a6}) and fallback tests (\texttt{6ba5863}) took priority over new integrations because a failed write could otherwise leave the screen and file in different states. The \dlink{docs/D4/sprint-1-review.md}{change record} retains the original task estimates.
+
+\band{Next acceptance checkpoint}
+At kickoff, confirm capacity. For \dlink{docs/D3/evidence/d3-sprint-1-tracker.md}{T1.8 in the tracker snapshot}, Keshav is the assigned owner. Both contributors are to launch the same D4 archive on their own machines and attach the build identifier and results. Arnav can then record the review decision on the issue. On day 5 compare accepted points with the 12-point forecast and record any carry-over and reason. The \dlink{docs/sprint-acceptance.md}{acceptance record} distinguishes the verified December work from the planned acceptance event.
 
 % Page 7 — detailed next sprint.
 \clearpage
