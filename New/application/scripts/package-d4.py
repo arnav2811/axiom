@@ -12,6 +12,7 @@ from pathlib import Path
 
 
 APP = Path(__file__).resolve().parents[1]
+PROJECT = APP.parents[1]
 PLATFORMS = ("linux", "win", "mac", "mac-aarch64")
 MODULES = ("javafx-base", "javafx-graphics", "javafx-controls")
 CENTRAL = "https://repo.maven.apache.org/maven2/org/openjfx"
@@ -102,9 +103,25 @@ Java 21 to rebuild. A first build needs the standard Maven dependencies.
 """
 
 
+README_D6 = """Footprint Lens — COMP2300 D6 Increment 3
+
+Extract this ZIP. With Java 21 and a graphical desktop, run Run-D6.cmd
+on x64 Windows or sh Run-D6.sh on x64 Linux or Intel/Apple Silicon macOS.
+The required JavaFX modules are included. Linux also needs GTK.
+
+The application keeps data on this device. See User-Guide.md for the
+recording, review, consent and export paths. For a disposable synthetic
+demo, run Run-D6.cmd --demo or sh Run-D6.sh --demo. Select Monthly review
+then enter 2027-03 to reproduce the worked comparison.
+
+Source and pom.xml are under source/. Run mvn -B clean verify there on
+Java 21 to rebuild. A first build needs the standard Maven dependencies.
+"""
+
+
 def launcher(template, increment, jar_name):
     options = "-Dfootprint.lens.d4-only=true " if increment == 4 else ""
-    main_class = "FootprintLensApp" if increment == 4 else "D5Application"
+    main_class = {4: "FootprintLensApp", 5: "D5Application", 6: "D6Application"}[increment]
     return (template.replace("@OPTIONS@", options)
             .replace("@JAR@", jar_name)
             .replace("@MAIN@", f"in.carbon.ui.{main_class}"))
@@ -128,7 +145,7 @@ def artifact(directory, module, version, platform):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--increment", type=int, choices=(4, 5), default=4)
+    parser.add_argument("--increment", type=int, choices=(4, 5, 6), default=4)
     parser.add_argument("--jar", required=True, type=Path, help="JAR produced by mvn clean verify")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--cache", required=True, type=Path, help="JavaFX artifact download cache")
@@ -148,7 +165,9 @@ def main():
             increment = args.increment
             prefix = f"Footprint-Lens-D{increment}/"
             jar_name = f"footprint-lens-d{increment}.jar"
-            archive.writestr(prefix + "README.txt", README_D4 if increment == 4 else README_D5)
+            archive.writestr(prefix + "README.txt", {4: README_D4, 5: README_D5, 6: README_D6}[increment])
+            if increment == 6:
+                archive.write(PROJECT / "docs/D6/user-guide.md", prefix + "User-Guide.md")
             archive.writestr(prefix + f"Run-D{increment}.sh", launcher(UNIX_RUNNER, increment, jar_name))
             windows_runner = launcher(WINDOWS_RUNNER, increment, jar_name).replace("\n", "\r\n")
             archive.writestr(prefix + f"Run-D{increment}.cmd", windows_runner)
