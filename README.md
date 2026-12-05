@@ -29,14 +29,32 @@ links below open the latest reviewed report versions.
 | D6 — Increment 3 | [docs/D6](https://github.com/arnav2811/axiom/tree/6d2278c77e3a58c39bbb1344f6f0907b56d1c7ed/docs/D6) | [PDF](https://github.com/arnav2811/axiom/blob/6d2278c77e3a58c39bbb1344f6f0907b56d1c7ed/docs/D6/COMP2300_D6.pdf) | Application candidate in [draft #12](https://github.com/arnav2811/axiom/pull/12). Updated report in draft #14 |
 | D7 — Evaluation | [docs/D7](https://github.com/arnav2811/axiom/tree/781e466b362b92ec2e616c0c6ae310e8f6ac2475/docs/D7) | [Pre-session PDF](https://github.com/arnav2811/axiom/blob/781e466b362b92ec2e616c0c6ae310e8f6ac2475/docs/D7/COMP2300_D7_PreSession.pdf) | Materials and analysis plan in [draft #13](https://github.com/arnav2811/axiom/pull/13). In-person sessions and results pending |
 
-See the [release verification guide](https://github.com/arnav2811/axiom/blob/6d2278c77e3a58c39bbb1344f6f0907b56d1c7ed/docs/release-verification.md)
-for the D4–D6 archive names, checksums and launch instructions. The application
-ZIPs are packaged separately from the report folders.
+### Application downloads
+
+| Increment | Application ZIP |
+| --- | --- |
+| D4 | [Footprint_Lens_D4.zip](https://github.com/arnav2811/axiom/raw/fb56b2d4d56d5ced98f93639aef041205921e331/downloads/Footprint_Lens_D4.zip) |
+| D5 | [Footprint_Lens_D5.zip](https://github.com/arnav2811/axiom/raw/fb56b2d4d56d5ced98f93639aef041205921e331/downloads/Footprint_Lens_D5.zip) |
+| D6 | [Footprint_Lens_D6.zip](https://github.com/arnav2811/axiom/raw/fb56b2d4d56d5ced98f93639aef041205921e331/downloads/Footprint_Lens_D6.zip) |
+
+The [downloads folder](https://github.com/arnav2811/axiom/tree/fb56b2d4d56d5ced98f93639aef041205921e331/downloads)
+lists each archive's source commit and checksum. Extract the full ZIP and use
+its launcher with Java 21. The
+[release verification guide](https://github.com/arnav2811/axiom/blob/6d2278c77e3a58c39bbb1344f6f0907b56d1c7ed/docs/release-verification.md)
+lists the platform-specific steps. D7 uses this exact D6 ZIP.
 
 ## Repository
 
 - **Working Repository:** [GitHub](https://github.com/arnav2811/axiom.git) (branch: `main`)
 - **Assessed Repository:** [University of Southampton GitLab](https://git.soton.ac.uk/am31g25/comp2300carbon)
+
+## Making your next commit
+
+For work on an open deliverable, use the branch shown at the top of its draft
+pull request. For new work based on the merged repository, start a branch
+from `main`. In GitHub, sign in as `arnav2811`, select that branch, open the
+file and choose the pencil icon, then **Commit changes**. To add the commit
+to an existing draft pull request, commit to its source branch.
 
 ## Technology Stack
 
