@@ -1,0 +1,7 @@
+FOOTPRINT-LENS,2
+A,demo-bill,ELECTRICITY,168,HOUSEHOLD,false,2027-03-04,Synthetic household baseline,0.716,kWh,CO2,D2 illustrative scenario,2026,Fictional household,Purchased electricity,ILLUSTRATIVE,8
+A,demo-protected,ELECTRICITY,20,HOUSEHOLD,true,2027-03-08,Synthetic protected use,0.716,kWh,CO2,D2 illustrative scenario,2026,Fictional household,Purchased electricity,ILLUSTRATIVE,8
+A,demo-water,WATER,120,HOUSEHOLD,false,2027-03-15,Synthetic volume only,,,,,,,,,
+A,demo-zero,ELECTRICITY,0,HOUSEHOLD,false,2027-03-31,Synthetic true zero,0.820,kWh,CO2E,D3 illustrative fixture,2026,Fictional household,Purchased electricity,ILLUSTRATIVE,
+A,demo-previous,WATER,95,HOUSEHOLD,false,2027-02-28,Synthetic outside review,,,,,,,,,
+A,demo-legacy-personal,ELECTRICITY,999,PERSONAL,false,2027-03-11,Synthetic legacy private history,0.716,kWh,CO2,D2 illustrative scenario,2026,Fictional household,Purchased electricity,ILLUSTRATIVE,8

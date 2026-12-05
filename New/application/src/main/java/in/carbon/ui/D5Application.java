@@ -49,19 +49,25 @@ import java.math.RoundingMode;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.Locale;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.ResourceBundle;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.Function;
 
 /** Increment 2 desktop view. A draft projection cannot write to the record store. */
-public final class D5Application extends Application {
+public class D5Application extends Application {
     private enum FactorChoice { NONE, FIXTURE, CUSTOM }
 
     private static final BigDecimal MAX_QUANTITY = new BigDecimal("1000000");
     private static final String BUNDLE = "in.carbon.ui.D5Messages";
     private static final Locale HINDI = Locale.forLanguageTag("hi");
     private final ObjectProperty<Locale> locale = new SimpleObjectProperty<>(Locale.ENGLISH);
+    private final boolean finalIncrement;
+    private final Set<String> sessionPersonalRecords = new HashSet<>();
 
     private final ComboBox<Category> category = new ComboBox<>(FXCollections.observableArrayList(Category.values()));
     private final ComboBox<Scope> scope = new ComboBox<>(FXCollections.observableArrayList(Scope.values()));
@@ -97,11 +103,20 @@ public final class D5Application extends Application {
     private String statusKey = "ready";
     private String feedbackKey;
 
+    public D5Application() {
+        this(false);
+    }
+
+    D5Application(boolean finalIncrement) {
+        this.finalIncrement = finalIncrement;
+    }
+
     @Override
     public void start(Stage window) {
         stage = window;
+        String filename = finalIncrement ? "d6-records.csv" : "d5-records.csv";
         String store = System.getProperty("footprint.lens.store",
-                Path.of(System.getProperty("user.home"), ".footprint-lens", "d5-records.csv").toString());
+                Path.of(System.getProperty("user.home"), ".footprint-lens", filename).toString());
         workspace = new Workspace(Path.of(store));
         try {
             workspace.load();
@@ -111,7 +126,7 @@ public final class D5Application extends Application {
         }
 
         category.setValue(Category.ELECTRICITY);
-        scope.setValue(Scope.PERSONAL);
+        scope.setValue(finalIncrement ? Scope.HOUSEHOLD : Scope.PERSONAL);
         factorChoice.setValue(FactorChoice.NONE);
         metric.setValue("CO2");
         BorderPane root = new BorderPane();
@@ -124,7 +139,7 @@ public final class D5Application extends Application {
         root.setBottom(status);
         Scene scene = new Scene(root, 1080, 790);
         scene.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
-        stage.setTitle("Footprint Lens — D5 Increment 2");
+        stage.setTitle("Footprint Lens — " + (finalIncrement ? "D6 Increment 3" : "D5 Increment 2"));
         stage.setMinWidth(780);
         stage.setMinHeight(670);
         stage.setScene(scene);
@@ -157,7 +172,7 @@ public final class D5Application extends Application {
     private HBox header() {
         Label title = label("title");
         title.getStyleClass().add("title");
-        Label subtitle = label("subtitle");
+        Label subtitle = finalIncrement ? releaseLabel("header.subtitle") : label("subtitle");
         subtitle.getStyleClass().add("subtitle");
         subtitle.setWrapText(true);
         VBox copy = new VBox(3, title, subtitle);
@@ -180,6 +195,22 @@ public final class D5Application extends Application {
         saved.textProperty().bind(translated("saved"));
         saved.setContent(buildSaved());
         tabs = new TabPane(entry, saved);
+        if (finalIncrement) {
+            D6ReviewPane reviewPane = new D6ReviewPane(stage, workspace, this::visibleActivities, locale);
+            Tab monthly = new Tab();
+            monthly.setId("d6-monthly-tab");
+            monthly.textProperty().bind(Bindings.createStringBinding(
+                    () -> D6ReviewPane.message(locale.get(), "tab"), locale));
+            monthly.setContent(reviewPane);
+            monthly.selectedProperty().addListener((obs, wasSelected, selected) -> {
+                if (selected) {
+                    reviewPane.refresh();
+                } else {
+                    reviewPane.clearOwnUse();
+                }
+            });
+            tabs.getTabs().add(monthly);
+        }
         tabs.setId("d5-tabs");
         tabs.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
         return tabs;
@@ -239,7 +270,7 @@ public final class D5Application extends Application {
         example = button("example", "d5-example");
         example.setOnAction(event -> reviewPreset(EntryPreset.electricityFixture()));
         recent = button("recent", "d5-recent");
-        recent.setOnAction(event -> workspace.recentPreset(category.getValue(), scope.getValue()).ifPresent(this::reviewPreset));
+        recent.setOnAction(event -> recentPreset().ifPresent(this::reviewPreset));
         review = button("review", "d5-review");
         review.getStyleClass().add("primary-button");
         review.setOnAction(event -> reviewDraft());
@@ -280,6 +311,9 @@ public final class D5Application extends Application {
         inspector.getStyleClass().add("content-card");
         VBox summary = card(heading("totals"), label("totals.help"),
                 measure("scope.PERSONAL", personalTotal), measure("scope.HOUSEHOLD", householdTotal), records);
+        if (finalIncrement) {
+            summary.getChildren().add(2, releaseLabel("saved.session"));
+        }
         VBox layout = new VBox(14, summary, inspector);
         layout.setPadding(new Insets(18));
         return scroll(layout);
@@ -318,7 +352,7 @@ public final class D5Application extends Application {
         }
         review.setDisable(loadFailed);
         example.setDisable(loadFailed || selected != Category.ELECTRICITY);
-        recent.setDisable(loadFailed || workspace.recentPreset(selected, scope.getValue()).isEmpty());
+        recent.setDisable(loadFailed || recentPreset().isEmpty());
     }
 
     private void reviewDraft() {
@@ -402,6 +436,9 @@ public final class D5Application extends Application {
             review.requestFocus();
             return false;
         }
+        if (finalIncrement && draft.scope() == Scope.PERSONAL) {
+            sessionPersonalRecords.add(draft.id());
+        }
         refreshRecords(draft);
         projectDraft();
         tabs.getSelectionModel().select(saved);
@@ -422,7 +459,7 @@ public final class D5Application extends Application {
     }
 
     private void refreshRecords(Activity selected) {
-        records.getItems().setAll(workspace.activities());
+        records.getItems().setAll(visibleActivities());
         if (selected != null) {
             records.getSelectionModel().select(selected);
             records.scrollTo(selected);
@@ -433,7 +470,7 @@ public final class D5Application extends Application {
     }
 
     private void refreshRecordDetails() {
-        var totals = CarbonService.totalsByMetric(workspace.activities());
+        var totals = CarbonService.totalsByMetric(visibleActivities());
         personalTotal.setText(totalsText(totals.get(Scope.PERSONAL)));
         householdTotal.setText(totalsText(totals.get(Scope.HOUSEHOLD)));
         Activity current = records.getSelectionModel().getSelectedItem();
@@ -469,6 +506,24 @@ public final class D5Application extends Application {
     private String recordTitle(Activity activity) {
         return message("category." + activity.category().name()) + " · " + plain(activity.quantity()) + " "
                 + activity.category().unit() + " · " + message("scope." + activity.scope().name());
+    }
+
+    private List<Activity> visibleActivities() {
+        if (!finalIncrement) {
+            return workspace.activities();
+        }
+        return workspace.activities().stream()
+                .filter(activity -> activity.scope() == Scope.HOUSEHOLD || sessionPersonalRecords.contains(activity.id()))
+                .toList();
+    }
+
+    private Optional<EntryPreset> recentPreset() {
+        if (!finalIncrement || scope.getValue() == Scope.HOUSEHOLD) {
+            return workspace.recentPreset(category.getValue(), scope.getValue());
+        }
+        return visibleActivities().reversed().stream()
+                .filter(activity -> activity.scope() == Scope.PERSONAL && activity.category() == category.getValue())
+                .findFirst().map(activity -> new EntryPreset(activity.category(), activity.quantity()));
     }
 
     private String totalsText(Map<String, BigDecimal> totals) {
@@ -576,6 +631,14 @@ public final class D5Application extends Application {
         Label label = new Label();
         label.textProperty().bind(translated(key));
         label.setWrapText(true);
+        return label;
+    }
+
+    private Label releaseLabel(String key) {
+        Label label = new Label();
+        label.setWrapText(true);
+        label.textProperty().bind(Bindings.createStringBinding(
+                () -> D6ReviewPane.message(locale.get(), key), locale));
         return label;
     }
 
