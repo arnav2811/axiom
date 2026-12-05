@@ -1,0 +1,14 @@
+5 December 2026. SCRIPTED ENGINEERING CHECK. No participant attended.
+Linux x86_64, OpenJDK 21, local Xvfb display. Frozen D6 tested source c26ed47.
+Command: bash docs/D7/lab/verify.sh <frozen D6 ZIP>
+Frozen archive SHA-256: 1196588211f91897d668385af59c8c22050f565b368de58e9bc077e719529c21
+PASS T1 readiness — saved 120 household kWh and 98.40 kg CO2e using the example factor
+PASS T2 readiness — saved inspector exposes source, rate, geography and illustrative status
+PASS T3 readiness — stored 12 passenger-km with protected-choice guidance and no numeric factor
+PASS T4 readiness — repair retains a descriptive unit with unavailable emissions
+PASS T5 readiness — the recorded month's sole household electricity result remains 98.40 kg CO2e
+PASS recovery readiness — exact T1 fixture available after a documented reset
+PASS T6 readiness — preset and Save are two scripted activations; both language changes preserve the separate draft
+PASS T7 readiness — separate supplied-factor preview, INR 1344 to 1680 with emissions unchanged, cancel preserves bytes
+No IPv4 or IPv6 connect/sendto/sendmsg address was observed in the traced run.
+This run proves route and fixture availability. Confirm actual lab conditions and collect participant evidence separately.
