@@ -1,0 +1,42 @@
+5 December 2026, Linux x86_64 with Xvfb, JDK 21
+Source revision: c26ed478d8697be0048e1c9db605fa506492f016
+Command: FOOTPRINT_LENS_UI_PROBE=in.carbon.ui.D6Scenarios bash New/application/scripts/verify-d4-ui.sh <output directory> -o
+[INFO] Scanning for projects...
+[INFO]
+[INFO] ----------------------< in.carbon:footprint-lens >----------------------
+[INFO] Building Footprint Lens 1.0.0-review
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ footprint-lens ---
+[INFO] argLine set to -javaagent:/tmp/d3-maven/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/workspace/axiom/New/application/target/jacoco.exec
+[INFO]
+[INFO] --- resources:3.4.0:resources (default-resources) @ footprint-lens ---
+[INFO] Copying 6 resources from src/main/resources to target/classes
+[INFO]
+[INFO] --- compiler:3.13.0:compile (default-compile) @ footprint-lens ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ footprint-lens ---
+[INFO] skip non existing resourceDirectory /workspace/axiom/New/application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ footprint-lens ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- dependency:3.7.0:build-classpath (default-cli) @ footprint-lens ---
+[INFO] Wrote classpath file '/tmp/tmp.omhpYygb8Z/classpath'.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.818 s
+[INFO] Finished at: 2026-12-05T08:25:18+05:30
+[INFO] ------------------------------------------------------------------------
+Dec 05, 2026 8:25:18 AM com.sun.javafx.application.PlatformImpl startup
+WARNING: Unsupported JavaFX configuration: classes were loaded from 'unnamed module @61e4705b'
+PASS CR-05 — March boundary, household scope, distinct CO2 and CO2e with true zero, unavailable water and empty/invalid months
+PASS CR-06 — 168 to 147 kWh using the same factor and tariff, difference 15.04 kg CO2 and INR 168; invalid, protected and factorless cases guarded
+PASS CR-07 — explicit 40 kWh alongside unchanged communal 168 kWh, revoke, record change and tab exit
+PASS US-08 / AT08 — three choices available, Defer recorded for this session, no second prompt, protection overrides
+PASS CR-08 — Escape cancels without a file, source filename refused, four March household rows exported with units and provenance
+PASS release journey — Hindi review at 780 by 670 retained month, then inherited preview/save produced a session personal record
+PASS CR-07 — old personal history stayed hidden, a new personal entry was visible during its own session, and restart hid it without deleting it

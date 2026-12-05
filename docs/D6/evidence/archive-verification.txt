@@ -1,0 +1,17 @@
+5 December 2026, Linux x86_64, OpenJDK 21.0.13, Xvfb display
+Source revision: c26ed478d8697be0048e1c9db605fa506492f016
+1196588211f91897d668385af59c8c22050f565b368de58e9bc077e719529c21  Footprint_Lens_D6.zip
+PASS: archive integrity, 12 JavaFX module JARs across four target platforms, bundled user guide.
+PASS: sh Run-D6.sh --demo opened from the extracted ZIP without creating the normal store.
+     0x200003 "Footprint Lens — D6 Increment 3 (synthetic demo)": ("in.carbon.ui.D6Application" "in.carbon.ui.D6Application")  1080x790+180+78  +180+78
+PASS: full D6 scenario suite repeated against the packaged application JAR.
+PASS CR-05 — March boundary, household scope, distinct CO2 and CO2e with true zero, unavailable water and empty/invalid months
+PASS CR-06 — 168 to 147 kWh using the same factor and tariff, difference 15.04 kg CO2 and INR 168; invalid, protected and factorless cases guarded
+PASS CR-07 — explicit 40 kWh alongside unchanged communal 168 kWh, revoke, record change and tab exit
+PASS US-08 / AT08 — three choices available, Defer recorded for this session, no second prompt, protection overrides
+PASS CR-08 — Escape cancels without a file, source filename refused, four March household rows exported with units and provenance
+PASS release journey — Hindi review at 780 by 670 retained month, then inherited preview/save produced a session personal record
+PASS CR-07 — old personal history stayed hidden, a new personal entry was visible during its own session, and restart hid it without deleting it
+No IPv4 or IPv6 connect syscall was observed during the demo or full scenario/export run.
+The Windows and macOS launchers are bundled. This run exercised Linux only.
+PASS: the ordinary sh Run-D6.sh launcher opened without demo data or an initial record-store write.
