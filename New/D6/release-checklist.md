@@ -1,5 +1,7 @@
 # D6 release checklist
 
+> Historical generated draft. The [current D6 report](../../docs/D6/d6-report.md) carries the verified scope, evidence and sprint status. Earlier approval or outcome examples are draft material.
+
 | Release gate | Evidence location | Status |
 |---|---|---|
 | Source and build descriptor | `../application/pom.xml` | Present; clean Maven run pending |

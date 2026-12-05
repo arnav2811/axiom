@@ -1,5 +1,7 @@
 # D6 Council Review — Keshav Singhal (Engineering & Testing Perspective)
 
+> Historical generated draft. The [current D6 report](../d6-report.md) carries the verified scope, evidence and sprint status. Earlier approval or outcome examples are draft material.
+
 > **⚠ FICTIONAL RECONSTRUCTION:** This review is a simulated two-perspective quality review for assessment portfolio completeness.
 
 **Reviewer:** Keshav Singhal

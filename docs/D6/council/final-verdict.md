@@ -1,5 +1,7 @@
 # D6 Council Final Verdict
 
+> Historical generated draft. The [current D6 report](../d6-report.md) carries the verified scope, evidence and sprint status. Earlier approval or outcome examples are draft material.
+
 > **⚠ FICTIONAL RECONSTRUCTION:** This verdict is a simulated quality assessment for portfolio completeness.
 
 ---

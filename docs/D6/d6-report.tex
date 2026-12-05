@@ -1,0 +1,200 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=1.9cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,tabularx,booktabs,array}
+\usepackage[table]{xcolor}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning}
+\pgfplotsset{compat=1.17}
+\usepackage{fancyhdr}
+\definecolor{Ink}{HTML}{172E3B}
+\definecolor{Teal}{HTML}{0E6252}
+\definecolor{Mist}{HTML}{EDF5F1}
+\definecolor{Quiet}{HTML}{425866}
+\usepackage[colorlinks=true,linkcolor=Ink,urlcolor=Teal,citecolor=Teal]{hyperref}
+\hypersetup{pdftitle={Footprint Lens — COMP2300 D6 Increment 3},pdfauthor={Arnav Mishra and Keshav Singhal}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.49em}
+\setlength{\headheight}{16pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\color{Ink}Footprint Lens}
+\fancyhead[R]{\sffamily\color{Quiet}COMP2300 / D6}
+\fancyfoot[R]{\sffamily\color{Teal}\thepage}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\repo}{https://git.soton.ac.uk/am31g25/comp2300carbon}
+\newcommand{\dlink}[2]{\href{\repo/-/blob/main/#1}{#2}}
+\newcommand{\band}[1]{\par\medskip\noindent{\color{Teal}\sffamily\bfseries #1}\par}
+\newcommand{\evidimage}[2]{\IfFileExists{docs/D6/evidence/#1}{\includegraphics[width=#2,keepaspectratio]{docs/D6/evidence/#1}}{\includegraphics[width=#2,keepaspectratio]{evidence/#1}}}
+\newcommand{\testedrevision}{c26ed47}
+\newcommand{\corecoverage}{423 of 471 core lines (89.8\%) and 285 of 361 core branches (78.9\%)}
+\begin{document}
+
+% Page 1 — cover and evidence cutoff.
+\begin{titlepage}
+\hypersetup{pageanchor=false}
+\thispagestyle{empty}
+{\sffamily\bfseries\color{Teal} UNIVERSITY OF SOUTHAMPTON DELHI\par}
+\vspace{2.1cm}
+{\fontsize{44}{49}\selectfont\sffamily\bfseries\color{Ink} Footprint Lens\par}
+\vspace{.7cm}
+{\LARGE\sffamily\color{Teal} Deliverable 6 \enspace / \enspace Increment 3\par}
+\vspace{.45cm}
+{\Large\sffamily\color{Quiet} Household review, voluntary own-use display and local audit\par}
+\vspace{1cm}
+{\color{Teal}\rule{\linewidth}{1.1pt}\par}
+\vspace{.8cm}
+\begin{tabularx}{\linewidth}{@{}P{4cm}Y@{}}
+\textbf{Module} & COMP2300 — Software Design and Development Project\\
+\textbf{Authors} & Arnav Mishra (\href{mailto:am31g25@soton.ac.uk}{am31g25@soton.ac.uk})\\
+ & Keshav Singhal (\href{mailto:ks3e25@soton.ac.uk}{ks3e25@soton.ac.uk})\\
+\textbf{Version and date} & 1.0, 5 December 2026\\
+\textbf{Assessment repository} & \url{https://git.soton.ac.uk/am31g25/comp2300carbon}\\
+\textbf{Application archive} & \texttt{Footprint\_Lens\_D6.zip}\\
+\textbf{Disclosure} & \texttt{genai.txt}, supplied separately\\
+\end{tabularx}
+\vfill
+\textbf{Evidence cutoff.} The release candidate was verified on 5 December 2026 using synthetic data. Sprint 3 is forecast for 8–19 March 2027. Dated in-sprint progress, actual hours and teammate acceptance remain to be recorded.
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+% Page 2 — architecture, consent and design rationale.
+\section{Final increment and design decisions}
+D4 established reliable recording and local persistence. D5 added independent cost, factor and volume projections, offline repeat and bilingual draft entry \cite{d5}. D6 delivers the planned monthly review, bounded what-if, voluntary own-use display, scoped CSV and optional coaching \cite{d2,d3}. The release launcher reuses D5 entry and composes the new review with Keshav's D3 constructor-wiring and localisation decisions. The core remains independent of JavaFX.
+
+\begin{center}
+\begin{tikzpicture}[node distance=8mm and 9mm,
+box/.style={draw=Teal,rounded corners=2pt,fill=Mist,align=center,text width=39mm,minimum height=11mm},
+uses/.style={-{Stealth[length=2.3mm]},dashed,draw=Teal,semithick}]
+\node[box] (ui) {D6 launcher\\D5 entry and review};
+\node[box,right=of ui] (state) {\texttt{Workspace}};
+\node[box,right=of state] (port) {\guillemotleft interface\guillemotright\\\texttt{RecordStore}};
+\node[box,below=of ui] (consent) {\texttt{OwnDataView}\\session only};
+\node[box,below=of state] (domain) {\texttt{CarbonService}\\\texttt{AuditExport}};
+\node[box,below=of port] (csv) {\texttt{LocalStore}\\CSV v1 / v2};
+\draw[uses] (ui)--(state);
+\draw[uses] (ui)--(consent);
+\draw[uses] (ui)--(domain);
+\draw[uses] (state)--(port);
+\draw[-{Triangle[open,length=2.8mm]},dashed,draw=Teal,semithick] (csv)--(port);
+\end{tikzpicture}
+\end{center}
+Figure 1. The release view supplies visible records to analysis and export. Review operations share the read model. Only confirmed activity entry writes the live store.
+
+\begin{tabularx}{\linewidth}{@{}P{3.4cm}YY@{}}\toprule
+\textbf{Decision} & \textbf{Reason and trade-off} & \textbf{Proof}\\\midrule
+Exact monthly projection & Aggregate before display rounding. Separate scope, category and metric and show unavailable counts. Avoid a cached total that can drift from the records. & Calendar boundaries, zero, missing and mixed metrics.\\
+Bounded comparison & Reuse the saved factor and tariff on both sides. The alternative remains a read-only scenario. & Both kinds of limit, protection and the submitted numeric fixture.\\
+Session own-use & Historical Personal rows carry no owner identity. Use a directly measured quantity for the selected communal utility and clear it when consent ends. & Grant, revoke, scope, switch and restart checks.\\
+Scoped new-file export & One month and scope. Write the visible saved evidence to a new filename and exclude notes, IDs and temporary own use. & Cancel, existing-file refusal, source bytes and exported fields.\\\bottomrule
+\end{tabularx}
+
+\band{Scope decision}
+Retain the inherited Must paths and privacy guards before optional coaching. Comparison and consent never allocate the remainder of a shared bill. See the \dlink{docs/D6/architecture.md}{design record} and \dlink{docs/D6/2026-12-05-review.md}{council findings}. Formal marker comments were unavailable for this revision.
+
+% Page 3 — release workflow and design evidence.
+\clearpage
+\section{Working release}
+The ordinary launcher uses a separate D6 store. The \verb|--demo| launcher
+copies six fictional records to a disposable store. Open Monthly review for
+March 2027 and select the 168 kWh household electricity record. The review
+shows shared categories, separate metrics and an unavailable count. Earlier
+Personal rows remain in the underlying CSV and are outside the D6 visible set.
+
+\begin{center}
+\evidimage{02-what-if.png}{.87\linewidth}\\[.2em]
+\parbox{.90\linewidth}{Figure 2. What-if demonstration. Both sides use the same saved 0.716 kg CO$_2$/kWh and INR 8/kWh. The stored record remains unchanged.}
+\end{center}
+
+\band{Comparisons and consent}
+Reducing the scenario quantity from 168 to 147 kWh estimates a difference of 21 kWh, 15.04 kg CO$_2$ and INR 168. The saved estimate and variable cost remain 120.29 kg CO$_2$ and INR 1,344. An independently measured 40 kWh can be shown only for the selected shared utility after grant. Hide, change selection, leave the tab or restart to clear it. The communal 168 kWh stays visible. This control governs the app's display and depends on local file access controls.
+
+\band{Local export and optional decisions}
+The export dialog identifies one month, scope and record count before creating a new CSV. Blank emissions fields indicate unavailable values. Provenance and units accompany numeric estimates. Choose, Defer and Not feasible are separate proposed outcomes for the session and do not change saved estimates. See the \dlink{docs/D6/evidence/03-own-use.png}{own-use capture} and \dlink{docs/D6/evidence/04-export-preview.png}{export preview}.
+
+% Page 4 — test trace, objective assertions and run scope.
+\clearpage
+\section{Automated acceptance and regression}
+\textbf{Verified source.} \texttt{\testedrevision}. Clean Java 21 verification passed 73 JUnit tests, including 24 new D6 cases, and 10 core smoke checks. JaCoCo measured \corecoverage\ for the JUnit suite. Display-backed checks separately exercised D4, D5 and D6.
+\begin{verbatim}
+Tests run: 73, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+Footprint Lens core smoke: PASS (10 checks)
+\end{verbatim}
+
+\begin{tabularx}{\linewidth}{@{}P{2.8cm}YY@{}}\toprule
+\textbf{Acceptance} & \textbf{Test design} & \textbf{Observed result}\\\midrule
+CR-05 / US08 & Calendar edges, leap day, different scopes, zero and missing estimate. & March groups 188 kWh and 120 L. CO$_2$ and zero CO$_2$e stay separate and water emissions are unavailable.\\
+CR-06 / US06 & Lower, equal, higher and invalid quantities. Exact saved factor/tariff and protected or factorless guards. & 168 to 147 kWh yields 120.29 and 105.25 kg CO$_2$. Difference 15.04 kg and INR 168. The baseline file is unchanged.\\
+CR-07 / US07 & Grant only from direct input, valid boundaries, revoke, selection change, tab exit and reopen. & 40 kWh own use appears beside 168 kWh communal. Earlier personal rows stay out of the shared view and neither amount is rewritten.\\
+CR-08 / US09 & Explicit month/scope, escaped UTF-8, forbidden destination, cancel and create. & Four saved household rows were exported. The source CSV did not change and private notes and IDs were absent.\\
+US-08 / AT08 & Three distinct outcomes, protected guard, one candidate, restart. & All outcomes tested in core. The desktop deferred one candidate and cleared it on reopen.\\\bottomrule
+\end{tabularx}
+
+\band{Release checks and limits}
+The \dlink{docs/D6/evidence/archive-verification.txt}{extracted archive} opened in ordinary and demo modes and passed the full D6 scenario against the packaged JAR. Linux tracing observed no IPv4 or IPv6 connect calls during that run. Windows and macOS launchers are bundled. Those platforms, screen readers and participants were outside the executed checks. See \dlink{docs/D6/evidence/build-verification.txt}{build results}, \dlink{docs/D6/evidence/desktop-scenarios.txt}{D6 desktop scenarios}, \dlink{docs/D6/evidence/d4-regression.txt}{D4 regression} and \dlink{docs/D6/evidence/d5-regression.txt}{D5 regression}.
+
+% Page 5 — honest dated progress, task summary and gates.
+\clearpage
+\section{Sprint 3 progress and release gates}
+The D5 handover forecasts \textbf{23 points and 54 person-hours} over 8–19 March 2027 \cite{d5}. Six net hours remain for carry-over or scope defects. On 5 December the candidate was checked against the technical gates. All 23 points remained for teammate acceptance ahead of the sprint. Actual sprint-day observations and actual member hours were unreported.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.88\linewidth,height=5.3cm,xmin=0,xmax=10,ymin=0,ymax=25,
+xlabel={Working day},ylabel={Remaining points},xtick={0,1,...,10},ytick={0,6,11.5,17,23},
+grid=major,grid style={gray!25},legend pos=north east]
+\addplot[Teal,very thick,domain=0:10,samples=2]{23-2.3*x};
+\addlegendentry{Sprint 3 forecast}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Figure 3. The forecast uses 11.5 points as the day-5 checkpoint. Actual values enter the chart at observed check-ins.
+
+\begin{tabularx}{\linewidth}{@{}P{2.3cm}YP{2.55cm}P{3.2cm}@{}}\toprule
+\textbf{Planned owner} & \textbf{Task} & \textbf{Plan, pt/h} & \textbf{Actual hours}\\\midrule
+Arnav & CR-05 review & 3 / 8 & Awaiting log\\
+Arnav & US-08 optional coaching & 2 / 6 & Awaiting log\\
+Arnav & Release, guide and fixture & 5 / 12 & Awaiting log\\
+Keshav & CR-06 what-if & 5 / 10 & Awaiting log\\
+Keshav & CR-07 own data & 5 / 10 & Awaiting log\\
+Keshav & CR-08 local audit & 3 / 8 & Awaiting log\\\midrule
+Total & Arnav 26 h, Keshav 28 h forecast & 23 / 54 & Unreported\\\bottomrule
+\end{tabularx}
+
+\band{Completion gate}
+Each issue needs the objective check, applicable regression, updated guidance and dated teammate approval. Resolve blocking defects before closing the issue and burning its points. Record any change and reason at the next actual check-in. If capacity drops, defer optional coaching before changing a privacy guard or inherited Must criterion. The \dlink{docs/D6/sprint-3-review.md}{dated task summary} records the pre-sprint checkpoint. The synthetic demo supports a later D7 dry run. D7 participant evidence belongs to the evaluation.
+
+% Page 6 — user-centred guide with real controls.
+\clearpage
+\section{User guide}
+\band{Open the app}
+Extract \texttt{Footprint\_Lens\_D6.zip} on a Java 21 desktop. Use \texttt{Run-D6.cmd} on Windows or \texttt{sh Run-D6.sh} on Linux and macOS. Add \verb|--demo| for a temporary copy of fictional records. In Monthly review, enter \texttt{2027-03} and keep Household selected.
+
+\band{Record and check an activity}
+Choose Log activity, a category, quantity and scope. Enter the amount in the shown unit. Mark protected choices when relevant. For electricity, a rate gives variable cost and an appropriate factor gives estimated emissions. Review activity and inspect the assumptions. Select Save or Back to draft. Repeat last entry opens a new review with the last compatible quantity. The language button switches English and Plain Hindi while retaining the draft.
+
+\band{Review a month or compare an alternative}
+Enter a month as \texttt{YYYY-MM} in Monthly review. Household records stay communal. My entries this session is limited to records you added during this run. Category totals show estimates by metric and count unavailable rows. Select a record, enter an Alternative quantity and choose Compare quantities, or move the slider. A protected record or one with no applicable factor cannot be compared. Any optional suggestion can be chosen, deferred or marked not feasible.
+
+\band{Show your measured quantity}
+Select a household electricity or water record. Enter your own measured quantity in the same unit and choose Show my own use. Choose Hide my own use to clear it. Changing records, leaving the review or restarting also clears it. The household amount stays unchanged.
+
+\band{Export or cancel}
+Check your review month and scope. Choose Review CSV export and verify the record count. Use Browse or type a new full CSV path, then choose Save. Cancel or Esc closes the preview without an export. Private notes and the temporary own-use value stay outside the export. Treat files already saved as separate copies.
+
+\band{Keyboard and recovery}
+Use Tab or Shift+Tab to reach controls, arrows in lists and the slider, or Space to activate a focused button. The default file is \texttt{\detokenize{~/.footprint-lens/d6-records.csv}}. If the file fails to load or save, preserve it and check file access. The \dlink{docs/D6/user-guide.md}{bundled guide} explains how to try a copy of existing data with the store option.
+
+% Page 7 — references and assessment repository sources.
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{d2} COMP2300 project team. 2026. \emph{Footprint Lens D2 conceptual design submission}. University of Southampton Delhi. \dlink{Submitted\%20D2/COMP2300\_D2\_Report.pdf}{Submitted D2}.
+\bibitem{d3} Arnav Mishra and Keshav Singhal. 2026. \emph{Footprint Lens: From Concept to Development Plan}. University of Southampton Delhi. \dlink{Submitted\%20D3/COMP2300\_D3.pdf}{Submitted D3}.
+\bibitem{d5} Arnav Mishra and Keshav Singhal. 2026. \emph{Footprint Lens: Deliverable 5, Increment 2}. University of Southampton Delhi. \dlink{docs/D5/COMP2300\_D5.pdf}{D5 report}.
+\bibitem{guide} University of Southampton. 2026. \emph{COMP2300 Project Guide}, 12 October 2026. \dlink{COMP2300\_PG\_Updated\_12\_10\_26.pdf}{Project Guide}.
+\end{thebibliography}
+\end{document}

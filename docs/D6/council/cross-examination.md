@@ -1,5 +1,7 @@
 # D6 Council Cross-Examination
 
+> Historical generated draft. The [current D6 report](../d6-report.md) carries the verified scope, evidence and sprint status. Earlier approval or outcome examples are draft material.
+
 > **⚠ FICTIONAL RECONSTRUCTION:** This cross-examination is a simulated review dialogue for assessment portfolio completeness.
 
 ---

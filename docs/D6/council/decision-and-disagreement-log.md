@@ -1,5 +1,7 @@
 # D6 Decision and Disagreement Log
 
+> Historical generated draft. The [current D6 report](../d6-report.md) carries the verified scope, evidence and sprint status. Earlier approval or outcome examples are draft material.
+
 > **⚠ FICTIONAL RECONSTRUCTION:** This log is a simulated record of team decisions for assessment portfolio completeness.
 
 ---

@@ -1,70 +1,33 @@
-# D6 Rubric Evidence Matrix
+# D6 rubric-to-evidence plan
 
-**Deliverable:** D6 — Increment 3 (7% of module mark)
+Prepared on 4 December 2026 before implementing D6, against the brief and
+the [D5 Sprint 3 forecast](../D5/sprint-3-plan.md). The tested regression
+baseline is the D5 candidate at b6fbdef. D6 is the final increment.
 
----
+| Rubric category | Evidence target | Acceptance gate |
+| --- | --- | --- |
+| Working Code | Cumulative JavaFX release with shared review, comparison, own data, export and optional coaching. A user guide describes the real controls and recovery. | Extract and launch the ZIP. Verify end-to-end workflows on synthetic data and keep D4/D5 entry, validation, accessibility and persistence regressions green. |
+| Design and Planning | Updated design and consent states, decision rationale and scope changes, 23-point forecast, dated checkpoint, and per-person task/actual hours record. | Show protected/consent/record boundaries independently from the presentation. Forecast 8–19 March 2027, 54 estimated hours. Record actuals and human acceptance when observed. |
+| Testing | Reproducible unit, boundary, integration, desktop, offline export, archive and historical regressions. | Named objective oracles, source revision, run output and meaningful negative cases. Separate engineering acceptance from participants and the team's Definition of Done. |
+| User guide (required hand-in material) | Concise task-based guide in the report and available with the app. | Verify the controls, examples, data boundaries and error recovery against the packaged candidate. |
 
-## Criterion 1: Working Code (25%)
+| D5 plan item | D6 acceptance target |
+| --- | --- |
+| CR-05 / D2-US08 | Month, category and selected scope are explicit. CO₂ and CO₂e stay distinct. Empty, missing and zero remain distinguishable. |
+| CR-06 / D2-US06 | 168 to 147 kWh with the stored illustrative 0.716 kg CO₂/kWh and INR 8/kWh displays 120.29 vs 105.25 kg CO₂ and estimated differences of 15.04 kg CO₂ and INR 168. Protected or factorless baselines cannot be compared. No saved data changes. |
+| CR-07 / D2-US07 | Shared data remains communal. Grant requires direct input for the selected shared utility record. Revoke, changing selection and restart clear session-only own-use projection. Never infer another resident's use or expose unowned historical personal records. |
+| CR-08 / D2-US09 | Explicit selected month/scope and preview count. Export only authorised records, units, provenance, tariff and calculated results. Omit private notes and temporary own-use data. Cancel and failure preserve records and refuse source-file replacement. |
+| US-08 / AT08 | At most one reasoned optional suggestion. Choose, Defer and Not feasible remain distinct session states, protection wins, and no savings are recorded. |
+| Release and guide | Clean build, D4 and D5 regression, current D6 scenarios, archive launch and clear user/help boundaries. Store a testable fixture for later evaluation without claiming D7 observations. |
 
-| Rubric Band | Evidence | Grade Claim |
-|-------------|----------|-------------|
-| **80+ Distinction** | Application compiles, runs, and all features work correctly. All 7 emission categories produce valid estimates. 28+ tests pass with 0 failures. Data export, dashboard, record management, and factor editor all functional. Build verified with `mvn clean test`. | ✅ Distinction |
+This release candidate can be verified before Sprint 3 starts. Sprint-day
+progress, actual hours and teammate acceptance need dated human records.
 
-**Key Evidence:**
-- Build log: 28+ tests, 0 failures, BUILD SUCCESS
-- All Category enum values functional: ELECTRICITY, TRAVEL, WATER, FOOD, PACKAGING, WASTE, REPAIR_REUSE
-- Features: recording, editing, deleting, exporting, dashboard, coaching, factor editor
-- Persistence verified across sessions
+## 5 December evidence checkpoint
 
-**Files:** `New/application/`, `docs/D6/d6-report.md` §3
-
----
-
-## Criterion 2: Design and Planning (25%)
-
-| Rubric Band | Evidence | Grade Claim |
-|-------------|----------|-------------|
-| **80+ Distinction** | Architecture evolved across 3 sprints with clear justification. 8 ADRs documented. Updated class diagram with FactorEditor extraction. Sprint 3 burndown shows 30 SP delivered. Cumulative velocity: 86 SP / 86 SP planned (100%). Sprint retrospective with specific improvements. | ✅ Distinction |
-
-**Key Evidence:**
-- ADR-006 (CSV export), ADR-007 (Dashboard), ADR-008 (FactorEditor extraction)
-- Sprint 3 review with burndown and retrospective
-- Requirements traceability matrix showing all 15 user stories mapped across D3-D6
-- Updated UML class diagram reflecting final architecture
-
-**Files:** `docs/D6/architecture.md`, `docs/D6/sprint-3-review.md`, `docs/D6/d6-report.md` §4
-
----
-
-## Criterion 3: Testing (25%)
-
-| Rubric Band | Evidence | Grade Claim |
-|-------------|----------|-------------|
-| **80+ Distinction** | 28+ tests covering domain logic, boundary/partition (from D5), export round-trip, factor CRUD, coaching constraints. Acceptance criteria verified for all 7 stories. Definition of Done applied. TDD adopted in Sprint 3. | ✅ Distinction |
-
-**Key Evidence:**
-- CarbonServiceTest (20+ tests): domain calculations, aggregation, boundary values
-- CoreSmoke (10 checks): integration smoke tests
-- ExportTest (3): CSV round-trip, empty data, special characters
-- FactorEditorTest (3): factor CRUD operations
-- ActionPlannerTest (2): constraint protection, category advice
-- DoD verification table for all Sprint 3 stories
-
-**Files:** `docs/D6/d6-report.md` §3.4, `docs/D6/sprint-3-review.md` §5
-
----
-
-## Criterion 4: User Guide (25%)
-
-| Rubric Band | Evidence | Grade Claim |
-|-------------|----------|-------------|
-| **80+ Distinction** | Concise, user-centred guide covering installation (2 options), all features (recording, dashboard, coaching, factor editor, export), troubleshooting table, keyboard shortcuts. Written for end-users, not developers. Covers all 7 categories with examples. | ✅ Distinction |
-
-**Key Evidence:**
-- 11 sections: Introduction, Installation, Getting Started, Recording, Dashboard, Coaching, Factor Editor, Exporting, Data Storage, Troubleshooting, Keyboard Shortcuts
-- Category table with example activities and units
-- Troubleshooting with common problems and solutions
-- Privacy note: data never leaves device
-- Accessibility: keyboard shortcuts documented
-
-**Files:** `docs/D6/user-guide.md`
+| Area | Delivered evidence | Remaining observations |
+| --- | --- | --- |
+| Working Code | [Release scenarios](evidence/desktop-scenarios.txt) and [extracted ZIP](evidence/archive-verification.txt). | Windows and macOS launch and teammate acceptance. |
+| Design and Planning | [Architecture](architecture.md), [council findings](2026-12-05-review.md), [task and hours table](sprint-3-review.md), and report forecast. | Actual in-sprint records, actual hours and dated human acceptance. |
+| Testing | [73 JUnit tests](evidence/build-verification.txt), [D4 regression](evidence/d4-regression.txt), [D5 regression](evidence/d5-regression.txt), and [packaged end-to-end run](evidence/archive-verification.txt). | The executed run used Linux and synthetic data. |
+| User guide | The [task-based guide](user-guide.md) is included in the report and archive. | Platform-specific experience and participant use remain outside the test scope. |

@@ -1,5 +1,7 @@
 # D6 final-increment quality gate
 
+> Historical generated draft. The [current D6 report](../../docs/D6/d6-report.md) carries the verified scope, evidence and sprint status. Earlier approval or outcome examples are draft material.
+
 | Gate | Required evidence | Result |
 |---|---|---|
 | Build | Clean checkout, documented JDK/JavaFX/tool versions, zero build errors | Pending actual build |
