@@ -13,3 +13,7 @@ Antigravity (Claude-based, exact model version unavailable) assisted with
 an earlier D6 draft. Earlier sample approvals and meeting material are
 outside the submission evidence. Actual sprint hours, dated observations
 and teammate acceptance require contributor records.
+
+A 5 December follow-up used Codex to improve the report traceability and
+reproduce engineering checks on the original frozen ZIP. Teammate, native
+laptop and sprint evidence retain their separately observed status.

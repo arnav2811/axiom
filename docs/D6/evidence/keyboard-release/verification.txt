@@ -1,0 +1,40 @@
+Archive SHA-256: 1196588211f91897d668385af59c8c22050f565b368de58e9bc077e719529c21
+System: Linux x86_64, Xvfb :116
+Run: 2026-12-05 13:57:15 IST
+openjdk version "21.0.13" 2026-10-20
+OpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)
+Initial window: 1080×790
+Tab focus: d5-language -> d5-tabs
+Tab focus: d5-tabs -> d6-month
+PASS CR-05 — Tab and Right opened Monthly review; keyboard entered March 2027; four household records and category totals
+Tab focus: d6-month -> d6-scope -> d6-totals -> d6-records -> d6-alternative
+Shift+Tab focus: d6-alternative -> d6-records
+Tab focus: d6-records -> d6-alternative
+Tab focus: d6-alternative -> d6-compare
+PASS CR-06 — Shift+Tab returned to records; Down/Up checked the protected guard; Space compared 168 to 147 kWh with 15.04 kg CO₂ / INR 168.00 difference
+Tab focus: d6-compare -> d6-alternative-slider -> d6-own-input
+Tab focus: d6-own-input -> d6-grant
+Tab focus: d6-grant -> d6-revoke
+PASS CR-07 — Tab and Space granted 40 kWh beside unchanged communal 168 kWh, then revoked and cleared the own-use input
+Tab focus: d6-choose -> d6-defer -> d6-not-feasible -> d6-export
+PASS CR-08 — Space opened preview for four March household records; Escape closed it and created no CSV
+PASS viewport — reached month, review and action controls visible at keyboard focus
+PASS filesystem — records CSV byte-identical after the entire journey
+Initial window: 780×670
+Tab focus: d5-language -> d5-tabs
+Tab focus: d5-tabs -> d6-month
+PASS CR-05 — Tab and Right opened Monthly review; keyboard entered March 2027; four household records and category totals
+Tab focus: d6-month -> d6-scope -> d6-totals -> d6-records -> d6-alternative
+Shift+Tab focus: d6-alternative -> d6-records
+Tab focus: d6-records -> d6-alternative
+Tab focus: d6-alternative -> d6-compare
+PASS CR-06 — Shift+Tab returned to records; Down/Up checked the protected guard; Space compared 168 to 147 kWh with 15.04 kg CO₂ / INR 168.00 difference
+Tab focus: d6-compare -> d6-alternative-slider -> d6-own-input
+Tab focus: d6-own-input -> d6-grant
+Tab focus: d6-grant -> d6-revoke
+PASS CR-07 — Tab and Space granted 40 kWh beside unchanged communal 168 kWh, then revoked and cleared the own-use input
+Tab focus: d6-choose -> d6-defer -> d6-not-feasible -> d6-export
+PASS CR-08 — Space opened preview for four March household records; Escape closed it and created no CSV
+PASS viewport — reached month, review and action controls visible at keyboard focus
+PASS filesystem — records CSV byte-identical after the entire journey

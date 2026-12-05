@@ -52,7 +52,7 @@
 \textbf{Module} & COMP2300 — Software Design and Development Project\\
 \textbf{Authors} & Arnav Mishra (\href{mailto:am31g25@soton.ac.uk}{am31g25@soton.ac.uk})\\
  & Keshav Singhal (\href{mailto:ks3e25@soton.ac.uk}{ks3e25@soton.ac.uk})\\
-\textbf{Version and date} & 1.0, 4 December 2026\\
+\textbf{Version and date} & 1.1, 5 December 2026\\
 \textbf{Assessment repository} & \url{https://git.soton.ac.uk/am31g25/comp2300carbon}\\
 \textbf{Application archive} & \texttt{Footprint\_Lens\_D5.zip}\\
 \textbf{Disclosure} & \texttt{genai.txt}, supplied separately\\
@@ -64,7 +64,7 @@
 
 % Page 2 — baseline, UML and design decisions.
 \section{Scope and design}
-D2 called for understandable local quantities, controllable assumptions and a low-burden journey \cite{d2}. D3 translated those needs into a versioned local store, stable identifiers and explicit acceptance scenarios \cite{d3}. D4 delivered the record, estimate, provenance, protection and restart path \cite{d4}. D5 adds the planned Sprint 2 scope and preserves the D4 path through a separate launcher and regression check.
+D2 specified contextual measures, editable assumptions and repeat entry under shared-household boundaries \cite{d2}. D3 Table 17 supplied the projection, cancellation and locale contracts, while Appendix D defined checks AT05--AT07 \cite{d3}. D5 implements the \dlink{docs/D4/sprint-2-plan.md}{D4 Sprint 2 commitments} and preserves D4's record, provenance, protection and restart path through a separate launcher and regression check \cite{d4}.
 
 \begin{center}
 \begin{tikzpicture}[node distance=8mm and 9mm,
@@ -88,20 +88,20 @@ Figure 1. D5 retains Keshav Singhal's D3 composition-root and localisation decis
 
 \begin{tabularx}{\linewidth}{@{}P{3.4cm}YY@{}}\toprule
 \textbf{Decision} & \textbf{Reason and trade-off} & \textbf{Verification}\\\midrule
-Separate projections & Cost and modelled volume have distinct assumptions and units. A composite score would imply an equivalence the data cannot support. & Tariff-only and factor-only edits plus the 15 L bucket model.\\
-Confirm immutable draft & Live writes would retain partial edits after cancellation. Draft calculation remains read-only until Save. & Confirm once, compare unchanged CSV on cancel.\\
-Keep old files readable & An optional column needs v2 only when a tariff exists. Old data preserves its original provenance and unavailable cost. & Legacy and v1/v2 reopen, including mixed rows and invalid rates.\\
-Bind stable IDs & Rebuilding the form on language change risks losing incomplete edits. Category and scope remain enum values. & Hindi/English switch with raw decimal, metadata and note intact.\\\bottomrule
+Project separately & A single contextual score would merge incompatible units. Keep modelled volume, emissions and cost separate. Missing inputs give unavailable results, while a stated zero tariff yields zero cost. & CR-01 / T7 and the 15 L water model.\\
+Save a new record & Autosave would expose partial edits to totals and make cancellation depend on rollback. A draft can be revised freely. Review shows its proposed snapshot, and Save alone appends it. & CR-02 / AT06 and T7. Cancel preserves existing records and exact CSV bytes.\\
+Reuse quantity only & A second preset store would duplicate local state. Using the latest matching category and scope avoids carrying across prior assumptions. The proposed repeat leaves the separate working draft intact. & CR-03 / AT07 and T6. Restart and two-activation review path.\\
+Keep stable identifiers & Rebuilding the form on locale change could discard incomplete input. Bind text to the locale in place and retain the enum category and scope. & CR-04 / AT07. Both directions with raw text and metadata intact.\\\bottomrule
 \end{tabularx}
 
 \band{Review response}
-D4's review emphasised transparent units and safe failure. D5 applies those rules to live projections and presets. The D5 review also caught narrow labels at minimum window size. The delivered grid reserves label width. Comparison, consent views and audit export stay in Sprint 3. Formal marker comments were unavailable at the evidence cutoff.
+D4's engineering review emphasised transparent units and safe failure. D5 keeps historical factors and supports the old CSV versions. It adds the v2 tariff column only when a tariff is present. The minimum-window check revealed narrow labels, leading to a wider label column. See the \dlink{docs/D5/architecture.md}{architecture delta}. Formal marker comments were unavailable at the evidence cutoff.
 
 % Page 3 — visible Increment 2 interaction and installation.
 \clearpage
 \section{Application and user journeys}
-\band{Inspect and revise a household estimate}
-Open the D5 ZIP with Java 21 and choose Home electricity and Household. Enter 168 kWh. Set the user factor to 0.650 kg CO$_2$/kWh with a fictional source, year, place and boundary, then set INR 8/kWh. Live output shows \textbf{109.20 kg CO$_2$} and \textbf{INR 1,344.00}. A tariff of 10 changes cost to INR 1,680.00. Changing the factor to 0.700 changes emissions to 117.60 kg CO$_2$. The form keeps both assumptions available for inspection. Review and Save persist one record, or Back to draft leaves the file intact.
+\band{Revise a household draft}
+Choose Home electricity and Household in the entry form. Enter 168 kWh, a user-supplied factor of 0.650 kg CO$_2$/kWh with fictional evidence, and INR 8/kWh. Live output shows \textbf{109.20 kg CO$_2$} and \textbf{INR 1,344.00}. A tariff of 10 changes cost to INR 1,680.00, with the estimate held at 109.20 kg. Changing the factor to 0.700 updates emissions to 117.60 kg and preserves the selected tariff. Review and Save append one record. Back to draft leaves the existing records and CSV intact. Inspect earlier records from Saved records.
 
 \begin{center}
 \evidimage{01-t7-projections.png}{.83\linewidth}\\[.2em]
@@ -109,10 +109,10 @@ Open the D5 ZIP with Java 21 and choose Home electricity and Household. Enter 16
 \end{center}
 
 \band{Repeat offline and switch language}
-With a matching previous record, select Repeat last entry, then Save. The proposal uses that category's quantity and unit with the user's current scope and protection. It leaves any separate working draft untouched. English and Plain Hindi can be switched in either direction without changing the draft. See the \dlink{docs/D5/evidence/03-hindi-draft.png}{minimum-window Hindi capture}. The displayed 15 L bucket count is a volume model. Saved-record totals keep household scope communal and separate CO$_2$ from CO$_2$e.
+With a matching previous record, select Repeat last entry, then Save. The proposal shows the previous quantity in its category-owned unit, with the current scope and protection. Switch English and Plain Hindi in either direction to continue the independent working draft. See the \dlink{docs/D5/evidence/03-hindi-draft.png}{minimum-window Hindi capture}. Each saved activity contributes to one scope. Household stays communal, with separate CO$_2$ and CO$_2$e totals and unavailable estimates excluded.
 
 \band{Run and rebuild}
-Extract the archive. Use \texttt{Run-D5.cmd} on x64 Windows or \texttt{sh Run-D5.sh} on x64 Linux or Intel/Apple Silicon macOS with Java 21. The archive includes the JavaFX modules. Run \texttt{mvn -B clean verify} inside its source directory to rebuild. The smoke launch exercised Linux. D5's default CSV is separate from D4's; to verify migration, point the D5 store property to a copy of a D4 CSV.
+Extract the archive. Use \texttt{Run-D5.cmd} on x64 Windows or \texttt{sh Run-D5.sh} on x64 Linux or Intel/Apple Silicon macOS with Java 21. The archive includes the JavaFX modules. Run \texttt{mvn -B clean verify} inside its source directory to rebuild. The smoke launch exercised Linux. To check migration in isolation, point the D5 store property to a copy of a D4 CSV.
 
 % Page 4 — run results, partitions and scenario trace.
 \clearpage
@@ -124,17 +124,18 @@ Tests run: 49, Failures: 0, Errors: 0, Skipped: 0
 Footprint Lens core smoke: PASS (10 checks)
 \end{verbatim}
 
-\begin{tabularx}{\linewidth}{@{}P{3.3cm}YY@{}}\toprule
-\textbf{Story and test} & \textbf{Boundary / partition} & \textbf{Observed result}\\\midrule
-CR-01 / T7 & Tariff absent, $-0.01$, 0, 0.01 and 8. Water at 0, 1, 15 and 120 L. & Absent is unavailable. Reject negative. Explicit zero gives zero cost. 120 L gives eight 15 L units with unavailable emissions.\\
-CR-02 / AT06, T7 & Valid independent inputs, malformed v2 tariff, v1/v2 persistence and cancel. & 168 at 0.650 and 8 gives 109.20 kg CO$_2$ and INR 1,344.00. Independent changes and byte-identical cancellation verified.\\
-CR-03 / AT07, T6 & No saved match, wrong scope/category, latest matching save after reopen. & Two deliberate activations in \repeattime\ s of automated time after setup. Prior assumptions and open draft remain separate.\\
-CR-04 / AT07 & Both locale directions, Devanagari decimal and malformed decimal at 780 $\times$ 670. & Preserved draft and metadata. Invalid entry restored focus. Tab and Shift+Tab traversed the fields.\\
-US-05/06 / AT05 & Mixed CO$_2$/CO$_2$e, missing factor, both scopes, then restart with two category units. & Household metrics stayed distinct. Personal water did not alter the household total. kWh and litres reopened.\\\bottomrule
+\begin{tabularx}{\linewidth}{@{}P{3.7cm}YY@{}}\toprule
+\textbf{D5 item / D2 parent} & \textbf{Acceptance check and partitions} & \textbf{Observed result}\\\midrule
+CR-01 / US01 & T7, tariff absent, $-0.01$, 0, 0.01 and 8. Water at 0, 1, 15 and 120 L. & Missing cost unavailable, negative rejected, explicit zero kept. 120 L gave eight modelled buckets and no numeric emissions.\\
+CR-02 / US02 & AT06 and T7, independent edits, v1/v2, invalid v2 and cancel. & 168 at 0.650 and 8 gave 109.20 kg CO$_2$ and INR 1,344.00. Confirm saved once. Cancel preserved existing CSV bytes.\\
+CR-03 / US05 & AT07 and T6, wrong category or scope, latest match after reopen. & Review and Save took two activations in \repeattime\ s of automated time. Existing assumptions and open draft stayed separate.\\
+CR-04 / US05 & AT07 and T6 locale, Devanagari decimal and malformed decimal at 780 $\times$ 670. & Both language directions preserved input and metadata. Validation restored focus. Tab and Shift+Tab traversed fields.\\
+D3 US-05 / US07 & AT05, both scopes, mixed metrics and missing factor. & CO$_2$ and CO$_2$e stayed separate. Personal water left the household total unchanged.\\
+D3 US-06 / US01, US04 & Record electricity and water consecutively and reopen. & Both quantities reopened with their category-owned units, kWh and litres.\\\bottomrule
 \end{tabularx}
 
 \band{Regression and verification limits}
-D4's keyboard journey passed again on the D5 codebase. The extracted ZIP launched successfully. Linux tracing observed no IPv4 or IPv6 connections during the complete \dlink{docs/D5/evidence/scenario-network.txt}{desktop scenario run}. The T6 timing measures automation. Participant speed, screen-reader behaviour and launchers on Windows and macOS require separate checks. See the \dlink{docs/D5/evidence/build-verification.txt}{build transcript}, \dlink{docs/D5/evidence/desktop-scenarios.txt}{D5 scenarios}, \dlink{docs/D5/evidence/d4-regression.txt}{D4 regression} and \dlink{docs/D5/evidence/archive-verification.txt}{archive transcript}.
+D4's keyboard journey passed again on the D5 codebase. On 5 December, the exact ZIP passed the core smoke and D5 scenarios from its extracted JAR on Linux. See the \dlink{docs/D5/evidence/packaged-rerun.txt}{packaged rerun}. Linux tracing observed no IPv4 or IPv6 connections during the complete \dlink{docs/D5/evidence/scenario-network.txt}{desktop scenario run}. The T6 timing measures automation. Participant speed, screen-reader behaviour and launchers on Windows and macOS require separate checks. See the \dlink{docs/D5/evidence/build-verification.txt}{build transcript}, \dlink{docs/D5/evidence/desktop-scenarios.txt}{D5 scenarios}, \dlink{docs/D5/evidence/d4-regression.txt}{D4 regression} and \dlink{docs/D5/evidence/archive-verification.txt}{archive transcript}.
 
 % Page 5 — progress, carefully qualified forecasts and hours.
 \clearpage
@@ -166,7 +167,7 @@ Total & Arnav 26 h / Keshav 30 h forecast & 22 / 56 & Unreported\\\bottomrule
 \end{tabularx}
 
 \band{Definition of Done and change control}
-A story enters Done after peer review, linked acceptance and regression results, updated documentation, applicable keyboard checks and resolution of high-severity defects. The issue records the evidence and closes before points are burned. No human gate is recorded as passed. Prioritise correct projections, data migration and safe cancellation over polish. If a Must is blocked at midpoint, defer US-06 and apply the four-hour reserve to the dependency. The \dlink{docs/D5/sprint-2-review.md}{progress record} holds the checkpoint and per-person evidence status.
+The story owner links the change, acceptance and regression results, including applicable keyboard checks. The other teammate checks the case on the release candidate, records dated approval or a defect, and closes the issue only after documentation is current and high-severity defects are resolved. Record accepted points at the next observed checkpoint and actual hours in member logs. These gates remain open. If a Must is blocked at midpoint, defer US-06 and apply the four-hour reserve. See the \dlink{docs/D5/sprint-2-review.md}{progress record} and \dlink{docs/sprint-acceptance.md}{acceptance checkpoints}.
 
 % Page 6 — capacity, dependencies and acceptance for the third increment.
 \clearpage

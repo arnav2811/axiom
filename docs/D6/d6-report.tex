@@ -51,7 +51,7 @@
 \textbf{Module} & COMP2300 — Software Design and Development Project\\
 \textbf{Authors} & Arnav Mishra (\href{mailto:am31g25@soton.ac.uk}{am31g25@soton.ac.uk})\\
  & Keshav Singhal (\href{mailto:ks3e25@soton.ac.uk}{ks3e25@soton.ac.uk})\\
-\textbf{Version and date} & 1.0, 5 December 2026\\
+\textbf{Version and date} & 1.1, 5 December 2026\\
 \textbf{Assessment repository} & \url{https://git.soton.ac.uk/am31g25/comp2300carbon}\\
 \textbf{Application archive} & \texttt{Footprint\_Lens\_D6.zip}\\
 \textbf{Disclosure} & \texttt{genai.txt}, supplied separately\\
@@ -95,7 +95,40 @@ Scoped new-file export & One month and scope. Write the visible saved evidence t
 \band{Scope decision}
 Retain the inherited Must paths and privacy guards before optional coaching. Comparison and consent never allocate the remainder of a shared bill. See the \dlink{docs/D6/architecture.md}{design record} and \dlink{docs/D6/2026-12-05-review.md}{council findings}. Formal marker comments were unavailable for this revision.
 
-% Page 3 — release workflow and design evidence.
+% Page 3 — consent state and export message sequence.
+\clearpage
+\section*{Privacy decisions in the running release}
+The December engineering review identified a gap in the D5 record list: a Personal scope flag carries no owner identity. D6 includes shared rows and personal rows added during the current session in its review set. On restart the session IDs expire. The separate measured-use display never adds an activity to that set.
+
+\band{CR-07 \enspace Voluntary own-use display}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+state/.style={draw=Teal,fill=Mist,rounded corners,minimum height=9mm,align=center},
+event/.style={align=center,fill=white,inner sep=2pt}]
+\node[state] (hidden) at (0,0) {Own use hidden};
+\node[state] (shown) at (9.3,0) {Own reading shown};
+\fill[Ink] (-2.35,0) circle (2pt);
+\draw[->] (-2.30,0)--(hidden.west);
+\draw[->,Teal] (hidden.north) -- ++(0,.8) -| (shown.north);
+\node[event] at (4.65,.8) {Grant on selected shared utility\\direct reading between zero and its total};
+\draw[->,Teal] (shown.south) -- ++(0,-.8) -| (hidden.south);
+\node[event] at (4.65,-.8) {Hide, change selection, leave review,\\or submit an invalid replacement};
+\end{tikzpicture}
+\end{center}
+Selection changes and tab exit call \texttt{D6ReviewPane.clearOwnUse}. \texttt{OwnDataView} holds only quantity and unit in memory. For a shared 168 kWh entry, granting 40 kWh shows both values. Hiding the reading leaves the saved total at 168 kWh. Electricity and water keep their own units. A new session starts hidden.
+
+\band{CR-08 \enspace Local export sequence}
+\begin{tabularx}{\linewidth}{@{}P{.7cm}P{4.25cm}Y@{}}\toprule
+ & \textbf{Sender and receiver} & \textbf{Action or branch}\\\midrule
+1 & Entry view $\to$ review pane & Supply visible saved rows. Opening the export passes these rows, month and scope to \texttt{AuditExport.prepare}.\\
+2 & Review pane $\to$ user & Show the snapshot count, month and scope. Cancel ends the sequence here. Save requires an absolute CSV filename.\\
+3 & Review pane $\to$ exporter & \texttt{writeNew} reserves the live store path even before its first save. It refuses an existing destination, including a link.\\
+4 & Exporter $\to$ filesystem & Stage UTF-8 CSV beside the target. A hard link publishes the complete file atomically. If linking is unsupported, copy with \texttt{CREATE\_NEW}. This protects an existing name but readers may see a copy in progress. Remove the staging file on exit.\\\bottomrule
+\end{tabularx}
+
+\textbf{December test witnesses.} \texttt{D6PrivacyTest} checks grant bounds, revocation, scope and month filtering, absent-store path refusal, and preservation of the original bytes. \texttt{D6Scenarios} exercised tab exit, restart, cancellation and a four-row household export on the running candidate. See the \dlink{docs/D6/evidence/desktop-scenarios.txt}{desktop transcript} and \dlink{docs/D6/2026-12-05-review.md}{engineering review}.
+
+% Page 4 — release workflow and design evidence.
 \clearpage
 \section{Working release}
 The ordinary launcher uses a separate D6 store. The \verb|--demo| launcher
@@ -115,7 +148,7 @@ Reducing the scenario quantity from 168 to 147 kWh estimates a difference of 21 
 \band{Local export and optional decisions}
 The export dialog identifies one month, scope and record count before creating a new CSV. Blank emissions fields indicate unavailable values. Provenance and units accompany numeric estimates. Choose, Defer and Not feasible are separate proposed outcomes for the session and do not change saved estimates. See the \dlink{docs/D6/evidence/03-own-use.png}{own-use capture} and \dlink{docs/D6/evidence/04-export-preview.png}{export preview}.
 
-% Page 4 — test trace, objective assertions and run scope.
+% Page 5 — test trace, objective assertions and run scope.
 \clearpage
 \section{Automated acceptance and regression}
 \textbf{Verified source.} \texttt{\testedrevision}. Clean Java 21 verification passed 73 JUnit tests, including 24 new D6 cases, and 10 core smoke checks. JaCoCo measured \corecoverage\ for the JUnit suite. Display-backed checks separately exercised D4, D5 and D6.
@@ -135,9 +168,9 @@ US-08 / AT08 & Three distinct outcomes, protected guard, one candidate, restart.
 \end{tabularx}
 
 \band{Release checks and limits}
-The \dlink{docs/D6/evidence/archive-verification.txt}{extracted archive} opened in ordinary and demo modes and passed the full D6 scenario against the packaged JAR. Linux tracing observed no IPv4 or IPv6 connect calls during that run. Windows and macOS launchers are bundled. Those platforms, screen readers and participants were outside the executed checks. See \dlink{docs/D6/evidence/build-verification.txt}{build results}, \dlink{docs/D6/evidence/desktop-scenarios.txt}{D6 desktop scenarios}, \dlink{docs/D6/evidence/d4-regression.txt}{D4 regression} and \dlink{docs/D6/evidence/d5-regression.txt}{D5 regression}.
+The \dlink{docs/D6/evidence/archive-verification.txt}{extracted archive} opened in ordinary and demo modes and passed the full D6 scenario against the packaged JAR. Linux tracing observed no IPv4 or IPv6 connect calls during that run. A separate \dlink{docs/D6/evidence/keyboard-release/verification.txt}{keyboard replay} on the exact ZIP used Tab, Shift+Tab, arrows, Space and Escape at 1080 $\times$ 790 and 780 $\times$ 670. It verified focus visibility, comparison, own-use grant and revocation, and cancelling a scoped export without a write. Windows, macOS, screen readers and keyboard export saving remain outside these checks. See \dlink{docs/D6/evidence/build-verification.txt}{build results}, \dlink{docs/D6/evidence/desktop-scenarios.txt}{D6 desktop scenarios}, \dlink{docs/D6/evidence/d4-regression.txt}{D4 regression} and \dlink{docs/D6/evidence/d5-regression.txt}{D5 regression} and the \dlink{docs/D6/evidence/packaged-rerun.txt}{reproduced checks on the exact ZIP}.
 
-% Page 5 — honest dated progress, task summary and gates.
+% Page 6 — honest dated progress, task summary and gates.
 \clearpage
 \section{Sprint 3 progress and release gates}
 The D5 handover forecasts \textbf{23 points and 54 person-hours} over 8–19 March 2027 \cite{d5}. Six net hours remain for carry-over or scope defects. On 5 December the candidate was checked against the technical gates. All 23 points remained for teammate acceptance ahead of the sprint. Actual sprint-day observations and actual member hours were unreported.
@@ -166,9 +199,9 @@ Total & Arnav 26 h, Keshav 28 h forecast & 23 / 54 & Unreported\\\bottomrule
 \end{tabularx}
 
 \band{Completion gate}
-Each issue needs the objective check, applicable regression, updated guidance and dated teammate approval. Resolve blocking defects before closing the issue and burning its points. Record any change and reason at the next actual check-in. If capacity drops, defer optional coaching before changing a privacy guard or inherited Must criterion. The \dlink{docs/D6/sprint-3-review.md}{dated task summary} records the pre-sprint checkpoint. The synthetic demo supports a later D7 dry run. D7 participant evidence belongs to the evaluation.
+Each issue needs the objective check, applicable regression, updated guidance and dated teammate approval. Resolve blocking defects before closing the issue and burning its points. Record any change and reason at the next actual check-in. If capacity drops, defer optional coaching before changing a privacy guard or inherited Must criterion. The \dlink{docs/D6/sprint-3-review.md}{dated task summary} records the pre-sprint checkpoint. The \dlink{docs/sprint-acceptance.md}{acceptance record} ties the December candidate to that forecast. The synthetic demo supports a later D7 dry run. D7 participant evidence belongs to the evaluation.
 
-% Page 6 — user-centred guide with real controls.
+% Page 7 — user-centred guide with real controls.
 \clearpage
 \section{User guide}
 \band{Open the app}
@@ -189,7 +222,7 @@ Check your review month and scope. Choose Review CSV export and verify the recor
 \band{Keyboard and recovery}
 Use Tab or Shift+Tab to reach controls, arrows in lists and the slider, or Space to activate a focused button. The default file is \texttt{\detokenize{~/.footprint-lens/d6-records.csv}}. If the file fails to load or save, preserve it and check file access. The \dlink{docs/D6/user-guide.md}{bundled guide} explains how to try a copy of existing data with the store option.
 
-% Page 7 — references and assessment repository sources.
+% Page 8 — references and assessment repository sources.
 \clearpage
 \begin{thebibliography}{9}
 \bibitem{d2} COMP2300 project team. 2026. \emph{Footprint Lens D2 conceptual design submission}. University of Southampton Delhi. \dlink{Submitted\%20D2/COMP2300\_D2\_Report.pdf}{Submitted D2}.

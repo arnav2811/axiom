@@ -19,3 +19,7 @@ progress are recorded separately when they occur.
 
 A follow-up added deterministic atomic-move fallback and failure tests and
 regenerated the test evidence at the refreshed D4 source revision.
+
+A 5 December follow-up used Codex to improve the report traceability and
+reproduce engineering checks on the original frozen ZIP. Teammate, native
+laptop and sprint evidence retain their separately observed status.
