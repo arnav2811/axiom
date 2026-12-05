@@ -55,7 +55,7 @@ your local computer and record file.
 
 Check the month and scope, then select **Review CSV export**. Check the
 record count and choose a new `.csv` filename with **Browse** or type its
-full path. **Save CSV** writes recorded quantities, units and assumptions
+full path. **Save** writes recorded quantities, units and assumptions
 locally. The export excludes private notes and the temporary measured-use
 view. You can cancel with **Cancel** or Esc. Treat a saved export as a
 separate copy. Hiding your measured use does not change files already saved.

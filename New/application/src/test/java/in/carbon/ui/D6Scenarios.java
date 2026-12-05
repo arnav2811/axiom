@@ -9,6 +9,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.Labeled;
 import javafx.scene.control.ListView;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Slider;
@@ -189,7 +190,11 @@ public final class D6Scenarios {
 
         openDialog("d6-export", "d6-export-dialog");
         setDialogField("d6-export-dialog", "d6-export-path", destination.toString());
-        screenshot(fx(() -> dialog("d6-export-dialog")), "04-export-preview.png");
+        Scene preview = fx(() -> dialog("d6-export-dialog"));
+        check(fx(() -> !((Labeled) preview.lookup("#d6-export-save")).isTextTruncated()
+                        && !((Labeled) preview.lookup("#d6-export-disclosure")).isTextTruncated()),
+                "Export confirmation or disclosure was clipped");
+        screenshot(preview, "04-export-preview.png");
         clickDialog("d6-export-dialog", "d6-export-save");
         String csv = Files.readString(destination);
         check(csv.lines().count() == 5 && csv.contains("168,kWh,AVAILABLE,120.288,CO2,0.716")
