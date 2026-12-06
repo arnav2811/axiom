@@ -36,12 +36,19 @@ links below open the latest reviewed report versions.
 | D4 | [Footprint_Lens_D4.zip](https://github.com/arnav2811/axiom/raw/fb56b2d4d56d5ced98f93639aef041205921e331/downloads/Footprint_Lens_D4.zip) |
 | D5 | [Footprint_Lens_D5.zip](https://github.com/arnav2811/axiom/raw/fb56b2d4d56d5ced98f93639aef041205921e331/downloads/Footprint_Lens_D5.zip) |
 | D6 | [Footprint_Lens_D6.zip](https://github.com/arnav2811/axiom/raw/fb56b2d4d56d5ced98f93639aef041205921e331/downloads/Footprint_Lens_D6.zip) |
+| D6 Experience preview | [Footprint_Lens_D6_Experience.zip](https://github.com/arnav2811/axiom/raw/33abdfa6318b81f4426df8b66ee9694d8a9f67ad/downloads/Footprint_Lens_D6_Experience.zip) |
 
 The [downloads folder](https://github.com/arnav2811/axiom/tree/fb56b2d4d56d5ced98f93639aef041205921e331/downloads)
 lists each archive's source commit and checksum. Extract the full ZIP and use
 its launcher with Java 21. The
 [release verification guide](https://github.com/arnav2811/axiom/blob/6d2278c77e3a58c39bbb1344f6f0907b56d1c7ed/docs/release-verification.md)
-lists the platform-specific steps. D7 uses this exact D6 ZIP.
+lists the platform-specific steps. The current D7 study uses the original D6 ZIP.
+
+The Experience preview adds guided keyboard navigation, larger text, high contrast,
+and a browser companion for reviewing scoped exports. See the
+[quick guide](https://github.com/arnav2811/axiom/blob/699562f5a46b40882d1f8dc90378290c99b2c4d2/docs/experience/README.md),
+[D4–D7 trajectory](https://github.com/arnav2811/axiom/blob/699562f5a46b40882d1f8dc90378290c99b2c4d2/docs/experience/trajectory.md)
+and [draft PR #15](https://github.com/arnav2811/axiom/pull/15).
 
 ## Repository
 
