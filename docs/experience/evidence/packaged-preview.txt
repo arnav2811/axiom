@@ -1,0 +1,38 @@
+2026-12-06 09:52:07 IST
+Packaged source: bd1a910f84846d6edec9b323ea5833a3fa2be412
+Linux x86_64
+[INFO] Tests run: 73, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+Experience archive SHA-256: f24e33e00c3fe8f5596a48ae4bcaacb1d1b203341a374b34a592ac4ee68ed52d
+openjdk version "21.0.13" 2026-10-20
+OpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)
+Footprint Lens core smoke: PASS (10 checks)
+PASS: F1, modal keyboard isolation, Escape focus return, guide route and navigation shortcuts
+
+(java:7252): Gtk-CRITICAL **: 09:52:24.735: gtk_window_resize: assertion 'height > 0' failed
+
+(java:7252): Gtk-CRITICAL **: 09:52:24.783: gtk_window_resize: assertion 'height > 0' failed
+PASS: Hindi guide route, keyboard display settings, 18px fields, reversible reflow, inherited dialog theme and no record write
+PASS CR-05 — March boundary, household scope, distinct CO2 and CO2e with true zero, unavailable water and empty/invalid months
+PASS review navigation — compact shortcut focused the comparison field; month paging retained scope and cleared temporary own use
+PASS CR-06 — 168 to 147 kWh using the same factor and tariff, difference 15.04 kg CO2 and INR 168; invalid, protected and factorless cases guarded
+PASS CR-07 — explicit 40 kWh alongside unchanged communal 168 kWh, revoke, record change and tab exit
+PASS US-08 / AT08 — three choices available, Defer recorded for this session, no second prompt, protection overrides
+PASS CR-08 — Escape cancels without a file, source filename refused, four March household rows exported with units and provenance
+PASS release journey — Hindi review at 780 by 670 retained month, then inherited preview/save produced a session personal record
+PASS CR-07 — old personal history stayed hidden, a new personal entry was visible during its own session, and restart hid it without deleting it
+PASS T1 readiness — saved 120 household kWh and 98.40 kg CO2e using the example factor
+PASS T2 readiness — saved inspector exposes source, rate, geography and illustrative status
+PASS T3 readiness — stored 12 passenger-km with protected-choice guidance and no numeric factor
+PASS T4 readiness — repair retains a descriptive unit with unavailable emissions
+PASS T5 readiness — the recorded month's sole household electricity result remains 98.40 kg CO2e
+PASS recovery readiness — exact T1 fixture available after a documented reset
+PASS T6 readiness — preset and Save are two scripted activations; both language changes preserve the separate draft
+PASS T7 readiness — separate supplied-factor preview, INR 1344 to 1680 with emissions unchanged, cancel preserves bytes
+The GTK diagnostics appeared during programmatic resizing. The wide and
+compact layout assertions and all subsequent routes passed. This run used
+the experience ZIP and fictional inputs. The D7 study archive and participant
+status are unchanged.
+The extracted Run-D6.sh --demo launcher opened the exact package's synthetic
+demo on the same Linux display.

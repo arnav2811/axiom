@@ -15,6 +15,7 @@ import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -34,6 +35,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.TextInputDialog;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.ColumnConstraints;
@@ -176,6 +179,15 @@ public final class FootprintLensApp extends Application {
         rootPane.setBottom(statusLabel);
 
         mainScene = new Scene(rootPane, 1180, 800);
+        mainScene.getAccelerators().put(new KeyCodeCombination(KeyCode.F1), () -> {
+            if (currentMode == ViewMode.D4_INCREMENT_1) showQuickGuide();
+        });
+        mainScene.getAccelerators().put(new KeyCodeCombination(KeyCode.DIGIT1, KeyCombination.SHORTCUT_DOWN),
+                () -> focusWorkflow(0, activityList));
+        mainScene.getAccelerators().put(new KeyCodeCombination(KeyCode.DIGIT2, KeyCombination.SHORTCUT_DOWN),
+                () -> focusWorkflow(1, categoryBox));
+        mainScene.getAccelerators().put(new KeyCodeCombination(KeyCode.DIGIT3, KeyCombination.SHORTCUT_DOWN),
+                () -> focusWorkflow(2, showActionButton.isDisabled() ? actionOutput : showActionButton));
         applyCurrentTheme();
 
         updateStageTitle(stage);
@@ -239,11 +251,19 @@ public final class FootprintLensApp extends Application {
             case D5_INCREMENT_2 -> "Scenario Planning, Water Equivalence, Reversible Action Coach & Audit Summary (v0.3.0)";
         });
         subtitle.getStyleClass().add("subtitle");
+        subtitle.setWrapText(true);
         VBox text = new VBox(3, title, subtitle);
         HBox header = new HBox(20, text);
         HBox.setHgrow(text, Priority.ALWAYS);
         header.setAlignment(Pos.CENTER_LEFT);
         header.getStyleClass().add("header");
+        if (currentMode == ViewMode.D4_INCREMENT_1) {
+            Button guide = new Button("Quick guide");
+            guide.setId("d4-guide");
+            guide.setAccessibleHelp("Open the activity guide. Keyboard shortcut F1.");
+            guide.setOnAction(event -> showQuickGuide());
+            header.getChildren().add(guide);
+        }
         if (d4Only) return header;
 
         // Tri-Mode Segmented Capsule Control
@@ -263,6 +283,37 @@ public final class FootprintLensApp extends Application {
 
         header.getChildren().add(segmentedControl);
         return header;
+    }
+
+    private void focusWorkflow(int tabIndex, Node target) {
+        if (currentMode != ViewMode.D4_INCREMENT_1) return;
+        workflowTabs.getSelectionModel().select(tabIndex);
+        Platform.runLater(target::requestFocus);
+    }
+
+    private void showQuickGuide() {
+        Node previousFocus = mainScene.getFocusOwner();
+        Dialog<ButtonType> guide = new Dialog<>();
+        guide.initOwner(mainScene.getWindow());
+        guide.setTitle("Footprint Lens quick guide");
+        guide.setHeaderText("Record an activity, then check its evidence");
+        var pane = guide.getDialogPane();
+        pane.setId("d4-guide-dialog");
+        pane.getStylesheets().addAll(mainScene.getStylesheets());
+        String activities = new KeyCodeCombination(KeyCode.DIGIT1, KeyCombination.SHORTCUT_DOWN).getDisplayText();
+        String entry = new KeyCodeCombination(KeyCode.DIGIT2, KeyCombination.SHORTCUT_DOWN).getDisplayText();
+        String guidance = new KeyCodeCombination(KeyCode.DIGIT3, KeyCombination.SHORTCUT_DOWN).getDisplayText();
+        Label steps = new Label(
+                entry + " opens Log activity. Choose a category, quantity and accounting scope, then preview before saving.\n\n"
+                + activities + " opens Activities. Select a record to see its estimate, source and scope.\n\n"
+                + guidance + " opens Action guidance. Protected choices keep their estimate and suppress suggestions.\n\n"
+                + "Use Tab and Shift+Tab to move, arrow keys in lists, and Escape to return.");
+        steps.setWrapText(true);
+        steps.setPrefWidth(440);
+        pane.setContent(steps);
+        pane.getButtonTypes().add(ButtonType.CLOSE);
+        guide.showAndWait();
+        if (previousFocus != null) Platform.runLater(previousFocus::requestFocus);
     }
 
     private Button createSegmentButton(String text, boolean active) {

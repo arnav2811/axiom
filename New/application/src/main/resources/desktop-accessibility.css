@@ -1,0 +1,150 @@
+/* Shared by the D5/D6 scene and dialogs opened from it. */
+.accessibility-surface .header {
+    -fx-background-color: #123c38;
+    -fx-padding: 16px 22px;
+}
+
+.accessibility-surface .header .subtitle {
+    -fx-text-fill: #d8efe9;
+}
+
+.accessibility-surface .form-feedback {
+    -fx-text-fill: #8e2034;
+    -fx-font-weight: bold;
+}
+
+.accessibility-surface .measure-value {
+    -fx-text-fill: #172e3b;
+    -fx-font-weight: bold;
+}
+
+.accessibility-surface .guide-shortcut {
+    -fx-background-color: #e6f1ed;
+    -fx-text-fill: #153c3a;
+    -fx-background-radius: 5px;
+    -fx-padding: 3px 8px;
+}
+
+.accessibility-surface .primary-button {
+    -fx-background-color: #126458;
+    -fx-border-color: #0f5148;
+}
+
+.accessibility-surface .primary-button:hover {
+    -fx-background-color: #0f5148;
+}
+
+.accessibility-surface .button:focused,
+.accessibility-surface .text-field:focused,
+.accessibility-surface .combo-box:focused,
+.accessibility-surface .list-view:focused,
+.accessibility-surface .check-box:focused > .box,
+.accessibility-surface .tab-pane:focused .tab:selected {
+    -fx-border-color: #004baf;
+    -fx-border-width: 2px;
+}
+
+.accessibility-surface .header .button:focused {
+    -fx-border-color: #ffc84c;
+}
+
+.accessibility-surface .slider:focused .thumb {
+    -fx-border-color: #004baf;
+    -fx-border-width: 2px;
+    -fx-border-radius: 999px;
+}
+
+.accessibility-surface:large-text,
+.accessibility-surface:large-text .button,
+.accessibility-surface:large-text .check-box,
+.accessibility-surface:large-text .text-field,
+.accessibility-surface:large-text .combo-box,
+.accessibility-surface:large-text .list-cell,
+.accessibility-surface:large-text .tab-pane .tab .tab-label,
+.accessibility-surface:large-text .subtitle,
+.accessibility-surface:large-text .status-bar {
+    -fx-font-size: 18px;
+}
+
+.accessibility-surface:large-text .section-header {
+    -fx-font-size: 21px;
+}
+
+.accessibility-surface:large-text .title {
+    -fx-font-size: 28px;
+}
+
+.accessibility-surface:high-contrast {
+    -fx-base: white;
+    -fx-background-color: white;
+    -fx-text-background-color: #101010;
+    -fx-accent: #003b8e;
+    -fx-focus-color: #003b8e;
+    -fx-faint-focus-color: transparent;
+}
+
+.accessibility-surface:high-contrast .tab-pane,
+.accessibility-surface:high-contrast .content-card,
+.accessibility-surface:high-contrast .status-bar,
+.accessibility-surface:high-contrast > .header-panel,
+.accessibility-surface:high-contrast .guide-shortcut {
+    -fx-background-color: white;
+    -fx-effect: null;
+}
+
+.accessibility-surface:high-contrast .content-card,
+.accessibility-surface:high-contrast .status-bar,
+.accessibility-surface:high-contrast .list-view,
+.accessibility-surface:high-contrast .text-field,
+.accessibility-surface:high-contrast .combo-box,
+.accessibility-surface:high-contrast .button,
+.accessibility-surface:high-contrast .guide-shortcut,
+.accessibility-surface:high-contrast .check-box > .box {
+    -fx-border-color: #101010;
+}
+
+.accessibility-surface:high-contrast .label,
+.accessibility-surface:high-contrast .list-cell,
+.accessibility-surface:high-contrast .button,
+.accessibility-surface:high-contrast .check-box,
+.accessibility-surface:high-contrast .tab-pane .tab .tab-label {
+    -fx-text-fill: #101010;
+}
+
+.accessibility-surface:high-contrast .header {
+    -fx-background-color: #101010;
+    -fx-effect: null;
+}
+
+.accessibility-surface:high-contrast .header .title,
+.accessibility-surface:high-contrast .header .subtitle,
+.accessibility-surface:high-contrast .primary-button,
+.accessibility-surface:high-contrast .list-cell:filled:selected {
+    -fx-text-fill: white;
+}
+
+.accessibility-surface:high-contrast .primary-button,
+.accessibility-surface:high-contrast .primary-button:hover,
+.accessibility-surface:high-contrast .list-cell:filled:selected,
+.accessibility-surface:high-contrast .check-box:selected > .box {
+    -fx-background-color: #00356e;
+    -fx-effect: null;
+}
+
+.accessibility-surface:high-contrast .form-feedback {
+    -fx-text-fill: #750c22;
+}
+
+.accessibility-surface:high-contrast .button:focused,
+.accessibility-surface:high-contrast .text-field:focused,
+.accessibility-surface:high-contrast .combo-box:focused,
+.accessibility-surface:high-contrast .list-view:focused,
+.accessibility-surface:high-contrast .check-box:focused > .box {
+    -fx-border-color: #003b8e;
+    -fx-border-width: 3px;
+}
+
+.accessibility-surface:high-contrast .primary-button:focused,
+.accessibility-surface:high-contrast .header .button:focused {
+    -fx-border-color: #ffc84c;
+}

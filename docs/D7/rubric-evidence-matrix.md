@@ -1,56 +1,21 @@
-# D7 Rubric Evidence Matrix
+# D7 rubric-to-evidence matrix
 
-**Deliverable:** D7 — Final Evaluation (8% of module mark)
+Prepared 5 December 2026 against the D7 brief, the submitted D3 and the
+frozen D6 candidate. This is a readiness assessment before lab sessions.
 
----
+| D7 criterion | Ready or planned artifact | Evidence needed for final assessment |
+| --- | --- | --- |
+| Evaluation Method & Materials | Controlled, individually moderated think-aloud protocol, seven task cards, recruitment and consent pack, scoring, SEQ, SUS, debrief and observation sheets. Tasks map to six EQs and D2 acceptance boundaries. | Approved participant information and consent arrangements, actual eligibility and session records, documented deviations, and the candidate identity used. |
+| Analysis & Results | Codebook, validated data templates, scoring and aggregate script, raw-to-results procedure, fixed D3 gates and missing-data rules. | Actual retained task records, timings, ratings and de-identified observations, with a reproducible per-task and cross-case analysis. |
+| Discussion & Recommendations | Evidence-to-fix register and decision rules for critical, major and minor findings. | Interpret actual successes, failures, exceptions and counterexamples. Ground each prioritised recommendation and its retest in traceable participant evidence. |
 
-## Criterion 1: Evaluation Method & Materials (33%)
+The report PDF includes the method, analysis specification and all blank
+materials in one file. The results and discussion are reserved for real data.
+A technical dry run can establish that the tasks are practicable on the
+frozen release. It contributes zero participant observations.
 
-| Rubric Band | Evidence | Grade Claim |
-|-------------|----------|-------------|
-| **80+ Distinction** | Think-aloud usability testing selected with clear justification referencing Ericsson & Simon (1993), Nielsen (2000). Complete evaluation materials: facilitator script, participant info sheet, consent form, task cards (5 tasks), SUS questionnaire, observation sheet. Lab setting, N=5-6 from another COMP2300 group. Ethical considerations documented (UK GDPR compliant). | ✅ Distinction |
-
-**Key Evidence:**
-- Method justification: `docs/D7/d7-report.md` §2.1
-- Evaluation materials: `docs/D7/evaluation-materials/` (6 files)
-- Participant recruitment plan: `docs/D7/d7-report.md` §3
-- Ethical considerations: `docs/D7/d7-report.md` §2.3
-- Protocol: `docs/D7/d7-report.md` §4
-
----
-
-## Criterion 2: Analysis & Results (33%)
-
-| Rubric Band | Evidence | Grade Claim |
-|-------------|----------|-------------|
-| **70-79 First** | Comprehensive analysis plan with quantitative (SUS, SEQ, task completion, task time, error analysis) and qualitative (think-aloud coding, affinity diagramming, severity rating) procedures. Blank result tables prepared. Triangulation strategy documented. Results marked [PENDING] — honest about no fabricated data. | ✅ First |
-
-**Key Evidence:**
-- Analysis plan: `docs/D7/analysis-plan.md` (5 sections)
-- Blank result tables: `docs/D7/d7-report.md` §7
-- Success criteria: `docs/D7/d7-report.md` §5
-- Triangulation: `docs/D7/analysis-plan.md` §4
-
-**Note:** Grade capped at First rather than Distinction because actual results are [PENDING]. Full Distinction requires populated results with analysis.
-
----
-
-## Criterion 3: Discussion & Recommendations (33%)
-
-| Rubric Band | Evidence | Grade Claim |
-|-------------|----------|-------------|
-| **70-79 First** | Discussion framework prepared: design principle validation table, comparison with success criteria, limitations (6 identified), future work (6 recommendations). Recommendation template with priority/effort columns. Lessons learned placeholder. | ✅ First |
-
-**Key Evidence:**
-- Design principle validation: `docs/D7/d7-report.md` §8.2
-- Limitations: `docs/D7/d7-report.md` §8.4 (6 limitations)
-- Recommendations: `docs/D7/d7-report.md` §9
-- Future work: `docs/D7/d7-report.md` §9.2
-
-**Note:** As with Analysis, grade capped at First because discussion depends on actual findings. Framework and analytical rigour are distinction-level.
-
----
-
-## Overall D7 Assessment
-
-**Projected grade: First (70-79)** — with the caveat that actual evaluation data would elevate to Distinction. The evaluation design, materials, and analysis plan are distinction-quality. The honest [PENDING] markers demonstrate integrity over fabrication.
+The accessibility follow-up records a candidate choice before the lab.
+If the newer desktop build is adopted, freeze and replay it before
+collecting the same T1–T7 evidence. Keep browser and accessibility
+diagnostics separate from the primary analysis.
+[D7 candidate and study controls](../experience/trajectory.md#d7--confirm-the-candidate-before-the-lab)

@@ -78,6 +78,7 @@ public final class D6Scenarios {
                 "Historical personal record is visible in the saved view");
         monthly();
         verifyPeriod();
+        verifyReviewNavigation();
         verifyComparison();
         verifyConsent();
         verifyCoach();
@@ -115,6 +116,56 @@ public final class D6Scenarios {
         check(disabled("d6-export") && text("d6-period-status").contains("calendar month"), "Invalid month was accepted");
         set("d6-month", "2027-03");
         System.out.println("PASS CR-05 — March boundary, household scope, distinct CO2 and CO2e with true zero, unavailable water and empty/invalid months");
+    }
+
+    private void verifyReviewNavigation() throws Exception {
+        double width = fx(() -> window.getWidth());
+        double height = fx(() -> window.getHeight());
+        fx(() -> {
+            window.setWidth(window.getMinWidth());
+            window.setHeight(window.getMinHeight());
+            return null;
+        });
+        await(() -> window.getScene().getWidth() <= window.getMinWidth(), "Compact review did not finish resizing");
+        fx(() -> { fire("d6-jump-compare"); return null; });
+        await(() -> {
+            Node input = node("d6-alternative");
+            Node heading = node("d6-comparison-heading");
+            Node viewport = node("d6-review-scroll").lookup(".viewport");
+            var clip = viewport.localToScene(viewport.getLayoutBounds());
+            var inputBounds = input.localToScene(input.getLayoutBounds());
+            var titleBounds = heading.localToScene(heading.getLayoutBounds());
+            return window.getScene().getFocusOwner() == input
+                    && clip.contains(inputBounds.getCenterX(), inputBounds.getCenterY())
+                    && clip.contains(titleBounds.getCenterX(), titleBounds.getCenterY());
+        }, "Jump to comparison did not show the heading and focus the quantity field");
+        check(text("d6-comparison-selection").contains("168 kWh"), "Comparison lost its baseline context");
+        screenshot(window.getScene(), "06-review-shortcut.png");
+        set("d6-own-input", "40");
+        fx(() -> { fire("d6-grant"); return null; });
+        check(text("d6-own-output").contains("40 kWh"), "Navigation setup failed to grant measured use");
+        fx(() -> { fire("d6-previous-month"); return null; });
+        check(value("d6-month").equals("2027-02") && size("d6-records") == 1
+                && text("d6-own-output").contains("hidden") && value("d6-own-input").isEmpty(),
+                "Month navigation retained previous records or the temporary reading");
+        fx(() -> { fire("d6-next-month"); return null; });
+        check(value("d6-month").equals("2027-03") && size("d6-records") == 4, "Next month missed the March scope");
+        set("d6-month", "2027-13");
+        check(disabled("d6-previous-month") && disabled("d6-next-month"), "Invalid month allowed relative navigation");
+        fx(() -> { fire("d6-current-month"); return null; });
+        check(value("d6-month").equals(YearMonth.now().toString()), "This month did not recover the invalid input");
+        set("d6-month", "0000-01");
+        check(disabled("d6-previous-month"), "Previous month could leave the supported year range");
+        set("d6-month", "9999-12");
+        check(disabled("d6-next-month"), "Next month could leave the supported year range");
+        set("d6-month", "2027-03");
+        fx(() -> {
+            window.setWidth(width);
+            window.setHeight(height);
+            return null;
+        });
+        scrollTo(0);
+        System.out.println("PASS review navigation — compact shortcut focused the comparison field; month paging retained scope and cleared temporary own use");
     }
 
     private void verifyComparison() throws Exception {

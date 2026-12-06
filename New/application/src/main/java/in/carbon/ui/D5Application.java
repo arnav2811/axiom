@@ -11,6 +11,7 @@ import in.carbon.core.FactorStatus;
 import in.carbon.core.Scope;
 import in.carbon.core.Workspace;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.StringBinding;
 import javafx.beans.property.ObjectProperty;
@@ -18,6 +19,7 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.geometry.VPos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -27,6 +29,7 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Control;
 import javafx.scene.control.Dialog;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
@@ -34,8 +37,13 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -48,9 +56,10 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.nio.file.Path;
 import java.time.LocalDate;
-import java.util.Locale;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.ResourceBundle;
@@ -61,11 +70,14 @@ import java.util.function.Function;
 /** Increment 2 desktop view. A draft projection cannot write to the record store. */
 public class D5Application extends Application {
     private enum FactorChoice { NONE, FIXTURE, CUSTOM }
+    private record Destination(Tab tab, KeyCombination shortcut, Runnable focus, String descriptionKey) { }
 
     private static final BigDecimal MAX_QUANTITY = new BigDecimal("1000000");
     private static final String BUNDLE = "in.carbon.ui.D5Messages";
     private static final Locale HINDI = Locale.forLanguageTag("hi");
     private final ObjectProperty<Locale> locale = new SimpleObjectProperty<>(Locale.ENGLISH);
+    private final DesktopViewOptions view = new DesktopViewOptions();
+    private final List<Destination> destinations = new ArrayList<>();
     private final boolean finalIncrement;
     private final Set<String> sessionPersonalRecords = new HashSet<>();
 
@@ -139,6 +151,11 @@ public class D5Application extends Application {
         root.setBottom(status);
         Scene scene = new Scene(root, 1080, 790);
         scene.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
+        view.install(scene);
+        for (Destination destination : destinations) {
+            scene.getAccelerators().put(destination.shortcut(), () -> navigate(destination));
+        }
+        scene.getAccelerators().put(new KeyCodeCombination(KeyCode.F1), this::showGuide);
         stage.setTitle("Footprint Lens — " + (finalIncrement ? "D6 Increment 3" : "D5 Increment 2"));
         stage.setMinWidth(780);
         stage.setMinHeight(670);
@@ -178,8 +195,20 @@ public class D5Application extends Application {
         VBox copy = new VBox(3, title, subtitle);
         HBox.setHgrow(copy, Priority.ALWAYS);
         Button language = button("locale", "d5-language");
+        language.accessibleHelpProperty().bind(translated("locale.help"));
         language.setOnAction(event -> locale.set(locale.get().equals(HINDI) ? Locale.ENGLISH : HINDI));
-        HBox header = new HBox(16, copy, language);
+        Button options = button("display", "d5-view-options");
+        options.setOnAction(event -> showDisplayOptions());
+        Button guide = button("guide", "d5-guide");
+        Tooltip shortcut = new Tooltip();
+        shortcut.textProperty().bind(translated("guide.tooltip"));
+        guide.setTooltip(shortcut);
+        guide.accessibleHelpProperty().bind(translated("guide.tooltip"));
+        guide.setOnAction(event -> showGuide());
+        FlowPane tools = new FlowPane(8, 6, language, options, guide);
+        tools.setPrefWrapLength(370);
+        tools.setAlignment(Pos.CENTER_RIGHT);
+        HBox header = new HBox(16, copy, tools);
         header.getStyleClass().add("header");
         header.setAlignment(Pos.CENTER_LEFT);
         return header;
@@ -195,6 +224,8 @@ public class D5Application extends Application {
         saved.textProperty().bind(translated("saved"));
         saved.setContent(buildSaved());
         tabs = new TabPane(entry, saved);
+        destinations.add(new Destination(entry, tabShortcut(KeyCode.DIGIT1), category::requestFocus, "guide.log"));
+        destinations.add(new Destination(saved, tabShortcut(KeyCode.DIGIT2), records::requestFocus, "guide.saved"));
         if (finalIncrement) {
             D6ReviewPane reviewPane = new D6ReviewPane(stage, workspace, this::visibleActivities, locale);
             Tab monthly = new Tab();
@@ -210,10 +241,103 @@ public class D5Application extends Application {
                 }
             });
             tabs.getTabs().add(monthly);
+            destinations.add(new Destination(monthly, tabShortcut(KeyCode.DIGIT3), reviewPane::focusFilters,
+                    "guide.monthly"));
         }
         tabs.setId("d5-tabs");
         tabs.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
         return tabs;
+    }
+
+    private static KeyCombination tabShortcut(KeyCode number) {
+        return new KeyCodeCombination(number, KeyCombination.SHORTCUT_DOWN);
+    }
+
+    private void navigate(Destination destination) {
+        tabs.getSelectionModel().select(destination.tab());
+        Platform.runLater(() -> {
+            if (tabs.getSelectionModel().getSelectedItem() == destination.tab()) {
+                destination.focus().run();
+            }
+        });
+    }
+
+    private void showGuide() {
+        Node previous = stage.getScene().getFocusOwner();
+        Dialog<Destination> dialog = new Dialog<>();
+        DialogPane pane = configureToolDialog(dialog, "guide.title", "d5-guide-dialog");
+        dialog.setResultConverter(button -> null);
+        VBox journeys = new VBox(12, label("guide.intro"));
+        Button firstRoute = null;
+        for (Destination destination : destinations) {
+            Button open = new Button();
+            open.setId(destination.tab().getId() + "-guide");
+            open.textProperty().bind(destination.tab().textProperty());
+            open.accessibleHelpProperty().bind(translated(destination.descriptionKey()));
+            open.setOnAction(event -> dialog.setResult(destination));
+            Label keys = new Label(destination.shortcut().getDisplayText());
+            keys.getStyleClass().add("guide-shortcut");
+            FlowPane route = new FlowPane(10, 5, open, keys);
+            route.setAlignment(Pos.CENTER_LEFT);
+            journeys.getChildren().add(card(route, label(destination.descriptionKey())));
+            if (firstRoute == null) {
+                firstRoute = open;
+            }
+        }
+        pane.setContent(toolContent(journeys, finalIncrement ? 465 : 315));
+        Button initial = firstRoute;
+        dialog.setOnShown(event -> Platform.runLater(initial::requestFocus));
+        dialog.showAndWait().ifPresentOrElse(this::navigate, () -> returnFocus(previous));
+    }
+
+    private void showDisplayOptions() {
+        Node previous = stage.getScene().getFocusOwner();
+        Dialog<ButtonType> dialog = new Dialog<>();
+        DialogPane pane = configureToolDialog(dialog, "display.title", "d5-display-dialog");
+        CheckBox large = new CheckBox(message("display.large"));
+        large.setId("d5-large-text");
+        large.setSelected(view.largeText.get());
+        large.selectedProperty().addListener((obs, old, selected) -> {
+            view.largeText.set(selected);
+            DesktopViewOptions.copyTo(pane, stage.getScene());
+        });
+        CheckBox contrast = new CheckBox(message("display.contrast"));
+        contrast.setId("d5-high-contrast");
+        contrast.setSelected(view.highContrast.get());
+        contrast.selectedProperty().addListener((obs, old, selected) -> {
+            view.highContrast.set(selected);
+            DesktopViewOptions.copyTo(pane, stage.getScene());
+        });
+        VBox settings = new VBox(14, large, contrast, label("display.session"));
+        pane.setContent(toolContent(settings, 145));
+        dialog.setOnShown(event -> Platform.runLater(large::requestFocus));
+        dialog.showAndWait();
+        returnFocus(previous);
+    }
+
+    private DialogPane configureToolDialog(Dialog<?> dialog, String titleKey, String id) {
+        dialog.initOwner(stage);
+        dialog.setTitle(message(titleKey));
+        DialogPane pane = dialog.getDialogPane();
+        pane.setId(id);
+        DesktopViewOptions.copyTo(pane, stage.getScene());
+        ButtonType close = new ButtonType(message("close"), ButtonBar.ButtonData.CANCEL_CLOSE);
+        pane.getButtonTypes().add(close);
+        return pane;
+    }
+
+    private static ScrollPane toolContent(VBox content, double height) {
+        content.setPadding(new Insets(12));
+        ScrollPane scroll = scroll(content);
+        scroll.setPrefViewportWidth(450);
+        scroll.setPrefViewportHeight(height);
+        return scroll;
+    }
+
+    private void returnFocus(Node previous) {
+        if (previous != null && previous.getScene() == stage.getScene()) {
+            Platform.runLater(previous::requestFocus);
+        }
     }
 
     private ScrollPane buildEntry() {
@@ -245,6 +369,7 @@ public class D5Application extends Application {
         row(base, 2, label("scope"), scope);
         row(base, 3, label("note"), note);
         base.add(protect, 1, 4);
+        protect.setWrapText(true);
 
         GridPane electricity = grid();
         row(electricity, 0, label("tariff"), tariff);
@@ -264,7 +389,7 @@ public class D5Application extends Application {
 
         feedback.setId("d5-feedback");
         feedback.setWrapText(true);
-        feedback.setStyle("-fx-text-fill: #991b1b;");
+        feedback.getStyleClass().add("form-feedback");
         Label hint = label("entry.help");
         Label presetHelp = label("preset.help");
         example = button("example", "d5-example");
@@ -275,8 +400,8 @@ public class D5Application extends Application {
         review.getStyleClass().add("primary-button");
         review.setOnAction(event -> reviewDraft());
         VBox form = card(heading("entry.title"), hint, base, assumptions, feedback, review,
-                presetHelp, new HBox(8, example, recent));
-        HBox.setHgrow(form, Priority.ALWAYS);
+                presetHelp, new FlowPane(8, 6, example, recent));
+        form.setMinWidth(0);
 
         liveEmissions.setId("d5-live-emissions");
         liveCost.setId("d5-live-cost");
@@ -287,10 +412,25 @@ public class D5Application extends Application {
         live.setPrefWidth(260);
         live.setMinWidth(200);
         live.setMaxHeight(Region.USE_PREF_SIZE);
-        HBox columns = new HBox(16, form, live);
-        columns.setAlignment(Pos.TOP_LEFT);
+        GridPane columns = new GridPane();
+        columns.setVgap(14);
+        columns.setHgap(16);
+        columns.add(form, 0, 0);
+        columns.add(live, 1, 0);
+        GridPane.setHgrow(form, Priority.ALWAYS);
+        GridPane.setValignment(live, VPos.TOP);
         columns.setPadding(new Insets(18));
-        return scroll(columns);
+        ScrollPane viewPane = scroll(columns);
+        Runnable reflow = () -> {
+            double width = viewPane.getViewportBounds().getWidth();
+            boolean stacked = width > 0 && width < (view.largeText.get() ? 930 : 820);
+            GridPane.setColumnIndex(live, stacked ? 0 : 1);
+            GridPane.setRowIndex(live, stacked ? 1 : 0);
+            live.setMaxWidth(stacked ? Double.MAX_VALUE : 280);
+        };
+        viewPane.viewportBoundsProperty().addListener((obs, old, bounds) -> reflow.run());
+        view.largeText.addListener((obs, old, selected) -> reflow.run());
+        return viewPane;
     }
 
     private ScrollPane buildSaved() {
@@ -301,10 +441,12 @@ public class D5Application extends Application {
             @Override
             protected void updateItem(Activity record, boolean empty) {
                 super.updateItem(record, empty);
+                setWrapText(true);
                 setText(empty || record == null ? null : recordTitle(record));
             }
         });
         records.getSelectionModel().selectedItemProperty().addListener((obs, old, selected) -> refreshRecordDetails());
+        records.accessibleTextProperty().bind(translated("saved"));
         personalTotal.setId("d5-personal-total");
         householdTotal.setId("d5-household-total");
         inspector.setId("d5-inspector");
@@ -415,7 +557,7 @@ public class D5Application extends Application {
         dialog.setHeaderText(recordTitle(draft));
         var pane = dialog.getDialogPane();
         pane.setId("d5-confirm-dialog");
-        pane.getStylesheets().addAll(stage.getScene().getStylesheets());
+        DesktopViewOptions.copyTo(pane, stage.getScene());
         ButtonType save = new ButtonType(message("save"), ButtonBar.ButtonData.OK_DONE);
         ButtonType cancel = new ButtonType(message("cancel"), ButtonBar.ButtonData.CANCEL_CLOSE);
         pane.getButtonTypes().addAll(cancel, save);
@@ -657,7 +799,7 @@ public class D5Application extends Application {
 
     private VBox measure(String key, Label value) {
         value.setWrapText(true);
-        value.setStyle("-fx-font-weight: bold; -fx-text-fill: #172e3b;");
+        value.getStyleClass().add("measure-value");
         return new VBox(2, label(key), value);
     }
 
@@ -709,6 +851,7 @@ public class D5Application extends Application {
 
     private static void row(GridPane grid, int index, Label label, Control input) {
         label.setLabelFor(input);
+        input.accessibleTextProperty().bind(label.textProperty());
         label.setMaxWidth(Double.MAX_VALUE);
         input.setMaxWidth(Double.MAX_VALUE);
         GridPane.setHgrow(input, Priority.ALWAYS);

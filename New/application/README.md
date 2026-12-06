@@ -1,5 +1,11 @@
 # Footprint Lens — Application Runtime & Build Guide
 
+The default Maven and `run-app` entry points open the D6 desktop experience.
+See the [quick guide and browser companion instructions](../../docs/experience/README.md)
+for the keyboard shortcuts, view options and scoped export workflow. The
+[D4–D7 trajectory](../../docs/experience/trajectory.md) links to the
+assessment criteria and evaluation decision.
+
 **Application:** Footprint Lens Desktop System  
 **Language & Platform:** Java 21+ / JavaFX 21+  
 **Architecture:** Clean Layered Architecture (`in.carbon.core` decoupled from `in.carbon.ui`)  
@@ -54,9 +60,18 @@ mvn javafx:run
 ```
 
 ### Custom Data Store Location:
-By default, the application saves user records to `~/.footprint-lens/records.csv`. For an isolated test run that does not modify your personal profile:
+By default, D6 saves records to `~/.footprint-lens/d6-records.csv`. From
+the packaged launcher, use `--demo` for a disposable dataset. To use a
+named test store in a Maven launch, pass the property to the launched
+Java process through its environment. For example, on PowerShell:
 ```powershell
-mvn javafx:run -Dfootprint.lens.store="./test-records.csv"
+$previousJavaOptions = $env:JAVA_TOOL_OPTIONS
+try {
+    $env:JAVA_TOOL_OPTIONS = '-Dfootprint.lens.store=./test-records.csv'
+    mvn javafx:run
+} finally {
+    $env:JAVA_TOOL_OPTIONS = $previousJavaOptions
+}
 ```
 
 ---
