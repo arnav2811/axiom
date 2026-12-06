@@ -17,3 +17,13 @@ for the platform steps and evidence. D7 uses this exact D6 ZIP.
 The bundles include OpenJFX 23.0.1 under GPLv2 with the Classpath Exception.
 The matching [upstream source and licences](./openjfx-23.0.1-source.tar.gz)
 are available alongside them. This is the official [23.0.1 GA revision](https://github.com/openjdk/jfx23u/tree/807712d13e7120957003e94545ff4358d25e5f27).
+
+## D6 Experience preview
+
+[Footprint_Lens_D6_Experience.zip](./Footprint_Lens_D6_Experience.zip) includes
+the enhanced JavaFX app and responsive browser companion. The [source revision](https://github.com/arnav2811/axiom/commit/bd1a910f84846d6edec9b323ea5833a3fa2be412)
+was packaged and replayed with synthetic data. The ZIP digest is
+`f24e33e00c3fe8f5596a48ae4bcaacb1d1b203341a374b34a592ac4ee68ed52d`.
+Use `Run-D6.cmd` or `sh Run-D6.sh` for the desktop preview and
+`companion/index.html` for the browser preview. The companion reads a selected
+scoped CSV locally. D7's study protocol still identifies the earlier D6 ZIP.
