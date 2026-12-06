@@ -89,3 +89,14 @@ caps, SEQ, SUS and acceptance denominators for T1–T7.
 The final evaluation and recommendations depend on observed, consented
 in-person sessions. Record the results of browser and desktop engineering
 runs against the candidate tested. [D7 requirements and evidence](../D7/rubric-evidence-matrix.md)
+
+## Verified engineering evidence
+
+- [Desktop regressions](evidence/desktop-regression.txt) and [guide and display checks](evidence/desktop-guidance.txt)
+  cover keyboard focus, input preservation, reflow and saved-record behavior.
+- [Browser export and layout checks](evidence/companion-check.txt) cover the
+  responsive views, keyboard and emulated touch, scoped exports and offline
+  operation after the page loads.
+- [Exact D6 Experience archive checks](evidence/packaged-preview.txt) include
+  the archive digest, packaged desktop checks and all seven original D7 routes
+  rehearsed with the fictional presets. This supports the candidate decision.

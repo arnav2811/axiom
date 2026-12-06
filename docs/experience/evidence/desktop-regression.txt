@@ -1,0 +1,41 @@
+Integrated source build and JavaFX desktop regression
+Command: mvn clean verify, followed by the listed application probes on Linux Xvfb.
+Each probe used a temporary fictional fixture.
+[INFO] Tests run: 73, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Finished at: 2026-12-06T09:51:49+05:30
+
+Run: 2026-12-06 09:51:49 IST
+openjdk version "21.0.13" 2026-10-20
+Scenario: AccessibleDesktop
+PASS: F1, modal keyboard isolation, Escape focus return, guide route and navigation shortcuts
+PASS: Hindi guide route, keyboard display settings, 18px fields, reversible reflow, inherited dialog theme and no record write
+Scenario: KeyboardAcceptance
+PASS D4 navigation — Ctrl/Command shortcuts focused the workflows and F1/Escape preserved focus and the empty store
+PASS T1.1 / AT01 — Blank quantity showed inline feedback, restored focus and wrote no record
+PASS T1.1 / T1.7 — Tab/Space surfaced inline validation, restored input focus and wrote no record
+PASS T1.2 / T1.4 — Household preview reported 98.40 kg CO2e and full illustrative provenance; editing retained the draft
+PASS T1.3 — Keyboard action inspection explained protection while retaining the physical estimate
+PASS T1.4 — User-supplied factor stayed distinct from the illustrative fixture in preview, CSV and inspector
+PASS T1.6 / AT04 — Blocked file replacement retained the draft and left both earlier records intact
+PASS T1.5 — Repair/reuse was recorded descriptively without numeric credit
+PASS T1.6 / T1.8 — A new app instance reopened the isolated CSV and preserved estimate, provenance and protection
+D4 desktop acceptance: PASS (synthetic fixture, automated keyboard, isolated CSV)
+Scenario: D5Scenarios
+PASS T7 / CR-01 / CR-02 — 109.20 kg CO2 and INR 1344.00; independent live edits, provenance, byte-identical cancel
+PASS T6 / CR-03 — activate preset, activate Save: 2 actions, 0.19 s automated; preset carries no saved assumptions
+PASS CR-04 — English/Hindi switches at 780×670 preserve draft, scope, protection and Devanagari decimal; keyboard recovery and reverse traversal
+PASS CR-01 / US-06 — 120 L → 8 modelled 15 L buckets, no emissions; kWh and litres saved consecutively
+PASS US-05 / US-06 — four records reopened, distinct household CO2 and CO2e totals, personal water excluded
+Scenario: D6Scenarios
+PASS CR-05 — March boundary, household scope, distinct CO2 and CO2e with true zero, unavailable water and empty/invalid months
+PASS review navigation — compact shortcut focused the comparison field; month paging retained scope and cleared temporary own use
+PASS CR-06 — 168 to 147 kWh using the same factor and tariff, difference 15.04 kg CO2 and INR 168; invalid, protected and factorless cases guarded
+PASS CR-07 — explicit 40 kWh alongside unchanged communal 168 kWh, revoke, record change and tab exit
+PASS US-08 / AT08 — three choices available, Defer recorded for this session, no second prompt, protection overrides
+PASS CR-08 — Escape cancels without a file, source filename refused, four March household rows exported with units and provenance
+PASS release journey — Hindi review at 780 by 670 retained month, then inherited preview/save produced a session personal record
+PASS CR-07 — old personal history stayed hidden, a new personal entry was visible during its own session, and restart hid it without deleting it
+Footprint Lens core smoke: PASS (10 checks)
+
+JavaFX reported classpath loading and GTK resize diagnostics under Xvfb. The keyboard and layout assertions completed.

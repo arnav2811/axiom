@@ -38,4 +38,6 @@ separately. Record entry and editing, what-if comparisons, own-use consent
 and CSV export are available in the desktop application.
 
 Use the [D4–D7 trajectory](trajectory.md) to see how these changes map to each
-increment and to the pre-session D7 candidate decision.
+increment and to the pre-session D7 candidate decision. See the
+[desktop guide](evidence/desktop-guide.png), [large-text view](evidence/desktop-large-contrast.png)
+and [browser layouts](evidence/companion-layouts.png) in the engineering run.
