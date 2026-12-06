@@ -1,5 +1,7 @@
 # D7 Decision and Disagreement Log
 
+> Historical generated draft. The [current D7 pack](../d7-report.md) supersedes these earlier methods, sample claims and materials. Use the current forms and submitted D3 protocol for the actual study.
+
 > **⚠ FICTIONAL RECONSTRUCTION:** This log is a simulated record of team decisions for assessment portfolio completeness.
 
 ---

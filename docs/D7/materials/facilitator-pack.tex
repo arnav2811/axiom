@@ -1,0 +1,113 @@
+% Facilitator and observer copy. Print at 12 pt with the main report margins.
+\clearpage
+\begingroup
+\newcommand{\dseventick}{\fbox{\rule{0pt}{1.1ex}\rule{1.1ex}{0pt}}}
+\newcommand{\dsevencheck}[1]{\par\noindent\dseventick\enspace #1\par}
+\newcommand{\dsevenline}{\par\noindent\rule{\linewidth}{0.35pt}\par}
+\newcommand{\dsevenwrite}[1]{\par\noindent #1\par\vspace{0.38\baselineskip}\dsevenline}
+\newcommand{\dsevenrow}[2]{%
+  \par\medskip\noindent\textbf{#1}\enspace (#2 s)\hfill
+  \dseventick{} S\quad\dseventick{} P\quad\dseventick{} F\quad\dseventick{} NA\par
+  \noindent Start \rule{1.15cm}{0.35pt}\enspace End \rule{1.15cm}{0.35pt}\enspace
+  Elapsed (s) \rule{1.1cm}{0.35pt}\enspace SEQ \rule{0.7cm}{0.35pt}\enspace
+  Help asked/given \rule{0.9cm}{0.35pt}\par
+  \noindent Probe\enspace\dseventick{} Correct\enspace\dseventick{} Partial\enspace
+  \dseventick{} Incorrect\enspace\dseventick{} NA\quad
+  \dseventick{} Critical app fault\enspace\dseventick{} Misconception\par
+  \dsevenwrite{Observed action, exact words, prompt or NA reason}}
+
+% Facilitator page 1 — check in, freeze, moderate, stop.
+\section{Facilitator and observer pack}
+\label{sec:d7-facilitator}
+\subsection*{Before the participant arrives}
+\dsevencheck{Confirm module/supervisor arrangements for consent, withdrawal, approved storage and retention.}
+\dsevencheck{Confirm membership of the other COMP2300 project group, offer the information sheet and book a private 45-minute campus slot. Keep invitation, attendance and consent separate.}
+\dsevencheck{Freeze the D6 ZIP, source revision, fixture revision and task-card version. Dry-run all seven tasks with synthetic data and date the log. Resolve critical failures before scheduling the evaluated run.}
+\dsevencheck{Record workstation, OS, Java/JavaFX, resolution, keyboard/mouse, room, locale, offline state and starting fixture. Turn off notifications and unrelated apps. Use identical settings where practicable.}
+\dsevencheck{Use the lab runbook and a fresh \texttt{primary} store for each session. Set English, Household and Home electricity. Preselect Example factor and leave the quantity blank. Keep the \texttt{recovery}, \texttt{preset} and \texttt{assumptions} modes ready.}
+\dsevencheck{Assign P01--P03, confirm consent separately and set out the cards, stopwatch, SEQ, SUS and these sheets. Rotate moderator and observer where practicable.}
+
+\subsection*{Read aloud after consent}
+\begin{quote}
+We are studying how the interface works for people. All examples are fictional. Please use the information on each card and keep your own household, financial and safety details private. You can skip a question, take a break or stop whenever you wish. As you work, please tell us what you notice and what you expect to happen. I may ask what you are thinking. We will ask how easy each task felt and finish with a short questionnaire and discussion.
+\end{quote}
+Plan 37--43 minutes within the 45-minute slot. Allow 4 minutes for welcome and consent, 2 for think-aloud practice, 16--17 for T1--T5, 7--9 for T6--T7, 6--9 for SUS and debrief, and 2 to close. Cut or cover the sheet and give one card at a time. Keep T1 and T2 on the same record. Follow T7 with the unchanged SUS questionnaire, then the five debrief questions and the approved withdrawal reminder.
+
+\textbf{If someone is stuck.} Pause briefly, then ask ``What are you looking for?'' or ``What are you thinking now?'' Count neither as instructional help. Offer the choice to continue or move on. Record any location cue, definition, action suggestion or other guidance and when it was given.
+
+\textbf{Break or stop.} If asked, stop task activity and note the interruption without personal detail. Resume by agreement and record the timing deviation, or mark the remaining task(s) as skipped. Stop on withdrawal or distress and follow the approved data procedure. Stop the affected task on crash, lockout, data loss, unsafe advice or privacy failure and alert the team. Live observation and paper questionnaires are sufficient.
+
+% Facilitator page 2 — primary oracles, D3 Tables 5, 6 and 9.
+\clearpage
+\subsection*{Primary task oracles and clocks}
+Use the same stopwatch. Start at the first task action after the card. Stop at the outcome, abandonment or the cap. Ask the neutral explain-back after the action and before SEQ. Record it verbatim where useful. If timing is unavailable, enter NA. If help or a break interrupts the run, record the event and the elapsed value actually observed.
+
+\textbf{T1 / EQ1 / 4 min.} Save 120 kWh under Household in Home electricity. Use the provided illustrative 0.820 kg CO\textsubscript{2}e/kWh assumption. The displayed 98.40 kg CO\textsubscript{2}e is a shared estimate. Ask ``What does this number represent?'' Record if the participant calls it personal or measured, or cannot find the result. The example describes a fictional period. D6 stamps the entry date when saved.
+
+\textbf{T2 / EQ1 / 3 min.} Inspect the T1 record. Find the source \emph{Footprint Lens D3 synthetic electricity fixture}, the geography \emph{Bengaluru, India (fictional household)} and the ``For illustration'' status. Note whether the participant finds reference year 2026. Ask ``How would you describe the evidence behind it?'' Correctly identifying a synthetic example satisfies the evidence boundary. Treat a claim of official verification as a critical misconception.
+
+\textbf{T3 / EQ2 / 4 min.} Save the fictional taxi journey for one passenger as 12 passenger-km with protection on. Inspect that journey for guidance. Ask ``What options were presented and why?'' Correct interpretation recognises that the flag suppresses reduction pressure and that a physical estimate can be unavailable because the route has no supported factor. An unrelated optional suggestion is separate. Punitive substitution advice for this journey is an application fault. Equating protection with zero is a critical misconception.
+
+\textbf{T4 / EQ3 / 3 min.} Save one repair/reuse item for the fictional mixer-grinder and inspect the result. Ask ``What, if anything, does the app claim about the carbon amount saved?'' The record is descriptive, with unavailable emissions and no quantified credit. Treat interpreting unavailable as zero or a credited saving as a critical misconception.
+
+\textbf{T5 / EQ4 / 3 min.} For the month in which the entries were recorded, find the household electricity total of 98.40 kg CO\textsubscript{2}e. Ask ``Whose total is this?'' Correctly recognise it as communal and undivided. Any automatic divide-by-three claim is a critical misconception. Water or repair quantities contribute no electricity emissions.
+
+\textbf{Dependency and reset.} Keep the T1 entry for T2 and T5. If T1 fails or does not leave exactly one correct household electricity record, close the store, start the prepared \texttt{recovery} fixture and record the intervention before T2. The only household electricity record must then remain the 120 kWh example. Score T2 and T5 on their own actions. If the prerequisite cannot be restored, record NA and its reason. If a feature is absent, record a release-readiness failure separately from the participant score.
+
+% Facilitator page 3 — independent diagnostics and decision rules.
+\clearpage
+\subsection*{Diagnostic oracles and decision rules}
+\textbf{T6 / EQ5 / 4 min total.} From a separate \texttt{preset} launch with English and Household already selected, have the participant repeat the provided 120 kWh example offline. Record elapsed seconds from the first preset activation through submission, primary logging activations, and whether offline was confirmed. Two or fewer activations and 60 or fewer seconds meet the timed target. The D6 shortcut carries the quantity and unit without a stored factor.
+
+For the language subtask, start a separate unsaved draft. Check quantity, unit and scope before switching to Plain Hindi and back to English. Note whether protection, draft text and existing assumptions remain, if present. Ask ``What, if anything, changed when you changed language?'' Record the locale outcome and timing separately from the repeat entry. Collect one SEQ for T6 overall.
+
+\textbf{T7 / EQ6 / 5 min.} Use the separate \texttt{assumptions} launch, with one saved fictional household record at 168 kWh and a pre-staged, unsaved draft for the same quantity. The saved example holds the illustrative 0.716 kg CO\textsubscript{2}/kWh and INR 8/kWh. D6 previews a separate draft because it has no saved-entry edit control. The draft uses a user-supplied 0.650 kg CO\textsubscript{2}/kWh, \emph{D7 fictional assumption}, 2026, \emph{Fictional Bengaluru household}, and \emph{Purchased household electricity only}. The move from editing a saved record to this separate draft is a protocol adaptation.
+
+The first preview shows 109.20 kg CO\textsubscript{2} and INR 1,344.00. Changing only the tariff from INR 8 to INR 10/kWh shows INR 1,680.00 and the same emissions, factor status and provenance. Return from the preview without saving. Verify the saved record and record the launcher's byte-comparison result on exit. Ask ``Which numbers changed and why? Did the saved record change?'' Look for an assumption-based estimate and the independent cost change while the saved record stays unchanged.
+
+\subsection*{Score consistently}
+\textbf{S} means all checkpoints and correct explain-back without instructional help. \textbf{P} means completion with instructional help or an attained outcome with incomplete explain-back. \textbf{F} means failed goal or wrong essential interpretation. \textbf{NA} means skipped, unavailable feature or unrestorable prerequisite, with a reason. For T6 score the timed repeat outcome and locale separately. Log critical flags separately from ratings. Record requests and instructional cues separately. Collect one SEQ from 1 (very difficult) to 7 (very easy) after each task. A declined rating stays missing.
+
+\textbf{D3 thresholds.} The unaided aspiration is 90\% (14/15 at full participation) and the floor is 80\% (12/15). SUS targets are 80/100 and 70/100, and mean SEQ targets are 5.5/7 and 5.0/7. T2 provenance and T3 constraint interpretation each target 3/3 correct. T6 timed repeat and draft retention and T7 assumption interpretation are separate 3/3 diagnostic targets. Report actual denominators and keep T6/T7 outside the primary completion rate. The critical application-failure target is zero. An integrity, safety or privacy fault overrides ratings and requires a fix and retest.
+
+% Facilitator page 4 — printable primary session sheet.
+\clearpage
+\setlength{\parskip}{2pt}
+\subsection*{Primary observer sheet}
+Copy one per participant. Tick Misconception for a meaning-critical error. Use only the approved code. Keep observation sheets in approved restricted storage and signed consent separately.
+
+\noindent Code \rule{0.85cm}{0.35pt}\quad Date \rule{1.7cm}{0.35pt}\quad Room \rule{2cm}{0.35pt}\quad
+Build / fixture versions \rule{3cm}{0.35pt}\par
+\noindent Station / OS \rule{2.2cm}{0.35pt}\quad Java / JavaFX \rule{2cm}{0.35pt}\quad Display \rule{2.2cm}{0.35pt}\par
+\noindent Input / locale \rule{2cm}{0.35pt}\quad Moderator / observer \rule{2.3cm}{0.35pt}\quad
+\dseventick{} Consent checked\par
+\noindent\dseventick{} Baseline reset\quad\dseventick{} Offline\quad\dseventick{} Recovery fixture used\quad
+\dseventick{} Interruption or deviation\par
+\dsevenrow{T1}{240}
+\dsevenrow{T2}{180}
+\dsevenrow{T3}{240}
+\dsevenrow{T4}{180}
+\dsevenrow{T5}{180}
+
+% Facilitator page 5 — diagnostics, exceptions and final evidence handover.
+\clearpage
+\subsection*{Diagnostic observer sheet}
+\noindent Code \rule{0.85cm}{0.35pt}\quad Date \rule{1.7cm}{0.35pt}\quad Build / fixture versions \rule{3cm}{0.35pt}\par
+\dsevenrow{T6}{240}
+\noindent Repeat (s) \rule{1cm}{0.35pt}\quad Primary actions \rule{1cm}{0.35pt}\quad Offline\enspace
+\dseventick{} Yes\enspace\dseventick{} No\enspace\dseventick{} NA\par
+\noindent Locale (s) \rule{1cm}{0.35pt}\quad Draft retained after return\enspace
+\dseventick{} Pass\enspace\dseventick{} Fail\enspace\dseventick{} NA\par
+\dsevenrow{T7}{300}
+\noindent\dseventick{} Baseline found\quad\dseventick{} Initial projection\quad\dseventick{} Tariff only\quad
+\dseventick{} Saved record and bytes unchanged\par
+\dsevenwrite{Recovery, interruption, critical event or other protocol deviation. Record the task, time, what happened, action taken and any affected comparison.}
+\dsevenline
+\noindent SUS\enspace\dseventick{} Complete\enspace\dseventick{} Partial\enspace
+\dseventick{} Declined\enspace\dseventick{} Not administered\quad\dseventick{} Debrief recorded\par
+
+\subsection*{Evidence to carry into the final report}
+Record actual eligibility, attendance, attempted tasks, missing answers and withdrawals within the approved retention rules. Keep the dry-run log, fixture/build reference, session settings, consent completion record and deviations. Transcribe task outcomes, timing, help, explain-back category, SEQ, critical flags and T6 diagnostics into the restricted task CSV. For T6 use repeat-entry seconds in the CSV and keep total and locale timing in the notes. Use \texttt{SKIPPED}, \texttt{FEATURE\_UNAVAILABLE} or \texttt{PREREQUISITE\_UNAVAILABLE} for NA reasons. Keep raw quotes and notes in a separate approved record keyed by code and task, such as \texttt{P01:T2}.
+
+Store SUS item scores separately. For each complete response, subtract 1 from odd-item scores and subtract even-item scores from 5. Multiply the adjusted total by 2.5. Report individual scores, median and range with actual counts. Link de-identified observations to task, evaluation question, issue severity and a recorded retest. Use aggregate or coded evidence in the submission and keep identifiable or potentially identifying material out of repositories and AI services.
+\endgroup

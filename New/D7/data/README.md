@@ -1,6 +1,7 @@
-# D7 evaluation data
+# D7 observation records
 
-No participant data is stored here. Add only de-identified records after the
-approved study has actually occurred. Keep consent records separate and do not
-commit names or sensitive information. The analysis script must report missing
-rows and denominators rather than converting absent observations to zero.
+Keep real task, consent and questionnaire records in the approved restricted
+study location. The repository holds only blank forms and scoring code. The
+[current scoring instructions](../../../docs/D7/analysis/README.md) provide
+the paired task and questionnaire templates. The CSV beside this README is
+a historical blank template.

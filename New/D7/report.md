@@ -1,5 +1,7 @@
 # D7 report — Evaluation and recommendations
 
+> Historical generated draft. The [current D7 pack](../../docs/D7/d7-report.md) supersedes these earlier methods, sample claims and materials. Use the current forms and submitted D3 protocol for the actual study.
+
 **Status:** complete review-ready report framework; participant results pending.
 **Product stage:** final evaluation-ready working item.
 
