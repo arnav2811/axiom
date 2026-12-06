@@ -118,6 +118,18 @@ Source and pom.xml are under source/. Run mvn -B clean verify there on
 Java 21 to rebuild. A first build needs the standard Maven dependencies.
 """
 
+EXPERIENCE_D6 = """
+Experience preview
+
+Use Guide (F1) for shortcuts and Display for larger text or high
+contrast. Monthly review has month controls and links to each review step.
+Open companion/index.html in a browser to review the fictional example or
+an explicitly exported D6 audit CSV on that device. The companion reads
+the chosen file inside the browser tab.
+
+Keep this preview separate from the frozen D7 study ZIP.
+"""
+
 
 def launcher(template, increment, jar_name):
     options = "-Dfootprint.lens.d4-only=true " if increment == 4 else ""
@@ -149,7 +161,10 @@ def main():
     parser.add_argument("--jar", required=True, type=Path, help="JAR produced by mvn clean verify")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--cache", required=True, type=Path, help="JavaFX artifact download cache")
+    parser.add_argument("--experience", action="store_true", help="Include the D6 browser companion")
     args = parser.parse_args()
+    if args.experience and args.increment != 6:
+        parser.error("--experience requires --increment 6")
     if not zipfile.is_zipfile(args.jar):
         parser.error("--jar must be a built application JAR")
 
@@ -165,7 +180,13 @@ def main():
             increment = args.increment
             prefix = f"Footprint-Lens-D{increment}/"
             jar_name = f"footprint-lens-d{increment}.jar"
-            archive.writestr(prefix + "README.txt", {4: README_D4, 5: README_D5, 6: README_D6}[increment])
+            readme = {4: README_D4, 5: README_D5, 6: README_D6}[increment]
+            if args.experience:
+                readme += EXPERIENCE_D6
+                for name in ("index.html", "styles.css", "csv.js", "app.js"):
+                    relative = Path("companion") / name
+                    archive.write(APP / relative, prefix + relative.as_posix())
+            archive.writestr(prefix + "README.txt", readme)
             if increment == 6:
                 archive.write(PROJECT / "docs/D6/user-guide.md", prefix + "User-Guide.md")
             archive.writestr(prefix + f"Run-D{increment}.sh", launcher(UNIX_RUNNER, increment, jar_name))

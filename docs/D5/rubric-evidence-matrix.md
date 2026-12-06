@@ -38,3 +38,8 @@ do not supply later sprint burndown points, team hours, or human sign-off.
 
 The frozen ZIP passed its bundled core and desktop scenarios against the
 extracted application JAR on Linux. [Packaged rerun](evidence/packaged-rerun.txt).
+
+The accessibility follow-up extends CR-04 with bilingual guidance,
+view settings and a reflowing entry layout. Replay draft preservation
+and the CR-03 two-action route on the updated candidate.
+[D5 follow-up and acceptance gates](../experience/trajectory.md#d5--use-a-familiar-language-and-a-comfortable-view)

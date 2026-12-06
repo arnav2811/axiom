@@ -39,3 +39,8 @@ At the next acceptance check, Keshav can attach the D4 revision, archive hash an
 The original D4 ZIP replayed its bundled core and desktop keyboard checks on
 5 December against the extracted JAR. This adds package-level evidence for
 T1.8 and reproduces the linked verification cases. [Exact ZIP rerun](evidence/packaged-rerun.txt).
+
+The accessibility follow-up extends T1.7 with a guided entry route and
+explicit keyboard navigation. Use its candidate-specific focus, help and
+small-window checks when assessing the updated build.
+[D4 follow-up and acceptance gates](../experience/trajectory.md#d4--find-and-finish-the-core-flow)

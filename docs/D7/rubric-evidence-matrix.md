@@ -13,3 +13,9 @@ The report PDF includes the method, analysis specification and all blank
 materials in one file. The results and discussion are reserved for real data.
 A technical dry run can establish that the tasks are practicable on the
 frozen release. It contributes zero participant observations.
+
+The accessibility follow-up records a candidate choice before the lab.
+If the newer desktop build is adopted, freeze and replay it before
+collecting the same T1–T7 evidence. Keep browser and accessibility
+diagnostics separate from the primary analysis.
+[D7 candidate and study controls](../experience/trajectory.md#d7--confirm-the-candidate-before-the-lab)

@@ -5,6 +5,12 @@ submitted D3 contains an earlier report of verbal interest. Attendance,
 eligibility checks, consent and observations are all to be recorded
 individually during the approved D7 process.
 
+The [accessibility trajectory](../experience/trajectory.md#d7--confirm-the-candidate-before-the-lab)
+documents the choice available before data collection. The current protocol
+and launcher continue to identify the original frozen desktop ZIP. A
+replacement requires a dated candidate decision, a new digest and a check
+of all seven original routes before the first participant session.
+
 Before inviting or scheduling, agree the storage location, retention,
 withdrawal route and deadline, permitted reporting and contact details
 with the module/supervisor. Give every prospective participant the final
