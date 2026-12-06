@@ -10,11 +10,13 @@ import in.carbon.core.OwnDataView;
 import in.carbon.core.ScenarioComparison;
 import in.carbon.core.Scope;
 import in.carbon.core.Workspace;
+import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
+import javafx.geometry.Bounds;
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
+import javafx.geometry.VPos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
@@ -28,8 +30,7 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
@@ -51,6 +52,8 @@ import java.util.function.Supplier;
 /** The release review, with read-only scenario and own-use projections scoped to the selected rows. */
 final class D6ReviewPane extends ScrollPane {
     private static final String BUNDLE = "in.carbon.ui.D6Messages";
+    private static final YearMonth EARLIEST_MONTH = YearMonth.of(0, 1);
+    private static final YearMonth LATEST_MONTH = YearMonth.of(9999, 12);
     private final Stage owner;
     private final Workspace workspace;
     private final Supplier<List<Activity>> visibleActivities;
@@ -63,6 +66,7 @@ final class D6ReviewPane extends ScrollPane {
     private final Slider alternativeSlider = new Slider(0, 1, 0);
     private final TextField ownInput = numericInput("d6-own-input");
     private final Label periodStatus = output("d6-period-status");
+    private final Label comparisonSelection = output("d6-comparison-selection");
     private final Label assumptions = output("d6-assumptions");
     private final Label baseline = output("d6-baseline");
     private final Label alternate = output("d6-alternate");
@@ -80,6 +84,8 @@ final class D6ReviewPane extends ScrollPane {
     private final Button choose;
     private final Button defer;
     private final Button notFeasible;
+    private final Button previousMonth;
+    private final Button nextMonth;
     private YearMonth selectedMonth;
     private ScenarioComparison currentComparison;
     private String compareMessage;
@@ -106,10 +112,14 @@ final class D6ReviewPane extends ScrollPane {
         totals.setPrefHeight(144);
         totals.setPlaceholder(label("groups.empty"));
         totals.setCellFactory(list -> new ListCell<>() {
+            {
+                setWrapText(true);
+                maxWidthProperty().bind(Bindings.max(0, list.widthProperty().subtract(26)));
+            }
+
             @Override
             protected void updateItem(String value, boolean empty) {
                 super.updateItem(value, empty);
-                setWrapText(true);
                 setText(empty ? null : value);
             }
         });
@@ -117,6 +127,11 @@ final class D6ReviewPane extends ScrollPane {
         records.setPrefHeight(137);
         records.setPlaceholder(label("records.empty"));
         records.setCellFactory(list -> new ListCell<>() {
+            {
+                setWrapText(true);
+                maxWidthProperty().bind(Bindings.max(0, list.widthProperty().subtract(26)));
+            }
+
             @Override
             protected void updateItem(Activity value, boolean empty) {
                 super.updateItem(value, empty);
@@ -134,20 +149,39 @@ final class D6ReviewPane extends ScrollPane {
         choose = button("coaching.choose", "d6-choose", () -> decide(ActionDecision.CHOSEN));
         defer = button("coaching.defer", "d6-defer", () -> decide(ActionDecision.DEFERRED));
         notFeasible = button("coaching.notfeasible", "d6-not-feasible", () -> decide(ActionDecision.NOT_FEASIBLE));
+        previousMonth = button("month.previous", "d6-previous-month", () -> changeMonth(-1));
+        nextMonth = button("month.next", "d6-next-month", () -> changeMonth(1));
+        Button currentMonth = button("month.current", "d6-current-month", () -> month.setText(YearMonth.now().toString()));
 
-        VBox summary = card(heading("period"), horizontal(field("month", month), field("scope", scope)),
-                label("session.help"), periodStatus, heading("groups"), label("partial"), totals, heading("records"), records);
-        VBox comparison = card(heading("compare"), label("compare.help"),
-                horizontal(field("alternative", alternative), compare),
+        Label recordHeading = heading("records");
+        recordHeading.setLabelFor(records);
+        Label totalsHeading = heading("groups");
+        totalsHeading.setLabelFor(totals);
+        Label comparisonHeading = heading("compare");
+        comparisonHeading.setId("d6-comparison-heading");
+        Label ownHeading = heading("own");
+        Label coachingHeading = heading("coaching");
+        Label exportHeading = heading("export");
+        VBox navigation = card(heading("nav.heading"), label("nav.help"), wrapping(
+                button("nav.records", "d6-jump-records", () -> jump(recordHeading, records)),
+                button("nav.compare", "d6-jump-compare", () -> jump(comparisonHeading, alternative)),
+                button("nav.own", "d6-jump-own", () -> jump(ownHeading, ownInput)),
+                button("nav.coaching", "d6-jump-coaching", () -> jump(coachingHeading, choose)),
+                button("nav.export", "d6-jump-export", () -> jump(exportHeading, export))));
+        VBox summary = card(heading("period"), wrapping(field("month", month), field("scope", scope)),
+                wrapping(previousMonth, currentMonth, nextMonth),
+                label("session.help"), periodStatus, totalsHeading, label("partial"), totals, recordHeading, records);
+        VBox comparison = card(comparisonHeading, comparisonSelection, label("compare.help"),
+                wrapping(field("alternative", alternative), compare),
                 field("compare.slider", alternativeSlider), assumptions,
-                horizontal(measure("compare.base", baseline), measure("compare.alt", alternate), measure("compare.delta", difference)),
+                wrapping(measure("compare.base", baseline), measure("compare.alt", alternate), measure("compare.delta", difference)),
                 label("compare.preview"));
-        VBox own = card(heading("own"), label("own.help"), sharedOutput,
-                field("own.input", ownInput), horizontal(grant, revoke), ownOutput);
-        VBox coaching = card(heading("coaching"), label("coaching.help"), challengeOutput,
-                horizontal(choose, defer, notFeasible), decisionOutput);
-        VBox exporting = card(heading("export"), label("export.help"), export, exportStatus);
-        VBox content = new VBox(13, summary, comparison, own, coaching, exporting);
+        VBox own = card(ownHeading, label("own.help"), sharedOutput,
+                field("own.input", ownInput), wrapping(grant, revoke), ownOutput);
+        VBox coaching = card(coachingHeading, label("coaching.help"), challengeOutput,
+                wrapping(choose, defer, notFeasible), decisionOutput);
+        VBox exporting = card(exportHeading, label("export.help"), export, exportStatus);
+        VBox content = new VBox(13, navigation, summary, comparison, own, coaching, exporting);
         content.setPadding(new Insets(18));
         setContent(content);
 
@@ -173,6 +207,35 @@ final class D6ReviewPane extends ScrollPane {
         refresh();
     }
 
+    void focusFilters() {
+        setVvalue(getVmin());
+        month.requestFocus();
+    }
+
+    private void changeMonth(int step) {
+        if (selectedMonth != null) {
+            YearMonth target = selectedMonth.plusMonths(step);
+            if (!target.isBefore(EARLIEST_MONTH) && !target.isAfter(LATEST_MONTH)) {
+                month.setText(target.toString());
+            }
+        }
+    }
+
+    private void jump(Label heading, Node action) {
+        (action.isDisabled() ? heading : action).requestFocus();
+        Platform.runLater(() -> {
+            applyCss();
+            layout();
+            Node content = getContent();
+            Bounds target = content.sceneToLocal(heading.localToScene(heading.getBoundsInLocal()));
+            double travel = content.getLayoutBounds().getHeight() - getViewportBounds().getHeight();
+            if (travel > 0) {
+                double fraction = Math.clamp((target.getMinY() - 12) / travel, 0, 1);
+                setVvalue(getVmin() + (getVmax() - getVmin()) * fraction);
+            }
+        });
+    }
+
     void refresh() {
         clearOwnUse();
         exportMessage = null;
@@ -188,6 +251,8 @@ final class D6ReviewPane extends ScrollPane {
     }
 
     private void renderPeriod() {
+        previousMonth.setDisable(selectedMonth == null || selectedMonth.equals(EARLIEST_MONTH));
+        nextMonth.setDisable(selectedMonth == null || selectedMonth.equals(LATEST_MONTH));
         if (selectedMonth == null) {
             totals.getItems().clear();
             periodStatus.setText(text("month.help"));
@@ -242,6 +307,8 @@ final class D6ReviewPane extends ScrollPane {
 
     private void renderComparison() {
         Activity selected = selected();
+        comparisonSelection.setText(selected == null ? text("compare.none") : text("compare.selected") + " · "
+                + recordText(selected));
         boolean protectedRecord = selected != null && selected.protectedChoice();
         boolean canCompare = selected != null && !protectedRecord && selected.factor() != null;
         compare.setDisable(!canCompare);
@@ -349,7 +416,7 @@ final class D6ReviewPane extends ScrollPane {
                 + " · " + snapshot.count() + " " + text("count"));
         var pane = dialog.getDialogPane();
         pane.setId("d6-export-dialog");
-        pane.getStylesheets().setAll(owner.getScene().getStylesheets());
+        DesktopViewOptions.copyTo(pane, owner.getScene());
         TextField destination = new TextField(Path.of(System.getProperty("user.home"),
                 "footprint-lens-" + snapshot.month() + "-" + snapshot.scope().name().toLowerCase(Locale.ROOT) + ".csv").toString());
         destination.setId("d6-export-path");
@@ -368,7 +435,9 @@ final class D6ReviewPane extends ScrollPane {
         pane.getButtonTypes().setAll(cancel, save);
         pane.lookupButton(save).setId("d6-export-save");
         pane.lookupButton(cancel).setId("d6-export-cancel");
-        if (dialog.showAndWait().filter(save::equals).isEmpty()) {
+        boolean confirmed = dialog.showAndWait().filter(save::equals).isPresent();
+        export.requestFocus();
+        if (!confirmed) {
             return;
         }
         try {
@@ -474,6 +543,7 @@ final class D6ReviewPane extends ScrollPane {
         Button button = new Button();
         button.setId(id);
         button.textProperty().bind(Bindings.createStringBinding(() -> text(key), locale));
+        button.setWrapText(true);
         button.setOnAction(event -> action.run());
         return button;
     }
@@ -501,8 +571,7 @@ final class D6ReviewPane extends ScrollPane {
 
     private VBox measure(String key, Label value) {
         VBox box = new VBox(4, label(key), value);
-        box.setPrefWidth(230);
-        HBox.setHgrow(box, Priority.ALWAYS);
+        box.setPrefWidth(190);
         return box;
     }
 
@@ -521,9 +590,9 @@ final class D6ReviewPane extends ScrollPane {
         return field;
     }
 
-    private static HBox horizontal(Node... children) {
-        HBox row = new HBox(11, children);
-        row.setAlignment(Pos.CENTER_LEFT);
+    private static FlowPane wrapping(Node... children) {
+        FlowPane row = new FlowPane(11, 8, children);
+        row.setRowValignment(VPos.CENTER);
         return row;
     }
 
