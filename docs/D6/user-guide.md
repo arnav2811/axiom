@@ -92,3 +92,16 @@ There is no account or automatic sync. Search and filter within the
 selected export. An unavailable estimate means information is missing.
 Do not count it as zero. Return to the desktop app to edit records.
 Close the tab and remove temporary copies from shared devices.
+
+## Read the summary
+
+In **Display**, choose **Dark appearance** for a low-light room or
+**Reduce motion** to skip the tab fade. High contrast takes priority
+over dark appearance. The app restores your preferred appearance when
+you switch high contrast off.
+
+In **Monthly review**, check **Records with estimates** before interpreting
+a total. For example, 3 / 4 means one record has no estimate. A measured
+zero counts towards coverage. Read CO₂ and CO₂e separately. Adding them
+can give a misleading total. If the chosen scope has no records, check
+the selected month and scope before changing any data.

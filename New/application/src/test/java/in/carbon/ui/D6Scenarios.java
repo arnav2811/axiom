@@ -106,9 +106,14 @@ public final class D6Scenarios {
         check(rows.contains("188 kWh") && rows.contains("134.61 kg CO₂")
                 && rows.contains("0.00 kg CO₂e") && rows.contains("120 litres") && rows.contains("Unavailable"),
                 "Monthly scope, metric, zero or unavailable output was incorrect");
+        check(text("d6-mass-CO2").equals("134.61 kg") && text("d6-mass-CO2E").equals("0.00 kg")
+                && text("d6-coverage").equals("3 / 4"), "Incorrect metric or coverage tile");
         screenshot(window.getScene(), "01-monthly.png");
         fx(() -> { choose("d6-scope", Scope.PERSONAL.ordinal()); return null; });
         check(size("d6-records") == 0 && disabled("d6-export"), "Historical personal rows crossed the scope boundary");
+        check(fx(() -> window.getScene().lookup("#d6-coverage") == null
+                && window.getScene().lookup("#d6-mass-CO2") == null), "Stale household snapshot");
+        System.out.println("PASS snapshot — separate metrics, genuine zero, 3/4 coverage and scope reset");
         set("d6-month", "2027-04");
         fx(() -> { choose("d6-scope", Scope.HOUSEHOLD.ordinal()); return null; });
         check(size("d6-records") == 0 && disabled("d6-export"), "Empty month showed stale data");

@@ -60,6 +60,7 @@ final class D6ReviewPane extends ScrollPane {
     private final ObservableValue<Locale> locale;
     private final TextField month = new TextField(YearMonth.now().toString());
     private final ComboBox<Scope> scope = new ComboBox<>(FXCollections.observableArrayList(Scope.values()));
+    private final FlowPane overview = wrapping();
     private final ListView<String> totals = new ListView<>();
     private final ListView<Activity> records = new ListView<>();
     private final TextField alternative = numericInput("d6-alternative");
@@ -162,7 +163,7 @@ final class D6ReviewPane extends ScrollPane {
         Label ownHeading = heading("own");
         Label coachingHeading = heading("coaching");
         Label exportHeading = heading("export");
-        VBox navigation = card(heading("nav.heading"), label("nav.help"), wrapping(
+        VBox navigation = card(heading("nav.heading"), wrapping(
                 button("nav.records", "d6-jump-records", () -> jump(recordHeading, records)),
                 button("nav.compare", "d6-jump-compare", () -> jump(comparisonHeading, alternative)),
                 button("nav.own", "d6-jump-own", () -> jump(ownHeading, ownInput)),
@@ -170,7 +171,7 @@ final class D6ReviewPane extends ScrollPane {
                 button("nav.export", "d6-jump-export", () -> jump(exportHeading, export))));
         VBox summary = card(heading("period"), wrapping(field("month", month), field("scope", scope)),
                 wrapping(previousMonth, currentMonth, nextMonth),
-                label("session.help"), periodStatus, totalsHeading, label("partial"), totals, recordHeading, records);
+                periodStatus, overview, label("session.help"), totalsHeading, label("partial"), totals, recordHeading, records);
         VBox comparison = card(comparisonHeading, comparisonSelection, label("compare.help"),
                 wrapping(field("alternative", alternative), compare),
                 field("compare.slider", alternativeSlider), assumptions,
@@ -254,17 +255,61 @@ final class D6ReviewPane extends ScrollPane {
     private void renderPeriod() {
         previousMonth.setDisable(selectedMonth == null || selectedMonth.equals(EARLIEST_MONTH));
         nextMonth.setDisable(selectedMonth == null || selectedMonth.equals(LATEST_MONTH));
+        overview.getChildren().clear();
         if (selectedMonth == null) {
             totals.getItems().clear();
             periodStatus.setText(text("month.help"));
         } else {
-            totals.getItems().setAll(CarbonService.monthlyReview(visibleActivities.get(), selectedMonth, scope.getValue())
-                    .stream().map(this::summaryRow).toList());
+            var rows = CarbonService.monthlyReview(visibleActivities.get(), selectedMonth, scope.getValue());
+            totals.getItems().setAll(rows.stream().map(this::summaryRow).toList());
+            if (!rows.isEmpty()) renderSnapshot(rows);
             periodStatus.setText(selectedMonth + " · " + text("scope." + scope.getValue().name())
                     + " · " + records.getItems().size() + " " + text("count"));
         }
         export.setDisable(records.getItems().isEmpty());
         exportStatus.setText(exportMessage == null ? "" : text(exportMessage));
+    }
+
+    /** Display independent metrics. An absent metric is never silently converted to zero. */
+    private void renderSnapshot(List<MonthlyCategoryTotal> rows) {
+        Map<String, BigDecimal> masses = new java.util.TreeMap<>();
+        int count = 0;
+        int missing = 0;
+        for (var row : rows) {
+            row.estimatesByMetric().forEach((key, kg) -> masses.merge(key, kg, BigDecimal::add));
+            count += row.recordCount();
+            missing += row.unavailableCount();
+        }
+        for (var entry : masses.entrySet()) {
+            String key = entry.getKey();
+            BigDecimal kg = entry.getValue();
+            String value = kg.signum() > 0 && kg.compareTo(new BigDecimal("0.005")) < 0
+                    ? "<0.01" : rounded(kg);
+            snapshotTile("d6-mass-" + key, text("snapshot.known") + " " + metric(key), value + " kg");
+        }
+        VBox coverage = snapshotTile("d6-coverage", text("snapshot.coverage"), (count - missing) + " / " + count);
+        var bar = new javafx.scene.control.ProgressBar((double) (count - missing) / count);
+        bar.setMaxWidth(Double.MAX_VALUE);
+        bar.setAccessibleText(text("snapshot.coverage") + " " + (count - missing) + " / " + count);
+        coverage.getChildren().add(bar);
+    }
+
+    private VBox snapshotTile(String id, String caption, String value) {
+        Label name = new Label(caption);
+        Label result = new Label(value);
+        result.setId(id);
+        result.getStyleClass().add("snapshot-value");
+        result.setAccessibleText(caption + " " + value);
+        VBox tile = new VBox(4, name, result);
+        tile.setMinWidth(210);
+        tile.prefWidthProperty().bind(overview.widthProperty().subtract(24).divide(3));
+        name.setWrapText(true);
+        result.setWrapText(true);
+        tile.getStyleClass().add("snapshot");
+        if (id.equals("d6-mass-CO2E")) tile.getStyleClass().add("equivalent-tile");
+        if (id.equals("d6-coverage")) tile.getStyleClass().add("coverage-tile");
+        overview.getChildren().add(tile);
+        return tile;
     }
 
     private void resetSelection() {

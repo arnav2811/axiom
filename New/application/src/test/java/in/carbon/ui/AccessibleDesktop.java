@@ -118,11 +118,24 @@ public final class AccessibleDesktop {
         await(() -> dialog("d5-display-dialog") != null, "Display settings did not open");
         Scene options = dialogOnFx("d5-display-dialog");
         await(() -> focus(options, "d5-large-text"), "Initial settings focus missed Large text");
+        focusRequest(options, "d5-dark");
+        keys(KeyCode.SPACE);
+        var dark = javafx.css.PseudoClass.getPseudoClass("dark");
+        await(() -> main.getRoot().getPseudoClassStates().contains(dark)
+                && options.getRoot().getPseudoClassStates().contains(dark), "Dark theme missing");
+        keys(KeyCode.TAB);
+        await(() -> focus(options, "d5-reduce-motion"), "Motion option unreachable");
+        keys(KeyCode.SPACE);
+        await(() -> ((CheckBox) node(options, "d5-reduce-motion")).isSelected(), "Motion option unchanged");
+        screenshot(main, images, "desktop-dark.png");
+        focusRequest(options, "d5-large-text");
         keys(KeyCode.SPACE);
         await(() -> ((CheckBox) node(options, "d5-large-text")).isSelected(), "Space did not enable Large text");
         keys(KeyCode.TAB);
         await(() -> focus(options, "d5-high-contrast"), "Tab did not reach High contrast");
         keys(KeyCode.SPACE);
+        await(() -> !main.getRoot().getPseudoClassStates().contains(dark), "High contrast must override dark");
+        System.out.println("PASS dark theme, reduced-motion control and contrast priority");
         await(() -> modes(main) && modes(options), "Display options were not applied to both windows");
         keys(KeyCode.ESCAPE);
         await(() -> dialog("d5-display-dialog") == null && focus(main, "d5-view-options"),

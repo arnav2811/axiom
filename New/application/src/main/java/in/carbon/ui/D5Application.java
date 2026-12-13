@@ -148,6 +148,7 @@ public class D5Application extends Application {
         status.setId("d5-status");
         status.getStyleClass().add("status-bar");
         status.setWrapText(true);
+        status.setMaxWidth(Double.MAX_VALUE);
         root.setBottom(status);
         Scene scene = new Scene(root, 1080, 790);
         scene.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
@@ -251,6 +252,26 @@ public class D5Application extends Application {
             destinations.add(new Destination(monthly, tabShortcut(KeyCode.DIGIT3), reviewPane::focusFilters,
                     "guide.monthly"));
         }
+        String[] symbols = {
+            "M2 8 H14 M8 2 V14", "M2 3 H14 V14 H2 Z M5 7 H11 M5 10 H9",
+            "M2 14 V9 M8 14 V2 M14 14 V6"
+        };
+        for (int i = 0; i < tabs.getTabs().size(); i++) {
+            var icon = new javafx.scene.shape.SVGPath();
+            icon.setContent(symbols[i]);
+            icon.getStyleClass().add("route-symbol");
+            tabs.getTabs().get(i).setGraphic(icon);
+        }
+        var fade = new javafx.animation.FadeTransition(javafx.util.Duration.millis(145));
+        tabs.getSelectionModel().selectedItemProperty().addListener((obs, old, current) -> {
+            fade.stop();
+            if (old != null) old.getContent().setOpacity(1);
+            if (current == null || view.reduceMotion.get()) return;
+            fade.setNode(current.getContent());
+            fade.setFromValue(.82);
+            fade.setToValue(1);
+            fade.playFromStart();
+        });
         tabs.setId("d5-tabs");
         tabs.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
         return tabs;
@@ -274,7 +295,10 @@ public class D5Application extends Application {
         Dialog<Destination> dialog = new Dialog<>();
         DialogPane pane = configureToolDialog(dialog, "guide.title", "d5-guide-dialog");
         dialog.setResultConverter(button -> null);
-        VBox journeys = new VBox(12, label("guide.intro"));
+        boolean first = visibleActivities().isEmpty() && !loadFailed;
+        Label prompt = heading(first ? "guide.first" : "guide.return");
+        Label context = label(first ? "guide.start" : "guide.intro");
+        VBox journeys = new VBox(10, prompt, context);
         Button firstRoute = null;
         for (Destination destination : destinations) {
             Button open = new Button();
@@ -315,8 +339,20 @@ public class D5Application extends Application {
             view.highContrast.set(selected);
             DesktopViewOptions.copyTo(pane, stage.getScene());
         });
-        VBox settings = new VBox(14, large, contrast, label("display.session"));
-        pane.setContent(toolContent(settings, 145));
+        CheckBox dark = new CheckBox(message("display.dark"));
+        dark.setId("d5-dark");
+        dark.setSelected(view.dark.get());
+        dark.disableProperty().bind(contrast.selectedProperty());
+        dark.setOnAction(event -> {
+            view.dark.set(dark.isSelected());
+            DesktopViewOptions.copyTo(pane, stage.getScene());
+        });
+        CheckBox motion = new CheckBox(message("display.motion"));
+        motion.setId("d5-reduce-motion");
+        motion.setSelected(view.reduceMotion.get());
+        motion.setOnAction(event -> view.reduceMotion.set(motion.isSelected()));
+        VBox settings = new VBox(14, large, contrast, dark, motion, label("display.session"));
+        pane.setContent(toolContent(settings, 244));
         dialog.setOnShown(event -> Platform.runLater(large::requestFocus));
         dialog.showAndWait();
         returnFocus(previous);
@@ -416,6 +452,7 @@ public class D5Application extends Application {
         VBox live = card(heading("live.title"), label("live.help"),
                 measure("emissions", liveEmissions), measure("cost", liveCost), label("estimated.cost"),
                 measure("volume", liveVolume));
+        live.getStyleClass().add("estimate-panel");
         live.setPrefWidth(260);
         live.setMinWidth(200);
         live.setMaxHeight(Region.USE_PREF_SIZE);

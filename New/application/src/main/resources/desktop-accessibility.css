@@ -164,3 +164,100 @@
 .accessibility-surface:high-contrast .header .button:focused {
     -fx-border-color: #ffc84c;
 }
+
+/* Routes and snapshot use redundant text so colour carries no unique meaning. */
+.route-symbol {
+    -fx-fill: transparent;
+    -fx-stroke: #15574b;
+    -fx-stroke-width: 2px;
+    -fx-stroke-line-cap: round;
+}
+.accessibility-surface .tab-pane .tab:selected .tab-label { -fx-text-fill: #10544b; }
+.accessibility-surface .snapshot, .accessibility-surface .estimate-panel {
+    -fx-background-color: #e6f4ef;
+    -fx-background-radius: 16px;
+    -fx-padding: 14px 18px;
+}
+.accessibility-surface .snapshot-value, .accessibility-surface .estimate-panel .measure-value {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #103b38;
+}
+.snapshot .progress-bar { -fx-accent: #146851; -fx-pref-height: 8px; }
+.accessibility-surface:high-contrast .estimate-panel,
+.accessibility-surface:high-contrast .snapshot,
+.accessibility-surface:high-contrast .review-nav { -fx-background-color: white; -fx-border-color: black; }
+.accessibility-surface:high-contrast .estimate-panel .measure-value { -fx-text-fill: black; }
+
+.accessibility-surface:dark {
+    -fx-base: #1a2b34;
+    -fx-background: #0d1921;
+    -fx-background-color: #0d1921;
+    -fx-control-inner-background: #13232d;
+    -fx-text-background-color: #f1f7fa;
+    -fx-accent: #217467;
+    -fx-focus-color: #ffd474;
+}
+.accessibility-surface:dark .tab-pane,
+.accessibility-surface:dark .status-bar,
+.accessibility-surface:dark .scroll-pane > .viewport,
+.accessibility-surface:dark .tab-pane .tab-header-background,
+.accessibility-surface:dark > .header-panel {
+    -fx-background-color: #0d1921;
+}
+.accessibility-surface:dark .header { -fx-background-color: #103834; }
+.accessibility-surface:dark .content-card,
+.accessibility-surface:dark .tab-pane .headers-region,
+.accessibility-surface:dark .list-view,
+.accessibility-surface:dark .list-cell {
+    -fx-background-color: #192d37;
+    -fx-border-color: #405965;
+    -fx-effect: null;
+}
+.accessibility-surface:dark .review-nav,
+.accessibility-surface:dark .snapshot,
+.accessibility-surface:dark .estimate-panel,
+.accessibility-surface:dark .guide-shortcut { -fx-background-color: #173f3d; }
+.accessibility-surface:dark .button,
+.accessibility-surface:dark .combo-box,
+.accessibility-surface:dark .text-field {
+    -fx-background-color: #11232e;
+    -fx-border-color: #83a3b0;
+    -fx-prompt-text-fill: #c7d6dd;
+}
+.accessibility-surface:dark .tab-pane .tab:selected,
+.accessibility-surface:dark .tab-pane .tab:hover,
+.accessibility-surface:dark .primary-button,
+.accessibility-surface:dark .button:hover,
+.accessibility-surface:dark .list-cell:filled:selected,
+.accessibility-surface:dark .list-cell:filled:hover { -fx-background-color: #126458; }
+.accessibility-surface:dark .combo-box .list-cell { -fx-background-color: transparent; -fx-border-color: transparent; }
+.accessibility-surface:dark .combo-box .arrow { -fx-background-color: white; }
+.accessibility-surface:dark .tab-pane .tab .tab-label,
+.accessibility-surface:dark .tab-pane .tab:selected .tab-label,
+.accessibility-surface:dark .label,
+.accessibility-surface:dark .check-box,
+.accessibility-surface:dark .button,
+.accessibility-surface:dark .list-cell,
+.accessibility-surface:dark .text-field { -fx-text-fill: #f1f7fa; }
+.accessibility-surface:dark .estimate-panel .measure-value,
+.accessibility-surface:dark .section-header { -fx-text-fill: #a1efd4; }
+.accessibility-surface:dark .form-feedback { -fx-text-fill: #ffb6bb; }
+.accessibility-surface:dark .route-symbol { -fx-stroke: #baf2dc; }
+.accessibility-surface:dark .button:focused,
+.accessibility-surface:dark .text-field:focused,
+.accessibility-surface:dark .combo-box:focused,
+.accessibility-surface:dark .list-view:focused,
+.accessibility-surface:dark .check-box:focused > .box,
+.accessibility-surface:dark .tab-pane:focused .tab:selected {
+    -fx-border-color: #ffd474;
+    -fx-border-width: 2px;
+}
+.accessibility-surface .equivalent-tile { -fx-background-color: #e6effb; }
+.accessibility-surface .coverage-tile { -fx-background-color: #f9eedb; }
+.accessibility-surface:dark .coverage-tile { -fx-background-color: #46351f; }
+.accessibility-surface:dark .equivalent-tile { -fx-background-color: #233d5a; }
+.accessibility-surface:dark .headers-region { -fx-border-width: 0; }
+.accessibility-surface:dark .progress-bar > .track { -fx-background-color: #0d1921; }
+.accessibility-surface:dark .progress-bar > .bar { -fx-background-color: #8ce6d1; }
+.accessibility-surface:dark .slider:focused .thumb { -fx-border-color: #ffd474; }
