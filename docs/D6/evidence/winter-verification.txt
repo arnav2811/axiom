@@ -1,6 +1,6 @@
-D6 archive verification · 2026-12-13T05:21:55+00:00
-Source revision: 84bde46ec390d9636eaf55556fdfe4809f634042
-Archive SHA-256: 2863974a687b7dcc41c5f5b4ef3f961d7374c7c683aaf50055ebf0c748c5c5df
+D6 archive verification · 2026-12-13T05:33:31+00:00
+Source revision: 3f262d95712f60663495d7df84058a83244a3a09
+Archive SHA-256: 20313d7239c621e6b16419c07e8b44b7dead0023684070dd9828c0df0dbf9bf6
 Host: Linux 6.18.64, x86_64; JavaFX classifier: linux
 Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1
 openjdk version "21.0.13" 2026-10-20
@@ -11,6 +11,7 @@ PASS: compiled the shipped source probes against the packaged application and Ja
 Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1
 Footprint Lens core smoke: PASS (10 checks)
 Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1
+PASS snapshot — separate metrics, genuine zero, 3/4 coverage and scope reset
 PASS CR-05 — March boundary, household scope, distinct CO2 and CO2e with true zero, unavailable water and empty/invalid months
 PASS review navigation — compact shortcut focused the comparison field; month paging retained scope and cleared temporary own use
 PASS CR-06 — 168 to 147 kWh using the same factor and tariff, difference 15.04 kg CO2 and INR 168; invalid, protected and factorless cases guarded
@@ -21,9 +22,10 @@ PASS release journey — Hindi review at 780 by 670 retained month, then inherit
 PASS CR-07 — old personal history stayed hidden, a new personal entry was visible during its own session, and restart hid it without deleting it
 Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1
 PASS: F1, modal keyboard isolation, Escape focus return, guide route and navigation shortcuts
+PASS dark theme, reduced-motion control and contrast priority
 
-(java:2039): Gtk-CRITICAL **: 05:22:54.025: gtk_window_resize: assertion 'height > 0' failed
+(java:4271): Gtk-CRITICAL **: 05:34:44.201: gtk_window_resize: assertion 'height > 0' failed
 
-(java:2039): Gtk-CRITICAL **: 05:22:54.391: gtk_window_resize: assertion 'height > 0' failed
+(java:4271): Gtk-CRITICAL **: 05:34:44.332: gtk_window_resize: assertion 'height > 0' failed
 PASS: Hindi guide route, keyboard display settings, 18px fields, reversible reflow, inherited dialog theme and no record write
 PASS: D6 packaged D6Scenarios completed on an isolated synthetic store.

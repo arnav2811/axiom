@@ -50,5 +50,5 @@ for reflow, keyboard reach, scope validation and data handling.
 
 [Packaged checks](evidence/winter-verification.txt) use the D6 launcher scope
 and the shared [Java 21 build](../experience/evidence/winter-build.txt) at
-`84bde46`. Earlier archive checks describe the earlier builds. Engineering
+`3f262d9`. Earlier archive checks describe the earlier builds. Engineering
 checks do not close the planned sprint or count towards accepted points.

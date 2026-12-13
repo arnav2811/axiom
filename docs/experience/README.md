@@ -41,3 +41,23 @@ Use the [D4–D7 trajectory](trajectory.md) to see how these changes map to each
 increment and to the pre-session D7 candidate decision. See the
 [desktop guide](evidence/desktop-guide.png), [large-text view](evidence/desktop-large-contrast.png)
 and [browser layouts](evidence/companion-layouts.png) in the engineering run.
+
+## Winter edition display and access checks
+
+D5 and D6 support dark appearance and reduced motion in **Display**.
+High contrast takes priority while it is selected. The guide offers a
+first-record prompt when there are no visible entries. In D6, monthly
+coverage counts records with estimates, including true zero values,
+against all records in the selected month and scope.
+
+For the browser checks, use the loopback server above, Node.js with
+Playwright, and a Chromium installation. Set
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE` to the executable path if needed.
+From the repository root run
+`node docs/experience/evidence/check-accessible-names.cjs http://127.0.0.1:8080/`.
+This checks the names, role queries, filter status and clear action on
+the sample in a reduced-motion context. It cannot establish how a screen
+reader speaks the result. On the target system check keyboard-only entry,
+dialog return, spoken names and units, high contrast, errors and the
+reading order after the layout changes. Record the OS, assistive technology,
+version, exact ZIP and any barriers in the engineering notes.

@@ -12,7 +12,7 @@ import tempfile
 import zipfile
 
 
-ARCHIVE_SHA256 = "2863974a687b7dcc41c5f5b4ef3f961d7374c7c683aaf50055ebf0c748c5c5df"
+ARCHIVE_SHA256 = "20313d7239c621e6b16419c07e8b44b7dead0023684070dd9828c0df0dbf9bf6"
 ROOT = "Footprint-Lens-D6/"
 
 

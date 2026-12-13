@@ -8,9 +8,9 @@ From the ZIP's directory, run `Get-FileHash -Algorithm SHA256 .\Footprint_Lens_D
 
 | Archive | Expected SHA-256 |
 | --- | --- |
-| `Footprint_Lens_D4.zip` | `8a886d9cc4bf5523b2c3eedaaa4cc02811173303bb814d5a6beffbc2ef022e0b` |
-| `Footprint_Lens_D5.zip` | `ee36c8e2e1b6c1cd28116315cb14a734380e646c2be8bd1cbd2d536abbd35b32` |
-| `Footprint_Lens_D6.zip` | `2863974a687b7dcc41c5f5b4ef3f961d7374c7c683aaf50055ebf0c748c5c5df` |
+| `Footprint_Lens_D4.zip` | `6fd99eafb3d2b76fa0e3eae2219ed02b7ebb250cff5552dc69425604fc76b1a5` |
+| `Footprint_Lens_D5.zip` | `310ee0ea2703a928191ffceb5a905d38d1a852844ec4d3749ec2aeafcdd296f7` |
+| `Footprint_Lens_D6.zip` | `20313d7239c621e6b16419c07e8b44b7dead0023684070dd9828c0df0dbf9bf6` |
 
 Extract the ZIP in full and open a terminal inside its `Footprint-Lens-D4`, `Footprint-Lens-D5` or `Footprint-Lens-D6` folder. The desktop launchers use Java 21 and the bundled JavaFX modules. Their Java executable comes from `JAVA_HOME` if it is set, otherwise from `PATH`. Use an x64 JVM on x64 Windows, and a JVM that matches `uname -m` on the Mac. Maven and an internet connection are unnecessary for the packaged run.
 

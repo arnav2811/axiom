@@ -1,11 +1,11 @@
 # D7 facilitator lab setup
 
-Use the 13 December D6 ZIP from source `84bde46` for every session. Its SHA-256 is `2863974a687b7dcc41c5f5b4ef3f961d7374c7c683aaf50055ebf0c748c5c5df`. The launcher verifies those bytes and runs the archived application and JavaFX modules. Use a local graphical workstation with Java 21 and Python 3.8+. On Windows, `py -3` may replace `python3`. Supply the actual ZIP path on that workstation.
+Use the 13 December D6 ZIP from source `3f262d9` for every session. Its SHA-256 is `20313d7239c621e6b16419c07e8b44b7dead0023684070dd9828c0df0dbf9bf6`. The launcher verifies those bytes and runs the archived application and JavaFX modules. Use a local graphical workstation with Java 21 and Python 3.8+. On Windows, `py -3` may replace `python3`. Supply the actual ZIP path on that workstation.
 
 From the repository root, start the primary session:
 
 ```sh
-python3 docs/D7/lab/launch.py /workspace/Winter/D6/Footprint_Lens_D6.zip primary
+python3 docs/D7/lab/launch.py /workspace/Signoff/D6/Footprint_Lens_D6.zip primary
 ```
 
 Close the application through its window before launching the next mode. Each invocation creates its own temporary data directory. Normal exit removes the directory. The launcher never asks for an identifier or uses the ordinary record store. If the workstation loses power, delete the abandoned `footprint-d7-*` directory under the system temporary directory after confirming it belongs to this session. Store completed consent and observation materials separately under the approved protocol.
@@ -23,7 +23,7 @@ Before the first session, verify the candidate on the actual workstation. Discon
 
 1. Before T1, open **Log activity**, set Home electricity / Household (shared) / **Example factor**, and leave quantity, tariff and note blank. The application starts with No factor. The built-in Electricity preset fills quantity only and would save a factorless record. Preserve the configured manual-entry form when presenting the task.
 2. T1 asks for 120 kWh. The preview and saved record should read **98.40 kg CO₂e**. T2 uses that same saved record. Its evidence should show *For illustration*, 0.820 kg CO₂e/kWh, Footprint Lens D3 synthetic electricity fixture, 2026, Bengaluru, India (fictional household), and Purchased household electricity use only.
-3. If T1 fails, record the observed outcome first. Close the app and launch `python3 docs/D7/lab/launch.py /workspace/Winter/D6/Footprint_Lens_D6.zip recovery`. Verify the single saved record. Continue T2–T5 on this instance, recording the reset as a facilitator intervention. A later dependent task can still be scored on the participant's own actions.
+3. If T1 fails, record the observed outcome first. Close the app and launch `python3 docs/D7/lab/launch.py /workspace/Signoff/D6/Footprint_Lens_D6.zip recovery`. Verify the single saved record. Continue T2–T5 on this instance, recording the reset as a facilitator intervention. A later dependent task can still be scored on the participant's own actions.
 4. T3 uses one fictional passenger travelling 12 passenger-km by taxi. A protected record should retain its quantity, show the protection guidance and suppress comparison and coaching prompts. Its physical estimate is unavailable without a compatible travel factor. T4 uses one repaired mixer-grinder (Repair or reuse, 1 item). A descriptive entry has no computed carbon credit.
 5. For T5, the sole household electricity record is the T1 record or its recovered equivalent. Saved records shows the household total of 98.40 kg CO₂e. Monthly review shows the scope and category breakdown. New entries use the workstation's local date; use its actual year/month in Monthly review. The fictional billing period in the card cannot be entered as the saved date. The repair and travel entries supply no additional numeric emissions. Preserve the communal amount with no headcount division.
 
@@ -32,7 +32,7 @@ Before the first session, verify the candidate on the actual workstation. Discon
 After T5, close the primary/recovery window. Start a fresh instance:
 
 ```sh
-python3 docs/D7/lab/launch.py /workspace/Winter/D6/Footprint_Lens_D6.zip preset
+python3 docs/D7/lab/launch.py /workspace/Signoff/D6/Footprint_Lens_D6.zip preset
 ```
 
 Set Home electricity, Household (shared) and English before timing. The ordinary route is **Electricity preset → Save**, creating a 120 kWh household record. Measure actual elapsed time and actual primary actions, from preset selection to successful save. The predeclared threshold is at most two primary actions within 60 seconds. The preset carries quantity and unit; its carbon estimate is unavailable.
@@ -44,7 +44,7 @@ For the separate locale check, open an unsaved fictional draft, for example Hous
 Close T6 and start the assumptions instance:
 
 ```sh
-python3 docs/D7/lab/launch.py /workspace/Winter/D6/Footprint_Lens_D6.zip assumptions
+python3 docs/D7/lab/launch.py /workspace/Signoff/D6/Footprint_Lens_D6.zip assumptions
 ```
 
 **Saved reference.** In Saved records, verify one household entry: 168 kWh, 0.716 kg CO₂/kWh, illustrative, INR 8/kWh. Its outputs are 120.29 kg CO₂ and INR 1,344.00. Its source is D2 illustrative scenario. This fixed March 2027 record is visible in Saved records regardless of the workstation date.

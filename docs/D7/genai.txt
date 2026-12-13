@@ -19,3 +19,9 @@ OpenAI Codex (GPT-6 family, exact build unavailable) assisted with
 the pre-session protocol amendment, accessible moderation guidance,
 study archive verification, synthetic scoring checks and PDF assembly.
 This work does not establish teammate approval, hours or user findings.
+
+13 December 2026, second edition
+OpenAI Codex (GPT-6, exact deployment version unavailable) helped revise
+the LaTeX layout using the submitted D2 and D3 design language, write
+the abstract, prepare the linked contents and check the packaged evidence.
+It helped update the protocol for the revised desktop and rerun fictional routes.

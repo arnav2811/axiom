@@ -6,7 +6,7 @@ eligibility checks, consent and observations are all to be recorded
 individually during the approved D7 process.
 
 The [accessibility trajectory](../experience/trajectory.md#d7--confirm-the-candidate-before-the-lab)
-records the 13 December switch to the desktop release at `84bde46`.
+records the 13 December switch to the desktop release at `3f262d9`.
 The [fixture replay](evidence/winter-readiness.txt) verifies all seven routes.
 The browser viewer stays outside the timed study.
 

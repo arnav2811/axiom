@@ -1,6 +1,6 @@
-D4 archive verification · 2026-12-13T05:20:54+00:00
-Source revision: 84bde46ec390d9636eaf55556fdfe4809f634042
-Archive SHA-256: 8a886d9cc4bf5523b2c3eedaaa4cc02811173303bb814d5a6beffbc2ef022e0b
+D4 archive verification · 2026-12-13T05:35:22+00:00
+Source revision: 3f262d95712f60663495d7df84058a83244a3a09
+Archive SHA-256: 6fd99eafb3d2b76fa0e3eae2219ed02b7ebb250cff5552dc69425604fc76b1a5
 Host: Linux 6.18.64, x86_64; JavaFX classifier: linux
 Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1
 openjdk version "21.0.13" 2026-10-20

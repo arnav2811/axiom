@@ -1,6 +1,6 @@
-D5 archive verification · 2026-12-13T05:21:28+00:00
-Source revision: 84bde46ec390d9636eaf55556fdfe4809f634042
-Archive SHA-256: ee36c8e2e1b6c1cd28116315cb14a734380e646c2be8bd1cbd2d536abbd35b32
+D5 archive verification · 2026-12-13T05:34:46+00:00
+Source revision: 3f262d95712f60663495d7df84058a83244a3a09
+Archive SHA-256: 310ee0ea2703a928191ffceb5a905d38d1a852844ec4d3749ec2aeafcdd296f7
 Host: Linux 6.18.64, x86_64; JavaFX classifier: linux
 Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1
 openjdk version "21.0.13" 2026-10-20
@@ -12,7 +12,7 @@ Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1
 Footprint Lens core smoke: PASS (10 checks)
 Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1
 PASS T7 / CR-01 / CR-02 — 109.20 kg CO2 and INR 1344.00; independent live edits, provenance, byte-identical cancel
-PASS T6 / CR-03 — activate preset, activate Save: 2 actions, 0.78 s automated; preset carries no saved assumptions
+PASS T6 / CR-03 — activate preset, activate Save: 2 actions, 1.73 s automated; preset carries no saved assumptions
 PASS CR-04 — English/Hindi switches at 780×670 preserve draft, scope, protection and Devanagari decimal; keyboard recovery and reverse traversal
 PASS CR-01 / US-06 — 120 L → 8 modelled 15 L buckets, no emissions; kWh and litres saved consecutively
 PASS US-05 / US-06 — four records reopened, distinct household CO2 and CO2e totals, personal water excluded

@@ -1,5 +1,5 @@
 13 December 2026 · Linux x64, JDK 21, Xvfb. Fictional fixtures only.
-Frozen archive SHA-256: 2863974a687b7dcc41c5f5b4ef3f961d7374c7c683aaf50055ebf0c748c5c5df
+Frozen archive SHA-256: 20313d7239c621e6b16419c07e8b44b7dead0023684070dd9828c0df0dbf9bf6
 Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1
 Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1
 PASS T1 readiness — saved 120 household kWh and 98.40 kg CO2e using the example factor
@@ -13,6 +13,6 @@ PASS T7 readiness — separate supplied-factor preview, INR 1344 to 1680 with em
 python3 -B -m unittest discover -s docs/D7/analysis
 ...........
 ----------------------------------------------------------------------
-Ran 11 tests in 0.053s
+Ran 11 tests in 0.060s
 
 OK

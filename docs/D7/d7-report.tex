@@ -27,37 +27,87 @@
 \newcommand{\dlink}[2]{\href{\repo/-/blob/main/#1}{#2}}
 \newcommand{\band}[1]{\par\medskip\noindent{\color{Teal}\sffamily\bfseries #1}\par}
 \newcommand{\material}[1]{\IfFileExists{docs/D7/materials/#1}{\input{docs/D7/materials/#1}}{\input{materials/#1}}}
+
+% Editorial system — D3 grid and folios, D2 evidence panels.
+\usepackage{tikz,titlesec}
+\definecolor{Navy}{HTML}{122B42}
+\definecolor{Coral}{HTML}{F26D50}
+\definecolor{Sea}{HTML}{8CE6D1}
+\definecolor{Paper}{HTML}{F0F5F6}
+\titleformat{\section}{\sffamily\Large\bfseries\color{Navy}}{\textcolor{Teal}{\thesection}\enspace\textcolor{Coral}{/}}{.55em}{}
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\renewcommand{\headrulewidth}{.45pt}
+\fancyhead[L]{\sffamily\bfseries\color{Navy}FL \textcolor{Coral}{ / } COMP2300 \textcolor{Teal}{ / } D7}
+\fancyhead[R]{\sffamily\color{Quiet}Footprint Lens}
+\fancyfoot[L]{\sffamily\color{Quiet}Summative evaluation}
+\fancyfoot[R]{\sffamily\bfseries\color{Teal}D7 \textcolor{Coral}{ / } \thepage}
+\newcommand{\pointbox}[3]{\begingroup\setlength{\fboxsep}{9pt}%
+\colorbox{Paper}{\begin{minipage}[t][3.3cm][t]{.265\linewidth}
+{\color{Teal}\sffamily\bfseries #1}\par
+{\sffamily\bfseries\color{Navy}#2}\par
+\raggedright #3\end{minipage}}\endgroup}
 \begin{document}
 
 % Page 1 — document status, submission identity and lab scope.
 \begin{titlepage}
 \hypersetup{pageanchor=false}
 \thispagestyle{empty}
-{\sffamily\bfseries\color{Teal} UNIVERSITY OF SOUTHAMPTON DELHI\par}
-\vspace{2.1cm}
-{\fontsize{44}{49}\selectfont\sffamily\bfseries\color{Ink} Footprint Lens\par}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[Navy] (current page.south west) rectangle (current page.north east);
+\draw[step=1.1cm,white,opacity=.048] (current page.south west) grid (current page.north east);
+\fill[Coral] ([xshift=-4mm]current page.north east) rectangle (current page.south east);
+\node[anchor=north east,text=white,opacity=.075,font=\sffamily\bfseries\fontsize{120}{120}\selectfont] at ([xshift=-10mm,yshift=-7mm]current page.north east) {07};
+\end{tikzpicture}
+\color{white}\sffamily
+\hypersetup{urlcolor=Sea}
+\textbf{UNIVERSITY OF SOUTHAMPTON}\hfill\textbf{COMP2300}\\
+Delhi \enspace / \enspace Software Design and Development Project
+\vspace{3.0cm}
+
+{\color{Sea}\bfseries DELIVERABLE 07 \enspace / \enspace SUMMATIVE EVALUATION\par}
+\vspace{.35cm}
+{\fontsize{52}{49}\selectfont\bfseries Footprint\\Lens\par}
+\vspace{.3cm}
+{\Large Can people explain what the figures mean?\par}
+\vspace{1.1cm}
+{\color{Coral}\rule{.18\linewidth}{2pt}}\par
 \vspace{.7cm}
-{\LARGE\sffamily\color{Teal} Deliverable 7 \enspace / \enspace Summative Evaluation\par}
-\vspace{.45cm}
-{\Large\sffamily\color{Quiet} In-person protocol, evaluation materials and analysis plan\par}
-\vspace{1cm}
-{\color{Teal}\rule{\linewidth}{1.1pt}\par}
-\vspace{.8cm}
 \begin{tabularx}{\linewidth}{@{}P{4cm}Y@{}}
 \textbf{Module} & COMP2300 — Software Design and Development Project\\
 \textbf{Authors} & Arnav Mishra (\href{mailto:am31g25@soton.ac.uk}{am31g25@soton.ac.uk})\\
  & Keshav Singhal (\href{mailto:ks3e25@soton.ac.uk}{ks3e25@soton.ac.uk})\\
-\textbf{Version and date} & Pre-session version 0.10, 13 December 2026\\
-\textbf{Prototype} & D6 final increment, tested source \texttt{84bde46}\\
+\textbf{Version and date} & Pre-session version 0.11, 13 December 2026\\
+\textbf{Prototype} & D6 final increment, tested source \texttt{3f262d9}\\
 \textbf{Assessment repository} & \url{https://git.soton.ac.uk/am31g25/comp2300carbon}\\
 \textbf{Disclosure} & \texttt{genai.txt}, supplied separately\\
 \end{tabularx}
 \vfill
 \textbf{Study status.} The in-person sessions are still to run. This document contains the proposed conduct, scoring rules and printable materials. Participant results and findings-based recommendations require retained field evidence.
 \end{titlepage}
-\hypersetup{pageanchor=true}
+\hypersetup{pageanchor=true,urlcolor=Teal}
 
-% Page 2 — preserve submitted D3 method, environment and consent.
+% Page 2 — abstract, evidence map and linked contents.
+{\sffamily\color{Teal}\bfseries REPORT OVERVIEW \enspace / \enspace 07\par}
+{\sffamily\color{Navy}\huge\bfseries Abstract\par}
+\textcolor{Teal}{\rule{\linewidth}{.9pt}}\par
+Saving a record is only one part of a successful interaction. The planned evaluation also asks another COMP2300 group to explain the evidence, recognise what is missing and distinguish shared use from personal responsibility. The protocol retains the goals and timing rules agreed in D3.
+
+\band{At a glance}
+\noindent \pointbox{01}{Method}{Observe seven tasks in a controlled room.}\hfill\pointbox{02}{Analysis}{Retain assistance, missing data and contrary cases.}\hfill\pointbox{03}{Decisions}{Connect each finding to a change and retest.}
+
+\band{What to look for}
+This is the pre-session edition. The scripted rehearsal establishes that the tasks can run. Participant results, discussion and recommendations depend on the forthcoming in-person sessions.
+
+\begingroup
+\setlength{\parskip}{0pt}
+\setcounter{tocdepth}{1}
+\hypersetup{linkcolor=Navy}
+\renewcommand{\contentsname}{Contents}
+\tableofcontents
+\endgroup
+\clearpage
+
+% Page 3 — preserve submitted D3 method, environment and consent.
 \section{Evaluation method}
 The D7 group submission is due 7 May 2027 at 16:00 under the module schedule \cite{guide}. The study assesses whether eligible users can complete and interpret the central Footprint Lens workflows on the frozen high-fidelity D6 JavaFX prototype \cite{d3,d6}. It uses individually moderated task-based usability testing with concurrent think-aloud \cite{ericsson}. Observed actions show where a participant reaches or misses a goal, while neutral explain-back probes reveal whether a technically correct action produced a correct interpretation. Post-task SEQ and post-session SUS add task-specific effort and perceived usability. These measures address different questions.
 
@@ -79,7 +129,7 @@ Close & 2 min & Thank the participant and reiterate withdrawal.\\\bottomrule
 \band{Bias and execution controls}
 The 37--43 minute session fits a 45-minute slot. T2 depends on T1, so preserve the source order. Compare only performances under documented conditions. Record workstation, release identity, display/input, initial locale, offline status, starting fixture and any intervention. Stop an attempt at its time cap. Use neutral reminders and log location or interpretation cues as instructional help. A readiness failure leaves a task unavailable for the affected participant and should be examined before any further use.
 
-% Page 3 — primary acceptance, diagnostics, and D6 adaptations.
+% Page 4 — primary acceptance, diagnostics, and D6 adaptations.
 \clearpage
 \section{Task and acceptance trace}
 The core goals and caps come from submitted D3 section 2 and Appendix C \cite{d3}. Facilitators retain the detailed scoring key. Participant cards give the situation and goal.
@@ -102,7 +152,7 @@ Specify one passenger in T3 so the 12 km trip uses the app's passenger-distance 
 
 T7 stages a separate unsaved draft beside the 168 kWh saved fixture. D6 keeps saved records read-only. This arrangement tests independent rate changes and cancellation. The \dlink{docs/D7/lab/README.md}{lab runbook} defines the setup and reset.
 
-% Page 4 — analysis, observation units and quantitative rules.
+% Page 5 — analysis, observation units and quantitative rules.
 \clearpage
 \section{Analysis specification}
 \band{Task performance and questionnaires}
@@ -118,7 +168,7 @@ Use a single observed interaction or statement as the unit. Attach a private P-c
 
 Triangulate each finding across behaviour, explain-back, rating and debrief evidence where available. Keep disagreements visible. A low time or high rating alone cannot resolve a critical misunderstanding. Classify an issue as critical for unsafe advice, invalid zero, privacy or data loss; major for a blocked common task; minor for recoverable friction. Report the number of participants affected out of actual opportunities. Use exact behaviour or permitted de-identified evidence. The \dlink{docs/D7/analysis-plan.md}{analysis protocol} and \dlink{docs/D7/analysis/README.md}{scoring workflow} document further rules.
 
-% Page 5 — participant results remain unobserved.
+% Page 6 — participant results remain unobserved.
 \clearpage
 \section{Conduct and results record}
 As of 13 December 2026, field sessions were still to run. The results below will use actual retained observations only. The engineering dry run uses fictional data and confirms that scripted routes are available. It is recorded separately from study measures.
@@ -136,7 +186,7 @@ Critical-event count & Unobserved. & Observed incidents, scope, decisions, and r
 \band{Technical readiness}
 The frozen archive passed the scripted T1--T7 routes on Java 21 and Linux. See the \dlink{docs/D7/evidence/winter-readiness.txt}{technical transcript}. Prototype SHA-256 and fixture configuration are in the \dlink{docs/D7/lab/README.md}{lab instructions}. The D6 demo's multi-record file is unsuitable for the primary 98.40 kg CO$_2$e household oracle, so each primary session starts with a dedicated isolated fixture. Reconfirm the exact technical path on the lab device before the first peer session. No questionnaires, responses, timing estimates or participant quotations come from the dry run.
 
-% Page 6 — link discussion to evidence after the study.
+% Page 7 — link discussion to evidence after the study.
 \clearpage
 \section{Discussion and recommendation record}
 Interpretation is pending until the retained lab records are available. The following evaluation questions guide the discussion. Report a convergent or conflicting case, its observed context and uncertainty, the user/design implication, and a specific change only where the evidence supports it.
@@ -153,11 +203,11 @@ The convenience sample and fixed task order constrain inference. Concurrent thin
 
 The \dlink{docs/D7/analysis/issue-register-template.csv}{issue register} records findings, counterexamples, the affected component, proposed target release and acceptance retest. Rank by criticality, recurrence and remediation effort. Critical faults require prompt action. Preserve actual outcomes and limitations in the final PDF. Separate technical regression after a change from repeated participant evaluation.
 
-% Page 7 — current release and evidence.
+% Page 8 — current release and evidence.
 \clearpage
 \section{Study build and inclusive moderation}
 \band{Protocol amendment, 13 December 2026}
-Before field sessions, the study build moved to the desktop release from \texttt{84bde46}. It includes keyboard guidance, adjustable presentation and shortcuts for monthly review. Using the same interface that people will receive avoids measuring navigation through a superseded screen. The \dlink{docs/D7/lab/launch.py}{launcher} checks the full ZIP digest before opening a fixture.
+Before field sessions, the study build moved to the desktop release from \texttt{3f262d9}. It includes first-use guidance, dark appearance, reduced motion and a monthly coverage count. Record whether the participant uses the summary or the category breakdown for T5. Accept either route if their explanation is correct. Using the same interface that people will receive avoids measuring navigation through a superseded screen. The \dlink{docs/D7/lab/launch.py}{launcher} checks the full ZIP digest before opening a fixture.
 
 \band{Hold the comparison steady}
 Keep D3's seven task goals, time limits, questionnaires and independent success rules. Exclude the browser companion from the primary tasks. It reads an export and cannot exercise recording, cancellation or consent. Mixing entry on a desktop with inspection on another device would change the task and the available cues.
@@ -173,8 +223,9 @@ After the scales & Ask which part, if any, made it difficult to find or interpre
 \band{Readiness and limits}
 The Linux rehearsal covered T1--T7 with fictional inputs. Eleven automated analysis checks exercised the scoring software. A correct scripted journey cannot establish whether a peer can discover it independently. Repeat the rehearsal in the room, confirm the approved wording and record deviations before interpreting results.
 
-% Page 8 — references.
+% Page 9 — references.
 \clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
 \begin{thebibliography}{9}
 \bibitem{d3} Arnav Mishra and Keshav Singhal. 2026. \emph{Footprint Lens: From Concept to Development Plan}, section 2 and Appendix C. University of Southampton Delhi. \dlink{Submitted\%20D3/COMP2300\_D3.pdf}{Submitted D3}.
 \bibitem{d6} Arnav Mishra and Keshav Singhal. 2026. \emph{Footprint Lens: Deliverable 6, Increment 3}. University of Southampton Delhi. \dlink{docs/D6/COMP2300\_D6.pdf}{D6 report}.

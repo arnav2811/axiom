@@ -1,3 +1,4 @@
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1
 [INFO] Scanning for projects...
 [INFO]
 [INFO] ----------------------< in.carbon:footprint-lens >----------------------
@@ -31,20 +32,21 @@
 [INFO] -------------------------------------------------------
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1
 [INFO] Running in.carbon.core.D3InvariantVerificationTest
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.246 s -- in in.carbon.core.D3InvariantVerificationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.199 s -- in in.carbon.core.D3InvariantVerificationTest
 [INFO] Running in.carbon.core.CarbonServiceTest
-[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.706 s -- in in.carbon.core.CarbonServiceTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.357 s -- in in.carbon.core.CarbonServiceTest
 [INFO] Running in.carbon.core.D6AcceptanceTest
-[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.036 s -- in in.carbon.core.D6AcceptanceTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.537 s -- in in.carbon.core.D6AcceptanceTest
 [INFO] Running in.carbon.core.D6PrivacyTest
-[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.324 s -- in in.carbon.core.D6PrivacyTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.163 s -- in in.carbon.core.D6PrivacyTest
 [INFO] Running in.carbon.core.D4AcceptanceTest
-[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.094 s -- in in.carbon.core.D4AcceptanceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.063 s -- in in.carbon.core.D4AcceptanceTest
 [INFO] Running in.carbon.core.WorkspacePersistenceTest
-[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.278 s -- in in.carbon.core.WorkspacePersistenceTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.151 s -- in in.carbon.core.WorkspacePersistenceTest
 [INFO] Running in.carbon.core.D5AcceptanceTest
-[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.451 s -- in in.carbon.core.D5AcceptanceTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.273 s -- in in.carbon.core.D5AcceptanceTest
 [INFO]
 [INFO] Results:
 [INFO]
@@ -60,6 +62,6 @@
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  30.681 s
-[INFO] Finished at: 2026-12-13T05:19:47Z
+[INFO] Total time:  18.118 s
+[INFO] Finished at: 2026-12-13T05:33:19Z
 [INFO] ------------------------------------------------------------------------

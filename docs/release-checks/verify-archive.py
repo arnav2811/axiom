@@ -13,18 +13,18 @@ import zipfile
 
 RELEASES = {
     4: (
-        "84bde46ec390d9636eaf55556fdfe4809f634042",
-        "8a886d9cc4bf5523b2c3eedaaa4cc02811173303bb814d5a6beffbc2ef022e0b",
+        "3f262d95712f60663495d7df84058a83244a3a09",
+        "6fd99eafb3d2b76fa0e3eae2219ed02b7ebb250cff5552dc69425604fc76b1a5",
         "KeyboardAcceptance",
     ),
     5: (
-        "84bde46ec390d9636eaf55556fdfe4809f634042",
-        "ee36c8e2e1b6c1cd28116315cb14a734380e646c2be8bd1cbd2d536abbd35b32",
+        "3f262d95712f60663495d7df84058a83244a3a09",
+        "310ee0ea2703a928191ffceb5a905d38d1a852844ec4d3749ec2aeafcdd296f7",
         "D5Scenarios",
     ),
     6: (
-        "84bde46ec390d9636eaf55556fdfe4809f634042",
-        "2863974a687b7dcc41c5f5b4ef3f961d7374c7c683aaf50055ebf0c748c5c5df",
+        "3f262d95712f60663495d7df84058a83244a3a09",
+        "20313d7239c621e6b16419c07e8b44b7dead0023684070dd9828c0df0dbf9bf6",
         "D6Scenarios",
     ),
 }
