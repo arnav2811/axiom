@@ -17,38 +17,44 @@ Footprint Lens helps Indian households understand their carbon footprint through
 
 The first three folders hold the submitted reports. Each later increment has its
 own folder for the report, LaTeX source, design notes and test evidence. The
-links below open the latest reviewed report versions.
+links below open the 13 December report versions.
 
 | Deliverable | Folder | Report | Status |
 | --- | --- | --- | --- |
 | D1 — Problem space | [Submitted D1](Submitted%20D1/) | [PDF](Submitted%20D1/COMP2300_Team1_AM_KS_HM.pdf) | Submitted |
 | D2 — Conceptual design | [Submitted D2](Submitted%20D2/) | [PDF](Submitted%20D2/COMP2300_D2_Report.pdf) | Submitted |
 | D3 — Evaluation plan, architecture and setup | [Submitted D3](Submitted%20D3/) · [Supporting material](docs/D3/) | [PDF](Submitted%20D3/COMP2300_D3.pdf) | Submitted |
-| D4 — Increment 1 | [docs/D4](https://github.com/arnav2811/axiom/tree/6d2278c77e3a58c39bbb1344f6f0907b56d1c7ed/docs/D4) | [PDF](https://github.com/arnav2811/axiom/blob/6d2278c77e3a58c39bbb1344f6f0907b56d1c7ed/docs/D4/COMP2300_D4.pdf) | Baseline on `main`. Updated report in [draft #14](https://github.com/arnav2811/axiom/pull/14) |
-| D5 — Increment 2 | [docs/D5](https://github.com/arnav2811/axiom/tree/6d2278c77e3a58c39bbb1344f6f0907b56d1c7ed/docs/D5) | [PDF](https://github.com/arnav2811/axiom/blob/6d2278c77e3a58c39bbb1344f6f0907b56d1c7ed/docs/D5/COMP2300_D5.pdf) | Implementation in [draft #11](https://github.com/arnav2811/axiom/pull/11). Updated report in draft #14 |
-| D6 — Increment 3 | [docs/D6](https://github.com/arnav2811/axiom/tree/6d2278c77e3a58c39bbb1344f6f0907b56d1c7ed/docs/D6) | [PDF](https://github.com/arnav2811/axiom/blob/6d2278c77e3a58c39bbb1344f6f0907b56d1c7ed/docs/D6/COMP2300_D6.pdf) | Application candidate in [draft #12](https://github.com/arnav2811/axiom/pull/12). Updated report in draft #14 |
-| D7 — Evaluation | [docs/D7](https://github.com/arnav2811/axiom/tree/781e466b362b92ec2e616c0c6ae310e8f6ac2475/docs/D7) | [Pre-session PDF](https://github.com/arnav2811/axiom/blob/781e466b362b92ec2e616c0c6ae310e8f6ac2475/docs/D7/COMP2300_D7_PreSession.pdf) | Materials and analysis plan in [draft #13](https://github.com/arnav2811/axiom/pull/13). In-person sessions and results pending |
+| D4 — Increment 1 | [docs/D4](https://github.com/arnav2811/axiom/tree/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D4) | [PDF](https://github.com/arnav2811/axiom/blob/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D4/COMP2300_D4.pdf) | Keyboard entry and recovery |
+| D5 — Increment 2 | [docs/D5](https://github.com/arnav2811/axiom/tree/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D5) | [PDF](https://github.com/arnav2811/axiom/blob/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D5/COMP2300_D5.pdf) | Bilingual entry and projections |
+| D6 — Increment 3 | [docs/D6](https://github.com/arnav2811/axiom/tree/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D6) | [PDF](https://github.com/arnav2811/axiom/blob/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D6/COMP2300_D6.pdf) | Monthly review, privacy and browser viewer |
+| D7 — Evaluation | [docs/D7](https://github.com/arnav2811/axiom/tree/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D7) | [PDF](https://github.com/arnav2811/axiom/blob/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D7/COMP2300_D7_PreSession.pdf) | Pre-session only. Fieldwork pending |
 
-### Application downloads
+### Winter collection · 13 December 2026
 
-| Increment | Application ZIP |
-| --- | --- |
-| D4 | [Footprint_Lens_D4.zip](https://github.com/arnav2811/axiom/raw/fb56b2d4d56d5ced98f93639aef041205921e331/downloads/Footprint_Lens_D4.zip) |
-| D5 | [Footprint_Lens_D5.zip](https://github.com/arnav2811/axiom/raw/fb56b2d4d56d5ced98f93639aef041205921e331/downloads/Footprint_Lens_D5.zip) |
-| D6 | [Footprint_Lens_D6.zip](https://github.com/arnav2811/axiom/raw/fb56b2d4d56d5ced98f93639aef041205921e331/downloads/Footprint_Lens_D6.zip) |
-| D6 Experience preview | [Footprint_Lens_D6_Experience.zip](https://github.com/arnav2811/axiom/raw/33abdfa6318b81f4426df8b66ee9694d8a9f67ad/downloads/Footprint_Lens_D6_Experience.zip) |
+[Download D4–D7 together](https://github.com/arnav2811/axiom/raw/0463ff61309c2087c6f443960050497e7cd09ee2/downloads/COMP2300_Winter.zip)
+or choose an individual app below. The collection groups each PDF with
+its own `genai.txt` and, for D4–D6, its runnable ZIP. Each report folder
+above also contains editable LaTeX and engineering evidence.
 
-The [downloads folder](https://github.com/arnav2811/axiom/tree/fb56b2d4d56d5ced98f93639aef041205921e331/downloads)
-lists each archive's source commit and checksum. Extract the full ZIP and use
-its launcher with Java 21. The
-[release verification guide](https://github.com/arnav2811/axiom/blob/6d2278c77e3a58c39bbb1344f6f0907b56d1c7ed/docs/release-verification.md)
-lists the platform-specific steps. The current D7 study uses the original D6 ZIP.
+| App | Launch after extracting the ZIP | Packaged verification |
+| --- | --- | --- |
+| [D4 ZIP](https://github.com/arnav2811/axiom/raw/0463ff61309c2087c6f443960050497e7cd09ee2/downloads/Footprint_Lens_D4.zip) | `Run-D4.cmd` or `sh Run-D4.sh` | [Linux, JDK 21](https://github.com/arnav2811/axiom/blob/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D4/evidence/winter-verification.txt) |
+| [D5 ZIP](https://github.com/arnav2811/axiom/raw/0463ff61309c2087c6f443960050497e7cd09ee2/downloads/Footprint_Lens_D5.zip) | `Run-D5.cmd` or `sh Run-D5.sh` | [Linux, JDK 21](https://github.com/arnav2811/axiom/blob/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D5/evidence/winter-verification.txt) |
+| [D6 ZIP](https://github.com/arnav2811/axiom/raw/0463ff61309c2087c6f443960050497e7cd09ee2/downloads/Footprint_Lens_D6.zip) | `Run-D6.cmd` or `sh Run-D6.sh` | [Linux, JDK 21](https://github.com/arnav2811/axiom/blob/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D6/evidence/winter-verification.txt) |
 
-The Experience preview adds guided keyboard navigation, larger text, high contrast,
-and a browser companion for reviewing scoped exports. See the
-[quick guide](https://github.com/arnav2811/axiom/blob/699562f5a46b40882d1f8dc90378290c99b2c4d2/docs/experience/README.md),
-[D4–D7 trajectory](https://github.com/arnav2811/axiom/blob/699562f5a46b40882d1f8dc90378290c99b2c4d2/docs/experience/trajectory.md)
-and [draft PR #15](https://github.com/arnav2811/axiom/pull/15).
+Use Java 21. Try `sh Run-D6.sh --demo` or `Run-D6.cmd --demo` and choose
+March 2027 in Monthly review. F1 opens Guide. Display changes text size
+and contrast. Open `companion/index.html` to inspect an authorised CSV locally.
+[User guide](https://github.com/arnav2811/axiom/blob/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D6/user-guide.md) ·
+[Checksums and OpenJFX sources](https://github.com/arnav2811/axiom/tree/0463ff61309c2087c6f443960050497e7cd09ee2/downloads) ·
+[Windows and Mac checks](https://github.com/arnav2811/axiom/blob/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/release-verification.md)
+
+The [development branch](https://github.com/arnav2811/axiom/tree/8a09b07a0ea24e23a2237a9732f004dddf0b2db4) holds the shared source in
+[draft #15](https://github.com/arnav2811/axiom/pull/15). Use that snapshot for the build instructions below.
+The [sprint records](https://github.com/arnav2811/axiom/blob/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/sprint-acceptance.md) distinguish
+engineering checks from actual hours and teammate acceptance. For D7,
+use the exact D6 ZIP above with the [lab runbook](https://github.com/arnav2811/axiom/blob/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D7/lab/README.md).
+Complete the in-person study and analysis before submitting D7.
 
 ## Repository
 
@@ -146,7 +152,7 @@ run-tests.bat
 
 ## AI Assistance
 
-This project uses AI assistance as disclosed in `genai.txt`. All AI-generated content is reviewed and confirmed by team members before inclusion.
+See the separate `genai.txt` in each deliverable folder. Review the work and confirm its disclosure before hand-in.
 
 ## D3 Reproducible Build Verification
 Run `mvn -B clean verify` inside `New/application/` under JDK 21 LTS.
