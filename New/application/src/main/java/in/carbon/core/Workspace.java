@@ -35,6 +35,14 @@ public final class Workspace {
 
     public List<Activity> activities() { return Collections.unmodifiableList(activities); }
 
+    /** Find the most recently saved quantity in the already selected category and scope. */
+    public Optional<EntryPreset> recentPreset(Category category, Scope scope) {
+        return activities.reversed().stream()
+                .filter(activity -> activity.category() == category && activity.scope() == scope)
+                .findFirst()
+                .map(activity -> new EntryPreset(activity.category(), activity.quantity()));
+    }
+
     public void load() throws IOException {
         List<Activity> loaded;
         try {

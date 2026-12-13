@@ -1,4 +1,5 @@
 # Footprint Lens — Deliverable D5: Increment 2 (Sprint 2 Delivery)
+The current [D5 report and evidence](../../docs/D5/d5-report.md) supersede this historical draft. Use the current report for the Sprint 2 forecast, verified results and pending human acceptance.
 
 **Deliverable:** D5 Increment 2 (7% of total assessment)  
 **Status:** Distinction-Standard Submission Pack (80+)  

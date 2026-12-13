@@ -1,5 +1,8 @@
 # GenAI Disclosure — Footprint Lens (COMP2300)
 
+The current hand-in disclosures are [D4](docs/D4/genai.txt) and
+[D5](docs/D5/genai.txt). The earlier entries below record the project history.
+
 This file discloses all Generative AI tools used in the development of this project, as required by the COMP2300 module specification.
 
 ---

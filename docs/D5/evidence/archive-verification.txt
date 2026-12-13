@@ -1,0 +1,9 @@
+4 December 2026, Linux x86_64, OpenJDK 21.0.13, Xvfb display
+Source revision: 72e353069957aef4eb8f926a51594b886db83060
+598dbd32261b4850366e5d2ccc0e2db01ce96cc587a287e97b46285927b45dfe  Footprint_Lens_D5.zip
+PASS: archive integrity, 12 JavaFX module JARs across four target platforms.
+PASS: sh Run-D5.sh launched the second-increment window from an extracted ZIP.
+     0x200003 "Footprint Lens — D5 Increment 2": ("in.carbon.ui.D5Application" "in.carbon.ui.D5Application")  1080x790+160+70  +160+70
+PASS: process remained open for the 12-second smoke probe.
+No IPv4 or IPv6 connect syscall was observed during this launch.
+The Windows and macOS runners were bundled. This run exercised Linux only.

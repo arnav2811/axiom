@@ -1,6 +1,6 @@
 4 December 2026, Linux x86_64, OpenJDK 21.0.13, Xvfb display
-Source revision: 129651ad2e188d5ce28fd9a81a1b2111cfb9b21a
-f5e72d0c1d2d68591122c51f18fb916231d892c52a736168cb74e5d8d83afa05  Footprint_Lens_D4.zip
+Source revision: 6ba5863afefb22f9f8e6797976b0d57a44683554
+338bfcb2adc3779861831ebe7d3aa86f9f608d02ed08432b93750d39d9ae5836  Footprint_Lens_D4.zip
 PASS: archive integrity, 12 JavaFX module JARs across four target platforms.
 PASS: sh Run-D4.sh launched from the extracted archive in a temporary directory.
      0x200003 "Footprint Lens — D4 Increment 1": ("in.carbon.ui.FootprintLensApp" "in.carbon.ui.FootprintLensApp")  1180x800+110+67  +110+67

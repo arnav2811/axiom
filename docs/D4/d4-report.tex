@@ -29,8 +29,8 @@
 \newcommand{\dlink}[2]{\href{\repo/-/blob/main/#1}{#2}}
 \newcommand{\band}[1]{\par\medskip\noindent{\color{Teal}\sffamily\bfseries #1}\par}
 \newcommand{\evidimage}[2]{\IfFileExists{docs/D4/evidence/#1}{\includegraphics[width=#2,keepaspectratio]{docs/D4/evidence/#1}}{\includegraphics[width=#2,keepaspectratio]{evidence/#1}}}
-\newcommand{\checkcounts}{31 JUnit tests with zero failures, errors or skips}
-\newcommand{\coderev}{\texttt{129651a}}
+\newcommand{\checkcounts}{34 JUnit tests with zero failures, errors or skips}
+\newcommand{\coderev}{\texttt{6ba5863}}
 \begin{document}
 
 % Page 1 — cover and artifact manifest.
@@ -51,7 +51,7 @@
 \textbf{Module} & COMP2300 — Software Design and Development Project\\
 \textbf{Authors} & Arnav Mishra (\href{mailto:am31g25@soton.ac.uk}{am31g25@soton.ac.uk})\\
  & Keshav Singhal (\href{mailto:ks3e25@soton.ac.uk}{ks3e25@soton.ac.uk})\\
-\textbf{Version and date} & 1.0, 4 December 2026\\
+\textbf{Version and date} & 1.1, 4 December 2026\\
 \textbf{Assessment repository} & \url{https://git.soton.ac.uk/am31g25/comp2300carbon}\\
 \textbf{Application archive} & \texttt{Footprint\_Lens\_D4.zip}\\
 \textbf{Disclosure} & \texttt{genai.txt}, supplied separately\\
@@ -121,7 +121,7 @@ Figure 2. Only confirmation invokes the write. A failed write preserves the draf
 \begin{tabularx}{\linewidth}{@{}P{3.2cm}YY@{}}\toprule
 \textbf{Decision} & \textbf{Reason and trade-off} & \textbf{Verification}\\\midrule
 Write through a port & Keep the local adapter and avoid a framework dependency. Inject I/O failures at the boundary, then commit in-memory changes only after saving. & Fail save and delete; compare collection, ordering and action state; retry once.\\
-Keep the v1 format & The reader handles current and legacy headers. Preserve existing personal files and quoted line breaks. Atomic move remains preferred; the adapter has its existing fallback. & Parse legacy and corrupt inputs, reject duplicates, and block writes after a failed load.\\
+Keep the v1 format & The reader handles current and legacy headers. Preserve existing personal files and quoted line breaks. Prefer atomic move to direct writes, which can expose partial content. Use the tested fallback for unsupported providers. & Parse legacy and corrupt inputs, reject duplicates, and block writes after a failed load.\\
 Use saved metadata & Explicit illustrative and user-supplied provenance replace guessed source labels. A missing factor stays unavailable. & Exact fixture and monitored inspection during the JavaFX run.\\\bottomrule
 \end{tabularx}
 
@@ -145,10 +145,10 @@ The archive includes the application JAR, source, launcher scripts and JavaFX li
 % Page 5 — test results and expected oracles.
 \clearpage
 \section{Testing and acceptance evidence}
-\textbf{Build revision.} \coderev. A clean Maven build under JDK 21 compiled the application, ran \checkcounts\ and produced the JAR. The separate JavaFX checks exercise a running stage and an isolated store. JaCoCo measured 249 of 285 core lines (87.4\%) and 166 of 237 core branches (70.0\%) from the JUnit suite. The \dlink{docs/D4/evidence/build-verification.txt}{build transcript}, \dlink{docs/D4/evidence/keyboard-acceptance.txt}{keyboard transcript}, \dlink{docs/D4/evidence/minimum-viewport.txt}{viewport transcript} and \dlink{docs/D4/evidence/archive-verification.txt}{archive transcript} record the results.
+\textbf{Build revision.} \coderev. A clean Maven build under JDK 21 compiled the application, ran \checkcounts\ and produced the JAR. The separate JavaFX checks exercise a running stage and an isolated store. JaCoCo measured 254 of 288 core lines (88.2\%) and 167 of 237 core branches (70.5\%) from the JUnit suite. The \dlink{docs/D4/evidence/build-verification.txt}{build transcript}, \dlink{docs/D4/evidence/keyboard-acceptance.txt}{keyboard transcript}, \dlink{docs/D4/evidence/minimum-viewport.txt}{viewport transcript} and \dlink{docs/D4/evidence/archive-verification.txt}{archive transcript} record the results.
 
 \begin{verbatim}
-Tests run: 31, Failures: 0, Errors: 0, Skipped: 0
+Tests run: 34, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
 Footprint Lens core smoke: PASS (10 checks)
 \end{verbatim}
@@ -159,13 +159,13 @@ Footprint Lens core smoke: PASS (10 checks)
 \shortstack[l]{T1.2 · US-01\\T1.4 · US-03/04\\AT02} & Exact result and genuine status. Reject incompatible factor units and missing metadata. & Unit assertions on the real catalogue and available/unavailable estimates; live synthetic fixture inspection.\\
 \shortstack[l]{T1.3 · US-02/09\\AT03} & Protection suppresses advice and preserves the physical estimate. & Paired headless assertions and live protected-action check.\\
 \shortstack[l]{T1.5 · US-07\\DP5} & Repair remains descriptive. & Unit assertions and observed record on the JavaFX path.\\
-\shortstack[l]{T1.6 · US-12\\AT04, AT09 subset} & Failure leaves saved data and draft intact. Retry creates one record. Legacy data loads. & Injected save/delete failure, duplicate and malformed CSV, missing-rate corruption, legacy CSV and reopen.\\
+\shortstack[l]{T1.6 · US-12\\AT04, AT09} & Failure leaves saved data and draft intact. Retry creates one record. Legacy data loads. & Injected save/delete failure, duplicate and malformed CSV, missing-rate corruption, legacy CSV, interrupted write preparation and fallback replacement.\\
 \shortstack[l]{T1.7 · US-13\\DP3} & Keyboard activation and feedback reach a valid saved record. & Robot input on a display-backed JavaFX stage.\\
 T1.8 / setup & Repeatable build and runnable archive. & Clean verification, archive integrity check and isolated Linux launch.\\\bottomrule
 \end{tabularx}
 
 \band{Limits}
-The deterministic I/O checks cover the corruption subset of AT09. An atomic-move fallback and crash recovery remain outside the executed cases. The current archive was tested on Linux. Teammate review and user acceptance remain open.
+AT09 forces an unsupported atomic move on a real temporary file, verifies fallback replacement and checks byte-for-byte preservation after failure before replacement. Recovery during a non-atomic move and after a crash remains open. The current archive was tested on Linux. Teammate review and user acceptance remain open.
 
 % Page 6 — forecast burndown and genuine dated progress.
 \clearpage

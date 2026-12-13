@@ -1,52 +1,25 @@
-# Sprint 3 Plan — D6 Increment 3
+# Sprint 3 plan
 
-**Sprint Duration:** 2 weeks (aligned with D6 delivery)
-**Team:** Arnav Mishra, Keshav Singhal
-**Velocity Baseline:** 28 SP (from Sprint 1 and 2)
+Forecast for 8–19 March 2027. Submit a release candidate that supports a
+meaningful household review, a bounded comparison, voluntary own-data
+access and transparent local export. Preserve the submitted D3 forecast of
+23 points and 54 person-hours, with 26 h for Arnav and 28 h for Keshav.
+Six net hours remain unallocated. Re-estimate at the Sprint 2 review.
 
----
+| Item and priority | Owner | Points / hours | Dependency | Acceptance |
+| --- | --- | ---: | --- | --- |
+| CR-05 Should — monthly category review | Arnav | 3 / 8 | Scope and metric totals | Show one month of category and scope totals with a stated incomplete-data rule. |
+| CR-06 Should — bounded what-if | Keshav | 5 / 10 | D5 draft and factor provenance | Compare against the same baseline factor; prohibited for protected records and unavailable without a compatible factor. |
+| CR-07 Should — voluntary own-data access | Keshav | 5 / 10 | Scope rules and access design | Grant and revoke permission without inferring an individual's share or modifying the communal record. |
+| CR-08 Should — local researcher export | Keshav | 3 / 8 | Stable v1/v2 data projection | Include field, metric, assumption and provenance documentation; write locally and omit data outside the explicitly selected scope. |
+| US-08 Should — optional coaching | Arnav | 2 / 6 | CR-05 and D4 protection | An eligible optional suggestion has a rationale and can be declined; protected choices receive no prompt. |
+| Release evidence and guide | Arnav | 5 / 12 | D4/D5 Must regression and selected Sprint 3 items | Peer review, exact supported archive checks, D4–D6 regression, keyboard check, and a concise user guide. |
+| **Total** | | **23 / 54** | A 26 h / K 28 h | |
 
-## 1. Sprint 3 Goal
+- Days 1–3. Agree the monthly projection, comparison contract and consent transition cases.
+- Days 4–6. Integrate scope-safe views and draft-based scenarios. Review 11.5 remaining points and the dependency that has the least slack on day 5.
+- Days 7–10. Verify export, revocation and protection. Reproduce the archive, document accepted items and carry-over with linked evidence.
 
-> "Deliver a release-candidate application with summary dashboard, benchmark comparison, keyboard accessibility, a concise user guide, and comprehensive acceptance testing covering all implemented stories."
-
-## 2. Sprint 3 Backlog
-
-| Task | Story | Description | Points | Owner |
-|------|-------|------------|:------:|-------|
-| T3.1 | US-10 | Summary dashboard with category breakdown chart/table | 5 | Arnav |
-| T3.2 | US-11 | Regional benchmark comparison (India average vs user) | 5 | Arnav |
-| T3.3 | US-13 | Keyboard navigation, large text support, high contrast mode | 5 | Keshav |
-| T3.4 | — | Concise user guide (PDF/Markdown) | 5 | Arnav |
-| T3.5 | — | Expanded acceptance and regression testing | 3 | Keshav |
-| T3.6 | — | Error handling audit and edge case fixes | 3 | Keshav |
-| T3.7 | — | Release candidate packaging and verification | 2 | Keshav |
-
-**Total Sprint 3: 28 story points**
-
-## 3. Sprint 3 Planned Burndown
-
-```mermaid
-xychart-beta
-    title "Sprint 3 Planned Burndown (28 Story Points, 10 Working Days)"
-    x-axis ["Day 1", "Day 2", "Day 3", "Day 4", "Day 5", "Day 6", "Day 7", "Day 8", "Day 9", "Day 10"]
-    y-axis "Story Points Remaining" 0 --> 30
-    line [28, 25.2, 22.4, 19.6, 16.8, 14, 11.2, 8.4, 5.6, 0]
-```
-
-## 4. Definition of Done (Sprint 3 — Release Candidate)
-
-A story is **Done** when:
-1. ✅ Code written and follows Java 21 conventions
-2. ✅ Domain code has zero `javafx.*` imports
-3. ✅ Unit and acceptance tests passing
-4. ✅ Accessibility verified (keyboard navigation, screen reader labels)
-5. ✅ Code reviewed by the other team member
-6. ✅ `mvn clean verify` passes with zero errors
-7. ✅ User guide section written
-8. ✅ Commit message follows conventional format
-9. ✅ No critical or high-severity defects open
-
----
-
-*Authors: Arnav Mishra (story prioritisation), Keshav Singhal (estimation, DoD)*
+Defer US-08 first and retain the inherited Must acceptance and privacy gates. Use the six-hour
+reserve for Sprint 2 carry-over or a consent/scope defect. Schedule further
+scope changes at the next checkpoint with a dated decision.

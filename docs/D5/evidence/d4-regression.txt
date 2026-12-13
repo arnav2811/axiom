@@ -1,0 +1,44 @@
+4 December 2026, Linux x86_64 with Xvfb, JDK 21
+Source revision: 72e353069957aef4eb8f926a51594b886db83060
+Command: bash New/application/scripts/verify-d4-ui.sh <output>
+[INFO] Scanning for projects...
+[INFO]
+[INFO] ----------------------< in.carbon:footprint-lens >----------------------
+[INFO] Building Footprint Lens 1.0.0-review
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ footprint-lens ---
+[INFO] argLine set to -javaagent:/tmp/d3-maven/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/workspace/axiom/New/application/target/jacoco.exec
+[INFO]
+[INFO] --- resources:3.4.0:resources (default-resources) @ footprint-lens ---
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO]
+[INFO] --- compiler:3.13.0:compile (default-compile) @ footprint-lens ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ footprint-lens ---
+[INFO] skip non existing resourceDirectory /workspace/axiom/New/application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ footprint-lens ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- dependency:3.7.0:build-classpath (default-cli) @ footprint-lens ---
+[INFO] Wrote classpath file '/tmp/tmp.VYruk1IdNx/classpath'.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.089 s
+[INFO] Finished at: 2026-12-04T21:06:01+05:30
+[INFO] ------------------------------------------------------------------------
+Dec 04, 2026 9:06:01 PM com.sun.javafx.application.PlatformImpl startup
+WARNING: Unsupported JavaFX configuration: classes were loaded from 'unnamed module @4534b60d'
+PASS T1.1 / AT01 — Blank quantity showed inline feedback, restored focus and wrote no record
+PASS T1.1 / T1.7 — Tab/Space surfaced inline validation, restored input focus and wrote no record
+PASS T1.2 / T1.4 — Household preview reported 98.40 kg CO2e and full illustrative provenance; editing retained the draft
+PASS T1.3 — Keyboard action inspection explained protection while retaining the physical estimate
+PASS T1.4 — User-supplied factor stayed distinct from the illustrative fixture in preview, CSV and inspector
+PASS T1.6 / AT04 — Blocked file replacement retained the draft and left both earlier records intact
+PASS T1.5 — Repair/reuse was recorded descriptively without numeric credit
+PASS T1.6 / T1.8 — A new app instance reopened the isolated CSV and preserved estimate, provenance and protection
+D4 desktop acceptance: PASS (synthetic fixture, automated keyboard, isolated CSV)

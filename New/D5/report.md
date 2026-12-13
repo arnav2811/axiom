@@ -1,5 +1,7 @@
 # Footprint Lens — Deliverable D5: Increment 2 Report
 
+> Historical draft. The [current Sprint 2 record](../../docs/D5/sprint-2-review.md) and [D5 report](../../docs/D5/d5-report.md) supersede the estimates, outcomes and review claims below.
+
 **Deliverable:** D5 Increment 2 (7% of total assessment)  
 **Status:** Distinction-Standard Submission Pack (80+)  
 **Authors:** Arnav Mishra, Keshav Singhal, Hiranya Makkar  

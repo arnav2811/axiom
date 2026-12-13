@@ -1,5 +1,7 @@
 # D5 Sprint 2 Burndown Chart, Progress Tracking & Retrospective
 
+> Historical draft. The [current Sprint 2 record](../../docs/D5/sprint-2-review.md) and [D5 report](../../docs/D5/d5-report.md) supersede the estimates, outcomes and review claims below.
+
 **Deliverable:** D5 Increment 2 (7% of total assessment)  
 **Status:** Distinction-Standard Agile Tracking Pack (80+)  
 **Sprint 2 Committed Velocity:** 21 Story Points  
