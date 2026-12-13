@@ -181,6 +181,7 @@ final class D6ReviewPane extends ScrollPane {
         VBox coaching = card(coachingHeading, label("coaching.help"), challengeOutput,
                 wrapping(choose, defer, notFeasible), decisionOutput);
         VBox exporting = card(exportHeading, label("export.help"), export, exportStatus);
+        navigation.getStyleClass().add("review-nav");
         VBox content = new VBox(13, navigation, summary, comparison, own, coaching, exporting);
         content.setPadding(new Insets(18));
         setContent(content);

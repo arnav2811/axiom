@@ -1,11 +1,27 @@
 /* Shared by the D5/D6 scene and dialogs opened from it. */
 .accessibility-surface .header {
-    -fx-background-color: #123c38;
+    -fx-background-color: linear-gradient(to right, #103834, #11594d);
     -fx-padding: 16px 22px;
 }
 
 .accessibility-surface .header .subtitle {
     -fx-text-fill: #d8efe9;
+}
+
+.accessibility-surface .section-header {
+    -fx-text-fill: #124e47;
+    -fx-font-size: 17px;
+}
+
+.accessibility-surface .content-card {
+    -fx-background-radius: 18px;
+    -fx-border-radius: 18px;
+    -fx-border-color: #d5e5e1;
+}
+
+.accessibility-surface .review-nav {
+    -fx-background-color: #e7f6ef;
+    -fx-border-color: #bedfd1;
 }
 
 .accessibility-surface .form-feedback {

@@ -69,3 +69,26 @@ For a damaged file or failed save, keep the original. Back it up and
 check the location or permissions before relaunching. To try prior data,
 launch D6 with `-Dfootprint.lens.store` pointing to a **copy** of that CSV
 as a JVM option, for example through `JAVA_TOOL_OPTIONS`.
+
+## Choose a comfortable view
+
+Press **F1** for Guide. Use **Ctrl** on Windows or Linux and **Command**
+on macOS with **1** to log, **2** to inspect saved records or **3** to
+review a month. Press **Esc** to return from Guide. Switch between English
+and हिन्दी in the top bar. Under **Display**, try larger text, higher
+contrast or both. Narrow windows stack the entry and preview panels.
+Your view settings apply to this session. No disability or identity
+information is required. In Monthly review, use the five section buttons
+to skip directly to an action. Changing the month or scope changes which
+records you are reviewing. Check both before exporting.
+
+## Read an export on a smaller screen
+
+Open the extracted **companion/index.html** with its sibling files in a
+browser. Start with the fictional example. To view your own audit, choose
+the CSV you deliberately exported from Monthly review. On another device
+you must transfer the companion folder and any authorised CSV yourself.
+There is no account or automatic sync. Search and filter within the
+selected export. An unavailable estimate means information is missing.
+Do not count it as zero. Return to the desktop app to edit records.
+Close the tab and remove temporary copies from shared devices.

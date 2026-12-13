@@ -189,6 +189,13 @@ public class D5Application extends Application {
     private HBox header() {
         Label title = label("title");
         title.getStyleClass().add("title");
+        // A decorative leaf scales cleanly with the screen pixel density.
+        javafx.scene.shape.SVGPath leaf = new javafx.scene.shape.SVGPath();
+        leaf.setContent("M2 21 Q-2 5 24 1 Q25 24 6 23 L18 8 Z");
+        leaf.setFill(javafx.scene.paint.Color.web("#a7f3d0"));
+        leaf.setMouseTransparent(true);
+        title.setGraphic(leaf);
+        title.setGraphicTextGap(10);
         Label subtitle = finalIncrement ? releaseLabel("header.subtitle") : label("subtitle");
         subtitle.getStyleClass().add("subtitle");
         subtitle.setWrapText(true);
