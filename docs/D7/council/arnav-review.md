@@ -1,5 +1,7 @@
 # D7 Council Review — Arnav Mishra (Research & Editorial Perspective)
 
+> Historical generated draft. The [current D7 pack](../d7-report.md) supersedes these earlier methods, sample claims and materials. Use the current forms and submitted D3 protocol for the actual study.
+
 > **⚠ FICTIONAL RECONSTRUCTION:** This review is a simulated two-perspective quality review for assessment portfolio completeness.
 
 **Reviewer:** Arnav Mishra

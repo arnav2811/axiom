@@ -1,7 +1,8 @@
 # GenAI Disclosure — Footprint Lens (COMP2300)
 
 The current hand-in disclosures are [D4](docs/D4/genai.txt),
-[D5](docs/D5/genai.txt) and [D6](docs/D6/genai.txt). The earlier entries below record the project history.
+[D5](docs/D5/genai.txt), [D6](docs/D6/genai.txt) and
+[D7](docs/D7/genai.txt). The earlier entries below record the project history.
 
 This file discloses all Generative AI tools used in the development of this project, as required by the COMP2300 module specification.
 
@@ -110,3 +111,11 @@ roles were architecture, implementation, QA, UX and academic criteria. Their
 findings informed design and test changes. Build logs and screenshots document
 automated execution on Linux using synthetic input. No user sessions, future
 sprint activity, teammate approval or human contributions were generated.
+
+### D4–D7 accessible experience follow-up — 6 December 2026
+
+OpenAI Codex helped implement and independently check the desktop guides,
+keyboard shortcuts, display options, the local browser companion and the
+release candidate. The documented desktop and browser checks used fictional
+records. The refreshed candidate is a separate engineering build. The D7
+protocol still records the original freeze, with participant sessions pending.

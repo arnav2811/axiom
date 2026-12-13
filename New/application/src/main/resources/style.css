@@ -9,7 +9,7 @@
 
 /* 1. Global Typography & Canvas */
 .root {
-    -fx-font-family: "Google Sans", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-family: "System";
     -fx-font-size: 13.5px;
     -fx-base: #f8fafc;
     -fx-background-color: #f8fafc;

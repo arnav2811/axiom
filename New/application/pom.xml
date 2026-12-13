@@ -13,6 +13,7 @@
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <javafx.version>23.0.1</javafx.version>
+        <footprint.mainClass>in.carbon.ui.D6Application</footprint.mainClass>
         <junit.version>5.11.4</junit.version>
     </properties>
 
@@ -47,7 +48,7 @@
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
-                <configuration><mainClass>in.carbon.ui.FootprintLensApp</mainClass></configuration>
+                <configuration><mainClass>${footprint.mainClass}</mainClass></configuration>
             </plugin>
             <plugin>
                 <groupId>org.jacoco</groupId>

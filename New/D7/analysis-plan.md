@@ -1,5 +1,7 @@
 # D7 analysis and evidence plan
 
+> Historical generated draft. The [current D7 pack](../../docs/D7/d7-report.md) supersedes these earlier methods, sample claims and materials. Use the current forms and submitted D3 protocol for the actual study.
+
 The executable analyser is [`tools/analyse_evaluation.py`](tools/analyse_evaluation.py)
 and its unit tests are in [`tools/test_analyse_evaluation.py`](tools/test_analyse_evaluation.py).
 Running it against the checked-in template produces a `not_conducted` report.

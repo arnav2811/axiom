@@ -1,5 +1,7 @@
 # Participant Information Sheet — Footprint Lens Usability Evaluation
 
+> Historical generated draft. The [current D7 pack](../d7-report.md) supersedes these earlier methods, sample claims and materials. Use the current forms and submitted D3 protocol for the actual study.
+
 **Study Title:** Usability Evaluation of Footprint Lens: Contextual Choice Coach
 **Researchers:** Arnav Mishra and Keshav Singhal (COMP2300 Group)
 **Module:** COMP2300 Software Engineering Group Project

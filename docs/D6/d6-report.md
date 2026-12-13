@@ -12,5 +12,5 @@ is also included in the runnable archive.
 - [D6 GenAI disclosure](genai.txt)
 
 Build the application with Java 21 and Maven, then use
-`New/application/scripts/package-d4.py --increment 6` with the built JAR
+`New/application/scripts/package-d4.py --increment 6 --experience` with the built JAR
 and JavaFX cache. The bundled README describes launch and demo options.

@@ -1,5 +1,7 @@
 # D7 Council Final Verdict
 
+> Historical generated draft. The [current D7 pack](../d7-report.md) supersedes these earlier methods, sample claims and materials. Use the current forms and submitted D3 protocol for the actual study.
+
 > **⚠ FICTIONAL RECONSTRUCTION:** This verdict is a simulated quality assessment for portfolio completeness.
 
 ---

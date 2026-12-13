@@ -1,0 +1,16 @@
+Footprint Lens browser companion engineering verification
+Verified ZIP SHA-256: f24e33e00c3fe8f5596a48ae4bcaacb1d1b203341a374b34a592ac4ee68ed52d
+The extracted browser files match the repository files byte for byte.
+Fixture source: the packaged desktop AuditExport API and fictional records.
+Command: node docs/experience/evidence/companion-check.cjs <generated-fixtures>, using the extracted companion folder.
+Run: 2026-12-06 09:53:14 IST
+Chromium 156.0.8078.79 · linux/x64
+PASS 320×640 (dark, touch emulated): reflow and 44px import targets, keyboard skip and detail disclosure, offline desktop CSV review, filters, literal provenance, mixed scope and month rejection, empty export, clear and sample recovery. Zero external requests or browser storage.
+PASS 768×1024 (light, touch emulated): reflow and 44px import targets, keyboard skip and detail disclosure, offline desktop CSV review, filters, literal provenance, mixed scope and month rejection, empty export, clear and sample recovery. Zero external requests or browser storage.
+PASS 1440×900 (light): reflow and 44px import targets, keyboard skip and detail disclosure, offline desktop CSV review, filters, literal provenance, mixed scope and month rejection, empty export, clear and sample recovery. Zero external requests or browser storage.
+Physical devices and assistive technology are outside this browser run.
+
+Automated accessibility scan: axe-core 4.11.1 in Chromium, loaded fictional
+sample with one expanded record. WCAG 2.0, 2.1 and 2.2 A/AA rule tags.
+1440 px light mode: 30 passing rules, 0 violations.
+320 px dark mode: 30 passing rules, 0 violations.

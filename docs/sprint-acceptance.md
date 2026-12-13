@@ -2,7 +2,11 @@
 
 The archive rereuns and design reviews were completed before the scheduled
 sprints. They establish an engineering baseline the team can review at
-kickoff. Each ZIP retains its original bytes and tested source revision.
+kickoff. The 5 December logs below refer to the original ZIPs. The 13 December
+replacement packages share source `3f262d9`. Their new engineering checks
+are recorded for [D4](D4/evidence/winter-verification.txt),
+[D5](D5/evidence/winter-verification.txt) and [D6](D6/evidence/winter-verification.txt).
+The team acceptance criteria remain open.
 
 | Increment and schedule | Dated engineering evidence | Team evidence status |
 | --- | --- | --- |

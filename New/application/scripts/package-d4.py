@@ -118,6 +118,18 @@ Source and pom.xml are under source/. Run mvn -B clean verify there on
 Java 21 to rebuild. A first build needs the standard Maven dependencies.
 """
 
+EXPERIENCE_D6 = """
+Guide and browser companion
+
+Use Guide (F1) for shortcuts and Display for larger text or high
+contrast. Monthly review has month controls and links to each review step.
+Open companion/index.html in a browser to review the fictional example or
+an explicitly exported D6 audit CSV on that device. The companion reads
+the chosen file inside the browser tab.
+
+Keep real exports private. Close the tab after use on a shared device.
+"""
+
 
 def launcher(template, increment, jar_name):
     options = "-Dfootprint.lens.d4-only=true " if increment == 4 else ""
@@ -149,7 +161,10 @@ def main():
     parser.add_argument("--jar", required=True, type=Path, help="JAR produced by mvn clean verify")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--cache", required=True, type=Path, help="JavaFX artifact download cache")
+    parser.add_argument("--experience", action="store_true", help="Include the D6 browser companion")
     args = parser.parse_args()
+    if args.experience and args.increment != 6:
+        parser.error("--experience requires --increment 6")
     if not zipfile.is_zipfile(args.jar):
         parser.error("--jar must be a built application JAR")
 
@@ -165,14 +180,30 @@ def main():
             increment = args.increment
             prefix = f"Footprint-Lens-D{increment}/"
             jar_name = f"footprint-lens-d{increment}.jar"
-            archive.writestr(prefix + "README.txt", {4: README_D4, 5: README_D5, 6: README_D6}[increment])
+            readme = {4: README_D4, 5: README_D5, 6: README_D6}[increment]
+            readme += "\nF1 opens help. Use Ctrl (Command on Mac) with a number to switch views.\n"
+            readme += ("1 Activities, 2 Log activity, 3 Guidance.\n" if increment == 4 else
+                       "1 Log activity, 2 Saved records. Display adjusts text and contrast.\n")
+            if args.experience:
+                readme += EXPERIENCE_D6
+                for name in ("index.html", "styles.css", "csv.js", "app.js"):
+                    relative = Path("companion") / name
+                    archive.write(APP / relative, prefix + relative.as_posix())
+            archive.writestr(prefix + "README.txt", readme)
             if increment == 6:
                 archive.write(PROJECT / "docs/D6/user-guide.md", prefix + "User-Guide.md")
             archive.writestr(prefix + f"Run-D{increment}.sh", launcher(UNIX_RUNNER, increment, jar_name))
             windows_runner = launcher(WINDOWS_RUNNER, increment, jar_name).replace("\n", "\r\n")
             archive.writestr(prefix + f"Run-D{increment}.cmd", windows_runner)
             archive.write(args.jar, prefix + jar_name)
-            archive.write(APP / "pom.xml", prefix + "source/pom.xml")
+            # Keep javafx:run aligned with the platform launcher for each edition.
+            pom = (APP / "pom.xml").read_text(encoding="utf-8")
+            main = launcher("@MAIN@", increment, jar_name)
+            pom = pom.replace("in.carbon.ui.D6Application", main)
+            if increment == 4:
+                pom = pom.replace("</mainClass>", "</mainClass><options><option>"
+                                  "-Dfootprint.lens.d4-only=true</option></options>")
+            archive.writestr(prefix + "source/pom.xml", pom)
             for source in sorted((APP / "src").rglob("*")):
                 if source.is_file():
                     archive.write(source, prefix + "source/" + source.relative_to(APP).as_posix())

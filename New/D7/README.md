@@ -1,5 +1,7 @@
 # D7 — Evaluation Report
 
+> Historical generated draft. The [current D7 pack](../../docs/D7/d7-report.md) supersedes these earlier methods, sample claims and materials. Use the current forms and submitted D3 protocol for the actual study.
+
 **Official deadline:** 3 May 2027 at 16:00 in the supplied schedule.  
 **Status:** Report and analysis package drafted for review; participant evidence pending.
 

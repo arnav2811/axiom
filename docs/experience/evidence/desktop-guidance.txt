@@ -1,0 +1,21 @@
+Accessible desktop shell engineering check
+Application: JavaFX D6 experience source candidate
+Display: private Linux Xvfb, 1400 × 1000, JavaFX 23.0.1
+Harness: New/application/src/test/java/in/carbon/ui/AccessibleDesktop.java
+Window sizes: 780 × 670 and 1080 × 670
+Inputs: real JavaFX Robot key events on an isolated temporary record store
+Run: 2026-12-06 09:51:04 IST
+Linux x86_64
+openjdk version "21.0.13" 2026-10-20
+OpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)
+PASS: F1, modal keyboard isolation, Escape focus return, guide route and navigation shortcuts
+
+(java:6347): Gtk-CRITICAL **: 04:21:10.127: gtk_window_resize: assertion 'height > 0' failed
+
+(java:6347): Gtk-CRITICAL **: 04:21:10.192: gtk_window_resize: assertion 'height > 0' failed
+PASS: Hindi guide route, keyboard display settings, 18px fields, reversible reflow, inherited dialog theme and no record write
+
+Both resize assertions passed. GTK emitted the messages above during
+the display-backed runner's programmatic resizing. Native macOS/Windows,
+assistive technology and participant outcomes were outside this check.

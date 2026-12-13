@@ -75,6 +75,7 @@ public final class KeyboardAcceptance {
         keyboard = fx(Robot::new);
         check(fx(() -> window.isShowing() && window.getTitle().contains("Footprint Lens")),
                 "D4 application did not open");
+        verifyQuickGuide();
         selectTabByKeyboard("entry-tab");
 
         focusByTab(window.getScene(), "quantity-input");
@@ -199,6 +200,29 @@ public final class KeyboardAcceptance {
         System.out.println("D4 desktop acceptance: PASS (synthetic fixture, automated keyboard, isolated CSV)");
     }
 
+    private void verifyQuickGuide() throws Exception {
+        KeyCode shortcut = System.getProperty("os.name", "").startsWith("Mac") ? KeyCode.META : KeyCode.CONTROL;
+        press(shortcut, KeyCode.DIGIT2);
+        await("Log activity shortcut moved focus to the category", () ->
+                "entry-tab".equals(selectedTab()) && window.getScene().getFocusOwner() == node("category-input"));
+        press(KeyCode.F1);
+        await("F1 opened the quick guide", () -> dialogScene("d4-guide-dialog") != null);
+        Scene guide = fx(() -> dialogScene("d4-guide-dialog"));
+        requireText(fx(() -> text(guide.getRoot())), "Log activity", "Activities", "Action guidance", "Escape");
+        screenshot(guide, "00-quick-guide.png");
+        press(KeyCode.ESCAPE);
+        await("Escape returned focus to the category", () ->
+                dialogScene("d4-guide-dialog") == null && window.getScene().getFocusOwner() == node("category-input"));
+        press(shortcut, KeyCode.DIGIT3);
+        await("Action guidance shortcut opened the result", () ->
+                "actions-tab".equals(selectedTab()) && window.getScene().getFocusOwner() == node("action-output"));
+        press(shortcut, KeyCode.DIGIT1);
+        await("Activities shortcut opened the record list", () ->
+                "overview-tab".equals(selectedTab()) && window.getScene().getFocusOwner() == node("activity-list"));
+        check(!Files.exists(store), "Using the guide or shortcuts created a store");
+        pass("D4 navigation", "Ctrl/Command shortcuts focused the workflows and F1/Escape preserved focus and the empty store");
+    }
+
     private void verifyFailedSaveKeepsDraft(Scene preview) throws Exception {
         List<Activity> previousRecords = new LocalStore(store).load();
         Path backup = store.resolveSibling("before-failed-save.csv");
@@ -305,9 +329,13 @@ public final class KeyboardAcceptance {
     }
 
     private Scene previewScene() {
+        return dialogScene("activity-preview");
+    }
+
+    private Scene dialogScene(String id) {
         return Window.getWindows().stream()
                 .filter(Window::isShowing).map(Window::getScene)
-                .filter(scene -> scene != null && scene.getRoot().lookup("#activity-preview") != null)
+                .filter(scene -> scene != null && scene.getRoot().lookup("#" + id) != null)
                 .findFirst().orElse(null);
     }
 

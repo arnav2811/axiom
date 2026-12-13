@@ -1,0 +1,23 @@
+13 December 2026 · exported by the D6 archive at 3f262d9, fictional data
+Managed Chromium blocked file URLs. Checks used loopback HTTP with only the companion directory served.
+Chromium 156.0.8078.79 · linux/x64
+PASS 320×640 (dark, touch emulated): reflow and 44px import targets, keyboard skip and detail disclosure, offline desktop CSV review, filters, literal provenance, mixed scope and month rejection, empty export, clear and sample recovery. Zero external requests or browser storage.
+PASS 768×1024 (light, touch emulated): reflow and 44px import targets, keyboard skip and detail disclosure, offline desktop CSV review, filters, literal provenance, mixed scope and month rejection, empty export, clear and sample recovery. Zero external requests or browser storage.
+PASS 1440×900 (light): reflow and 44px import targets, keyboard skip and detail disclosure, offline desktop CSV review, filters, literal provenance, mixed scope and month rejection, empty export, clear and sample recovery. Zero external requests or browser storage.
+PASS: Chromium 156.0.8078.79 local server, 360px, reduced motion. Named controls, status, filtered list and removal from the accessibility tree.
+✔ the March sample distinguishes measured zero and an unavailable estimate (45.508926ms)
+✔ reads UTF-8 BOM, quoted commas, escaped quotes and line breaks (0.444059ms)
+✔ a header-only export has no scope, month or numerical totals (3.217699ms)
+✔ opens a Personal export, but rejects mixed month or scope (7.634133ms)
+✔ rejects private store schema and corrupt rows (3.234036ms)
+✔ keeps a known zero cost even where electricity emissions are missing (3.003678ms)
+✔ uses exact decimal aggregation and keeps tiny non-zero estimates recognizable (14.005339ms)
+✔ enforces both byte-scale and row limits (104.889516ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 744.320177

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>Monthly review · Footprint Lens</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+    <script src="csv.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="masthead">
+        <div class="frame masthead-inner">
+            <a class="brand" href="#main-content">
+                <span class="brand-mark" aria-hidden="true"></span>
+                Footprint Lens
+            </a>
+            <nav aria-label="Review navigation">
+                <a href="#open-export">Open export</a>
+                <a href="#review-panel">Review</a>
+                <a href="#using-review">Help</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="frame" id="main-content" tabindex="-1">
+        <section class="intro" aria-labelledby="page-title">
+            <div class="intro-copy">
+                <h1 id="page-title">Monthly footprint review</h1>
+                <p>Explore the estimates, costs and sources in a Footprint Lens desktop export from the device you have at hand.</p>
+            </div>
+            <section class="import-panel" id="open-export" aria-labelledby="import-heading" tabindex="-1">
+                <h2 id="import-heading">Open an audit export</h2>
+                <p id="file-help">Choose a Footprint Lens CSV. Your file is read here on this device.</p>
+                <div class="import-actions">
+                    <div class="file-button">
+                        <label for="import-input">Choose CSV</label>
+                        <input type="file" id="import-input" accept=".csv,text/csv" aria-describedby="file-help">
+                    </div>
+                    <button type="button" class="button secondary" id="load-demo">Open fictional sample</button>
+                </div>
+                <p id="import-status" class="import-status" role="status"></p>
+                <p id="import-error" class="import-error" role="alert" hidden></p>
+                <noscript>
+                    <p class="import-error">Enable JavaScript to read an export in your browser.</p>
+                </noscript>
+            </section>
+        </section>
+
+        <section class="review-panel" id="review-panel" aria-labelledby="review-heading" tabindex="-1">
+            <h2 class="section-title" id="review-heading">Export overview</h2>
+            <div class="empty-view" id="empty-view">
+                <p>Choose an audit export or open the fictional sample to see a monthly summary.</p>
+            </div>
+            <div id="loaded-view" hidden>
+                <div class="dataset">
+                    <div class="dataset-title">
+                        <p id="dataset-name"></p>
+                        <button type="button" class="button clear" id="clear-data">Clear review</button>
+                    </div>
+                    <dl class="dataset-context">
+                        <div>
+                            <dt>Month</dt>
+                            <dd id="summary-period"></dd>
+                        </div>
+                        <div>
+                            <dt>Scope</dt>
+                            <dd id="summary-scope"></dd>
+                        </div>
+                        <div>
+                            <dt>Records</dt>
+                            <dd id="summary-count"></dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <dl class="metrics" aria-label="Totals for this export">
+                    <div class="metric emissions">
+                        <dt>Recorded CO₂</dt>
+                        <dd id="summary-co2"></dd>
+                    </div>
+                    <div class="metric emissions">
+                        <dt>Recorded CO₂e</dt>
+                        <dd id="summary-co2e"></dd>
+                    </div>
+                    <div class="metric">
+                        <dt>Known electricity cost</dt>
+                        <dd id="summary-cost"></dd>
+                    </div>
+                    <div class="metric missing">
+                        <dt>Missing emissions</dt>
+                        <dd id="summary-missing"></dd>
+                    </div>
+                </dl>
+                <p class="metric-note">Totals use available values from this export. CO₂ and CO₂e stay separate.</p>
+
+                <section class="records" aria-labelledby="records-heading">
+                    <h3 id="records-heading">Explore records</h3>
+                    <p>Open a record to see the assumptions behind its estimate.</p>
+                    <div class="filters">
+                        <div class="field">
+                            <label for="record-search">Search records</label>
+                            <input type="search" id="record-search" placeholder="Category or source" autocomplete="off">
+                        </div>
+                        <div class="field">
+                            <label for="category-filter">Category</label>
+                            <select id="category-filter">
+                                <option value="">All categories</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="estimate-filter">Emissions estimate</label>
+                            <select id="estimate-filter">
+                                <option value="">Any status</option>
+                                <option value="available">Available</option>
+                                <option value="unavailable">Unavailable</option>
+                            </select>
+                        </div>
+                    </div>
+                    <p class="record-count" id="record-count" role="status"></p>
+                    <ul id="record-list"></ul>
+                    <button type="button" class="button secondary" id="more-records" hidden>Show more records</button>
+                </section>
+            </div>
+        </section>
+
+        <section class="help" id="using-review" aria-labelledby="help-heading" tabindex="-1">
+            <h2 class="section-title" id="help-heading">Help with your review</h2>
+            <details>
+                <summary>How do I get an audit export?</summary>
+                <p>In the desktop app, open <strong>Monthly review</strong>. Choose a month and scope, select <strong>Review CSV export</strong>, and check the details before saving. Open that CSV here on any device that has the file. Each review shows the single month and scope in that export.</p>
+            </details>
+            <details>
+                <summary>What do these totals tell me?</summary>
+                <p>CO₂ counts carbon dioxide. CO₂e expresses greenhouse gases in carbon dioxide equivalents. Each total uses estimates in its own metric. An unavailable estimate remains missing. Electricity costs show only known values from the file.</p>
+            </details>
+            <details>
+                <summary>Where is my data kept?</summary>
+                <p>The browser holds the review in memory. There are no uploads, accounts or sync. Use <strong>Clear review</strong> or close the page to clear the review. The CSV remains where you saved it, so transfer it only to devices you trust.</p>
+            </details>
+        </section>
+    </main>
+</body>
+</html>

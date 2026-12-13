@@ -1,0 +1,8 @@
+COMP2300 — D3–D7 reflection working files, 13 December 2026
+OpenAI Codex (GPT-6, exact deployment version unavailable) reviewed the
+coursework guide, earlier reflections, meeting minutes, reports and test
+records. It drafted the first-person Markdown reflections, suggested reading,
+wrote the development retrospective, prepared its LaTeX layout and checked
+the PDF, links and word counts. The drafts require the author's own review,
+lecture and workshop examples, and accurate attribution of individual work.
+The assistant used the documented project evidence and no participant data.

@@ -13,18 +13,18 @@ import zipfile
 
 RELEASES = {
     4: (
-        "6ba5863afefb22f9f8e6797976b0d57a44683554",
-        "338bfcb2adc3779861831ebe7d3aa86f9f608d02ed08432b93750d39d9ae5836",
+        "3f262d95712f60663495d7df84058a83244a3a09",
+        "6fd99eafb3d2b76fa0e3eae2219ed02b7ebb250cff5552dc69425604fc76b1a5",
         "KeyboardAcceptance",
     ),
     5: (
-        "72e353069957aef4eb8f926a51594b886db83060",
-        "598dbd32261b4850366e5d2ccc0e2db01ce96cc587a287e97b46285927b45dfe",
+        "3f262d95712f60663495d7df84058a83244a3a09",
+        "310ee0ea2703a928191ffceb5a905d38d1a852844ec4d3749ec2aeafcdd296f7",
         "D5Scenarios",
     ),
     6: (
-        "c26ed478d8697be0048e1c9db605fa506492f016",
-        "1196588211f91897d668385af59c8c22050f565b368de58e9bc077e719529c21",
+        "3f262d95712f60663495d7df84058a83244a3a09",
+        "20313d7239c621e6b16419c07e8b44b7dead0023684070dd9828c0df0dbf9bf6",
         "D6Scenarios",
     ),
 }
@@ -42,7 +42,7 @@ def tool(name):
     return str(Path(home) / "bin" / name) if home else name
 
 
-def verify(increment, archive):
+def verify(increment, archive, output=None):
     revision, expected, probe = RELEASES[increment]
     host = (platform.system(), platform.machine().lower())
     target = PLATFORMS.get(host)
@@ -74,15 +74,16 @@ def verify(increment, archive):
         jar = package / f"footprint-lens-d{increment}.jar"
         tests = package / "source" / "src" / "test" / "java" / "in" / "carbon"
         classes = root / "classes"
-        screenshots = root / "screenshots"
+        screenshots = output.resolve() if output else root / "screenshots"
         classes.mkdir()
-        screenshots.mkdir()
+        screenshots.mkdir(parents=True)
 
         modules = ["--module-path", str(runtime), "--add-modules", "javafx.controls"]
         subprocess.run([
             tool("javac"), "--release", "21", "-encoding", "UTF-8", *modules,
             "-cp", str(jar), "-d", str(classes),
             str(tests / "core" / "CoreSmoke.java"), str(tests / "ui" / f"{probe}.java"),
+            str(tests / "ui" / "AccessibleDesktop.java"),
         ], check=True, timeout=60)
         print("PASS: compiled the shipped source probes against the packaged application and JavaFX.", flush=True)
 
@@ -93,6 +94,9 @@ def verify(increment, archive):
         environment = os.environ | {"XDG_CACHE_HOME": str(root / "cache")}
         subprocess.run([*java, "in.carbon.core.CoreSmoke"], cwd=root, env=environment, check=True, timeout=30)
         subprocess.run([*java, f"in.carbon.ui.{probe}", str(screenshots)], cwd=root, env=environment, check=True, timeout=120)
+        if increment == 6:
+            subprocess.run([*java, "in.carbon.ui.AccessibleDesktop", str(screenshots)],
+                           cwd=root, env=environment, check=True, timeout=120)
         print(f"PASS: D{increment} packaged {probe} completed on an isolated synthetic store.", flush=True)
 
 
@@ -100,9 +104,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("increment", type=int, choices=RELEASES)
     parser.add_argument("archive", type=Path)
+    parser.add_argument("--screenshots", type=Path, help="New directory to retain synthetic screenshots")
     args = parser.parse_args()
     try:
-        verify(args.increment, args.archive)
+        verify(args.increment, args.archive, args.screenshots)
     except (OSError, ValueError, zipfile.BadZipFile, subprocess.SubprocessError) as error:
         parser.exit(1, f"Archive verification failed: {error}\n")
 

@@ -39,3 +39,16 @@ extracted application JAR on Linux. [Packaged rerun](evidence/packaged-rerun.txt
 The separate [keyboard replay](evidence/keyboard-release/README.md) reached
 comparison, own-use grant and revoke, and export cancellation at two window
 sizes. The saved records stayed byte-identical.
+
+The accessibility follow-up adds guided desktop review and a responsive
+browser companion for opening an explicitly saved audit export. Keep
+existing CR-05–CR-08 acceptance cases and test the companion separately
+for reflow, keyboard reach, scope validation and data handling.
+[D6 follow-up and acceptance gates](../experience/trajectory.md#d6--navigate-the-review-and-read-an-export-on-another-device)
+
+## Release check on 13 December 2026
+
+[Packaged checks](evidence/winter-verification.txt) use the D6 launcher scope
+and the shared [Java 21 build](../experience/evidence/winter-build.txt) at
+`3f262d9`. Earlier archive checks describe the earlier builds. Engineering
+checks do not close the planned sprint or count towards accepted points.
