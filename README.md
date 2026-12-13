@@ -13,20 +13,61 @@ Footprint Lens helps Indian households understand their carbon footprint through
 | **Arnav Mishra** | Product Owner, Research Lead, Evaluation Design, Documentation |
 | **Keshav Singhal** | Scrum Master, Engineering Lead, Architecture, Testing, Build |
 
-## Current Stage
+## Deliverables
 
-- **D1:** ✅ Submitted (`Submitted D1/`)
-- **D2:** ✅ Submitted (`Submitted D2/`)
-- **D3:** ✅ Complete — evaluation plan, architecture, project plan, project setup
-- **D4:** ✅ Complete — Sprint 1 delivery, 14 tests, design evolution
-- **D5:** ✅ Complete — boundary/partition testing, TRAVEL extension, 20+ tests
-- **D6:** ✅ Complete — release candidate, all 7 categories, dashboard, user guide, 28+ tests
-- **D7:** ✅ Complete — evaluation design, materials, analysis plan (results [PENDING])
+The first three folders hold the submitted reports. Each later increment has its
+own folder for the report, LaTeX source, design notes and test evidence. The
+links below open the 13 December report versions.
+
+| Deliverable | Folder | Report | Status |
+| --- | --- | --- | --- |
+| D1 — Problem space | [Submitted D1](Submitted%20D1/) | [PDF](Submitted%20D1/COMP2300_Team1_AM_KS_HM.pdf) | Submitted |
+| D2 — Conceptual design | [Submitted D2](Submitted%20D2/) | [PDF](Submitted%20D2/COMP2300_D2_Report.pdf) | Submitted |
+| D3 — Evaluation plan, architecture and setup | [Submitted D3](Submitted%20D3/) · [Supporting material](docs/D3/) | [PDF](Submitted%20D3/COMP2300_D3.pdf) | Submitted |
+| D4 — Increment 1 | [docs/D4](https://github.com/arnav2811/axiom/tree/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D4) | [PDF](https://github.com/arnav2811/axiom/blob/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D4/COMP2300_D4.pdf) | Keyboard entry and recovery |
+| D5 — Increment 2 | [docs/D5](https://github.com/arnav2811/axiom/tree/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D5) | [PDF](https://github.com/arnav2811/axiom/blob/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D5/COMP2300_D5.pdf) | Bilingual entry and projections |
+| D6 — Increment 3 | [docs/D6](https://github.com/arnav2811/axiom/tree/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D6) | [PDF](https://github.com/arnav2811/axiom/blob/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D6/COMP2300_D6.pdf) | Monthly review, privacy and browser viewer |
+| D7 — Evaluation | [docs/D7](https://github.com/arnav2811/axiom/tree/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D7) | [PDF](https://github.com/arnav2811/axiom/blob/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D7/COMP2300_D7_PreSession.pdf) | Pre-session only. Fieldwork pending |
+
+### Winter collection · 13 December 2026
+
+[Download D4–D7 together](https://github.com/arnav2811/axiom/raw/0463ff61309c2087c6f443960050497e7cd09ee2/downloads/COMP2300_Winter.zip)
+or choose an individual app below. The collection groups each PDF with
+its own `genai.txt` and, for D4–D6, its runnable ZIP. Each report folder
+above also contains editable LaTeX and engineering evidence.
+
+| App | Launch after extracting the ZIP | Packaged verification |
+| --- | --- | --- |
+| [D4 ZIP](https://github.com/arnav2811/axiom/raw/0463ff61309c2087c6f443960050497e7cd09ee2/downloads/Footprint_Lens_D4.zip) | `Run-D4.cmd` or `sh Run-D4.sh` | [Linux, JDK 21](https://github.com/arnav2811/axiom/blob/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D4/evidence/winter-verification.txt) |
+| [D5 ZIP](https://github.com/arnav2811/axiom/raw/0463ff61309c2087c6f443960050497e7cd09ee2/downloads/Footprint_Lens_D5.zip) | `Run-D5.cmd` or `sh Run-D5.sh` | [Linux, JDK 21](https://github.com/arnav2811/axiom/blob/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D5/evidence/winter-verification.txt) |
+| [D6 ZIP](https://github.com/arnav2811/axiom/raw/0463ff61309c2087c6f443960050497e7cd09ee2/downloads/Footprint_Lens_D6.zip) | `Run-D6.cmd` or `sh Run-D6.sh` | [Linux, JDK 21](https://github.com/arnav2811/axiom/blob/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D6/evidence/winter-verification.txt) |
+
+Use Java 21. Try `sh Run-D6.sh --demo` or `Run-D6.cmd --demo` and choose
+March 2027 in Monthly review. F1 opens Guide. Display changes text size
+and contrast. Open `companion/index.html` to inspect an authorised CSV locally.
+[User guide](https://github.com/arnav2811/axiom/blob/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D6/user-guide.md) ·
+[Checksums and OpenJFX sources](https://github.com/arnav2811/axiom/tree/0463ff61309c2087c6f443960050497e7cd09ee2/downloads) ·
+[Windows and Mac checks](https://github.com/arnav2811/axiom/blob/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/release-verification.md)
+
+The [development branch](https://github.com/arnav2811/axiom/tree/8a09b07a0ea24e23a2237a9732f004dddf0b2db4) holds the shared source in
+[draft #15](https://github.com/arnav2811/axiom/pull/15). Use that snapshot for the build instructions below.
+The [sprint records](https://github.com/arnav2811/axiom/blob/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/sprint-acceptance.md) distinguish
+engineering checks from actual hours and teammate acceptance. For D7,
+use the exact D6 ZIP above with the [lab runbook](https://github.com/arnav2811/axiom/blob/8a09b07a0ea24e23a2237a9732f004dddf0b2db4/docs/D7/lab/README.md).
+Complete the in-person study and analysis before submitting D7.
 
 ## Repository
 
 - **Working Repository:** [GitHub](https://github.com/arnav2811/axiom.git) (branch: `main`)
-- **Assessed Repository:** UoS GitLab (configuration pending)
+- **Assessed Repository:** [University of Southampton GitLab](https://git.soton.ac.uk/am31g25/comp2300carbon)
+
+## Making your next commit
+
+For work on an open deliverable, use the branch shown at the top of its draft
+pull request. For new work based on the merged repository, start a branch
+from `main`. In GitHub, sign in as `arnav2811`, select that branch, open the
+file and choose the pencil icon, then **Commit changes**. To add the commit
+to an existing draft pull request, commit to its source branch.
 
 ## Technology Stack
 
@@ -44,6 +85,7 @@ Footprint Lens helps Indian households understand their carbon footprint through
 comp2300/
   Submitted D1/                   # Immutable D1 baseline
   Submitted D2/                   # Immutable D2 baseline
+  Submitted D3/                   # Submitted D3 report
   New/application/                # Java/JavaFX application source
     src/main/java/in/carbon/
       core/                       # Pure domain logic (zero JavaFX deps)
@@ -60,8 +102,8 @@ comp2300/
       council/                    # 6 council review files
     D6/                           # Sprint 3 review, user guide, final architecture
       council/                    # 6 council review files
-    D7/                           # Final evaluation report, analysis plan
-      evaluation-materials/       # 6 updated evaluation materials
+    D7/                           # Evaluation materials and report source
+      evaluation-materials/       # Evaluation forms and task instructions
       council/                    # 6 council review files
     audit/                        # Repository audit documents
     assessment/                   # Rubric compliance matrix
@@ -110,7 +152,7 @@ run-tests.bat
 
 ## AI Assistance
 
-This project uses AI assistance as disclosed in `genai.txt`. All AI-generated content is reviewed and confirmed by team members before inclusion.
+See the separate `genai.txt` in each deliverable folder. Review the work and confirm its disclosure before hand-in.
 
 ## D3 Reproducible Build Verification
 Run `mvn -B clean verify` inside `New/application/` under JDK 21 LTS.
