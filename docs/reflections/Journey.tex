@@ -1,0 +1,64 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=2cm,headheight=16pt]{geometry}
+\usepackage{lmodern,graphicx,tikz,fancyhdr,titlesec,microtype}
+\usepackage[T1]{fontenc}
+\DeclareUnicodeCharacter{2082}{\textsubscript{2}}
+\definecolor{Navy}{HTML}{122B42}
+\definecolor{Coral}{HTML}{F26D50}
+\definecolor{Teal}{HTML}{096358}
+\definecolor{Sea}{HTML}{8CE6D1}
+\usepackage[colorlinks=true,urlcolor=Teal,linkcolor=Navy,pdftitle={Footprint Lens | Development journey}]{hyperref}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\color{Navy}Footprint Lens\textcolor{Coral}{ / }COMP2300}
+\fancyhead[R]{\sffamily\color{Teal}Development journey}
+\fancyfoot[L]{\sffamily\color{Navy}Winter edition\textcolor{Coral}{ / }13 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{Teal}\thepage}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{Navy}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{Teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\let\oldsection\section
+\renewcommand{\section}{\clearpage\oldsection}
+\setcounter{secnumdepth}{0}
+\providecommand{\tightlist}{}
+\begin{document}
+\begin{titlepage}
+\hypersetup{pageanchor=false}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[Navy] (current page.south west) rectangle (current page.north east);
+\draw[step=1.1cm,white,opacity=.05] (current page.south west) grid (current page.north east);
+\fill[Coral] ([xshift=-4mm]current page.north east) rectangle (current page.south east);
+\end{tikzpicture}
+\color{white}\sffamily
+\textbf{UNIVERSITY OF SOUTHAMPTON DELHI}\hfill COMP2300
+\vspace{3.7cm}
+
+\textcolor{Sea}{\textbf{DEVELOPMENT JOURNEY \enspace / \enspace D3–D7}}
+
+{\fontsize{53}{51}\selectfont\bfseries Footprint\\Lens\par}
+\vspace{.45cm}
+{\Large What makes a result trustworthy?\par}
+\textcolor{Coral}{\rule{3cm}{2pt}}
+\vspace{1cm}
+
+\begin{tabular}{@{}ll}
+01 & D3 \quad Design a check someone else can repeat \\[7pt]
+02 & D4 \quad Decide when a record is safe \\[7pt]
+03 & D5 \quad Preserve the right parts of a draft \\[7pt]
+04 & D6 \quad Explain an incomplete total \\[7pt]
+05 & D6 \quad Give people control of the interface \\[7pt]
+06 & D7 \quad Test understanding in the lab \\[7pt]
+07 & Lessons for the next review
+\end{tabular}
+\vfill
+\textcolor{Sea}{\textbf{Engineering retrospective • 13 December 2026}}
+
+Prepared with OpenAI Codex from project records and scripted checks.\\
+D7 remains at the pre-session stage. Individual drafts are separate.
+\end{titlepage}
+\hypersetup{pageanchor=true}
+$body$
+\end{document}
