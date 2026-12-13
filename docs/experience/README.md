@@ -2,7 +2,7 @@
 
 ## Quick start
 
-Open the D6 Experience ZIP, extract it fully, and run `Run-D6.cmd` on
+Open the 13 December D6 ZIP, extract it fully, and run `Run-D6.cmd` on
 Windows or `sh Run-D6.sh` on macOS or Linux with Java 21. Add `--demo` at the
 end of the same command for a disposable fictional dataset. In the demo,
 open **Monthly review** for March 2027 under **Household**.

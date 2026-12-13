@@ -13,3 +13,9 @@ an earlier repository draft. The current preparation replaces its scope,
 assumptions and unsupported sign-off examples. No names, consent documents,
 recordings, observations, ratings or responses from actual participants were
 used to prepare this version.
+
+13 December 2026 update
+OpenAI Codex (GPT-6 family, exact build unavailable) assisted with
+the pre-session protocol amendment, accessible moderation guidance,
+study archive verification, synthetic scoring checks and PDF assembly.
+This work does not establish teammate approval, hours or user findings.

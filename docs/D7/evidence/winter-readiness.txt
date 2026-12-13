@@ -1,0 +1,18 @@
+13 December 2026 · Linux x64, JDK 21, Xvfb. Fictional fixtures only.
+Frozen archive SHA-256: 2863974a687b7dcc41c5f5b4ef3f961d7374c7c683aaf50055ebf0c748c5c5df
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1
+PASS T1 readiness — saved 120 household kWh and 98.40 kg CO2e using the example factor
+PASS T2 readiness — saved inspector exposes source, rate, geography and illustrative status
+PASS T3 readiness — stored 12 passenger-km with protected-choice guidance and no numeric factor
+PASS T4 readiness — repair retains a descriptive unit with unavailable emissions
+PASS T5 readiness — the recorded month's sole household electricity result remains 98.40 kg CO2e
+PASS recovery readiness — exact T1 fixture available after a documented reset
+PASS T6 readiness — preset and Save are two scripted activations; both language changes preserve the separate draft
+PASS T7 readiness — separate supplied-factor preview, INR 1344 to 1680 with emissions unchanged, cancel preserves bytes
+python3 -B -m unittest discover -s docs/D7/analysis
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.053s
+
+OK

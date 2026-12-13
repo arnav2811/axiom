@@ -44,3 +44,10 @@ The accessibility follow-up extends T1.7 with a guided entry route and
 explicit keyboard navigation. Use its candidate-specific focus, help and
 small-window checks when assessing the updated build.
 [D4 follow-up and acceptance gates](../experience/trajectory.md#d4--find-and-finish-the-core-flow)
+
+## Release check on 13 December 2026
+
+[Packaged checks](evidence/winter-verification.txt) use the D4 launcher scope
+and the shared [Java 21 build](../experience/evidence/winter-build.txt) at
+`84bde46`. Earlier archive checks describe the earlier builds. Engineering
+checks do not close the planned sprint or count towards accepted points.

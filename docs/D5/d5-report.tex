@@ -52,13 +52,13 @@
 \textbf{Module} & COMP2300 — Software Design and Development Project\\
 \textbf{Authors} & Arnav Mishra (\href{mailto:am31g25@soton.ac.uk}{am31g25@soton.ac.uk})\\
  & Keshav Singhal (\href{mailto:ks3e25@soton.ac.uk}{ks3e25@soton.ac.uk})\\
-\textbf{Version and date} & 1.1, 5 December 2026\\
+\textbf{Version and date} & 1.3, 13 December 2026\\
 \textbf{Assessment repository} & \url{https://git.soton.ac.uk/am31g25/comp2300carbon}\\
 \textbf{Application archive} & \texttt{Footprint\_Lens\_D5.zip}\\
 \textbf{Disclosure} & \texttt{genai.txt}, supplied separately\\
 \end{tabularx}
 \vfill
-\textbf{Evidence cutoff.} Early engineering evidence was collected on 4 December 2026. Sprint 2 is forecast for 15–26 February 2027. In-sprint delivery, teammate acceptance and actual member hours will be recorded during that sprint.
+\textbf{Evidence cutoff.} The 4 December baseline is followed by a packaged scenario check on 13 December. Sprint 2 is forecast for 15–26 February 2027. In-sprint delivery, teammate acceptance and actual member hours will be recorded during that sprint.
 \end{titlepage}
 \hypersetup{pageanchor=true}
 
@@ -117,7 +117,7 @@ Extract the archive. Use \texttt{Run-D5.cmd} on x64 Windows or \texttt{sh Run-D5
 % Page 4 — run results, partitions and scenario trace.
 \clearpage
 \section{Boundary, partition and scenario testing}
-\textbf{Tested source.} \texttt{\testedrevision}. Java 21 on Linux completed 49 JUnit tests, including 15 D5 cases and all 34 D4/shared cases, and 10 additional core smoke checks. JaCoCo, JUnit only, measured \corecoverage. The scripted UI tests exercise the running JavaFX stage separately.
+\textbf{Baseline.} \texttt{\testedrevision}. Java 21 on Linux completed 49 JUnit tests, including 15 D5 cases and all 34 D4/shared cases, and 10 additional core smoke checks. JaCoCo, JUnit only, measured \corecoverage. The scripted UI tests exercise the running JavaFX stage separately.
 \begin{verbatim}
 Tests run: 49, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
@@ -135,7 +135,7 @@ D3 US-06 / US01, US04 & Record electricity and water consecutively and reopen. &
 \end{tabularx}
 
 \band{Regression and verification limits}
-D4's keyboard journey passed again on the D5 codebase. On 5 December, the exact ZIP passed the core smoke and D5 scenarios from its extracted JAR on Linux. See the \dlink{docs/D5/evidence/packaged-rerun.txt}{packaged rerun}. Linux tracing observed no IPv4 or IPv6 connections during the complete \dlink{docs/D5/evidence/scenario-network.txt}{desktop scenario run}. The T6 timing measures automation. Participant speed, screen-reader behaviour and launchers on Windows and macOS require separate checks. See the \dlink{docs/D5/evidence/build-verification.txt}{build transcript}, \dlink{docs/D5/evidence/desktop-scenarios.txt}{D5 scenarios}, \dlink{docs/D5/evidence/d4-regression.txt}{D4 regression} and \dlink{docs/D5/evidence/archive-verification.txt}{archive transcript}.
+D4's keyboard journey passed again on the D5 codebase. On 5 December, the baseline ZIP passed the core smoke and D5 scenarios from its extracted JAR on Linux. See the \dlink{docs/D5/evidence/packaged-rerun.txt}{packaged rerun}. Linux tracing observed no IPv4 or IPv6 connections during the complete \dlink{docs/D5/evidence/scenario-network.txt}{desktop scenario run}. The T6 timing measures automation. Participant speed, screen-reader behaviour and launchers on Windows and macOS require separate checks. See the \dlink{docs/D5/evidence/build-verification.txt}{build transcript}, \dlink{docs/D5/evidence/desktop-scenarios.txt}{D5 scenarios}, \dlink{docs/D5/evidence/d4-regression.txt}{D4 regression} and \dlink{docs/D5/evidence/archive-verification.txt}{archive transcript}.
 
 % Page 5 — progress, carefully qualified forecasts and hours.
 \clearpage
@@ -187,7 +187,30 @@ Release & Arnav 5/12 & D4/D5 Must regression and selected Sprint 3 items & Repro
 \band{Checkpoints and carry-over}
 Days 1–3 establish the summary and consent contracts. Days 4–6 integrate the scope and comparison paths and review remaining effort on day 5. Days 7–10 verify revocation, provenance, keyboard use and release reproducibility. Apply the six-hour reserve to carry-over or a scope defect. Defer optional coaching first. Preserve inherited Must behaviour and privacy guards in every release. See the \dlink{docs/D5/sprint-3-plan.md}{detailed Sprint 3 forecast}.
 
-% Page 7 — references.
+% Page 7 — current release and evidence.
+\clearpage
+\section{Keeping an entry intact}
+CR-04 matters most when a person has already entered information. Restarting the form to switch language would risk losing a protected choice or silently changing its scope. The shared JavaFX shell changes the presentation while the draft retains its values.
+
+\begin{center}
+\evidimage{winter-draft.png}{.61\linewidth}
+
+A draft in Hindi at the compact window size, before switching back.
+\end{center}
+
+\band{Check the boundary as well as the translation}
+At $780\times670$, the scenario switched English to Hindi and back. It checked the populated draft, including the quantity, scope, protection, note, factor and tariff. CR-03 separately exercises the two-action repeat. These paths detect different faults: a correct translation could still cause a duplicate save.
+
+\band{Engineering reflection}
+Use F1 for Guide, Ctrl or Command with 1 for entry and 2 for saved records. Display offers larger text and higher contrast. Stacking the form and estimate takes more scrolling, so the next review should check if the estimate is discovered without prompting. The automated language check establishes state retention. A fluent reader should assess the clarity of the wording.
+
+\band{Release check, 13 December 2026}
+\texttt{84bde46} supplies shared source across the three increments. The D5 launcher selects this report's scope. All 73 shared JUnit tests passed. The \dlink{docs/D5/evidence/winter-verification.txt}{extracted D5 archive} passed ten core checks and its JavaFX scenarios on Linux x64, JDK 21. Windows and macOS still require native checks.
+
+ZIP SHA-256\quad \texttt{ee36c8e2e1b6c1cd28116315cb14a734}\\
+\phantom{ZIP SHA-256\quad }\texttt{380e646c2be8bd1cbd2d536abbd35b32}
+
+% Page 8 — references.
 \clearpage
 \begin{thebibliography}{9}
 \bibitem{d2} COMP2300 project team. 2026. \emph{Footprint Lens D2 conceptual design submission}. University of Southampton Delhi. \dlink{Submitted\%20D2/COMP2300\_D2\_Report.pdf}{Submitted D2}.

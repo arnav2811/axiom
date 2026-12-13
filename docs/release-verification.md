@@ -1,6 +1,6 @@
 # Verify the COMP2300 releases on Windows and macOS
 
-Run these checks on each laptop and record what actually happens. The existing evidence covers Linux. The checks below use fictional records and the packaged launchers. [D4 Linux record](D4/evidence/archive-verification.txt) · [D5 Linux record](D5/evidence/archive-verification.txt) · [D6 Linux record](D6/evidence/archive-verification.txt)
+Run these checks on each laptop and record what actually happens. The existing evidence covers Linux. The checks below use fictional records and the packaged launchers. [D4 Linux record](D4/evidence/winter-verification.txt) · [D5 Linux record](D5/evidence/winter-verification.txt) · [D6 Linux record](D6/evidence/winter-verification.txt)
 
 ## Identify the archive
 
@@ -8,9 +8,9 @@ From the ZIP's directory, run `Get-FileHash -Algorithm SHA256 .\Footprint_Lens_D
 
 | Archive | Expected SHA-256 |
 | --- | --- |
-| `Footprint_Lens_D4.zip` | `338bfcb2adc3779861831ebe7d3aa86f9f608d02ed08432b93750d39d9ae5836` |
-| `Footprint_Lens_D5.zip` | `598dbd32261b4850366e5d2ccc0e2db01ce96cc587a287e97b46285927b45dfe` |
-| `Footprint_Lens_D6.zip` | `1196588211f91897d668385af59c8c22050f565b368de58e9bc077e719529c21` |
+| `Footprint_Lens_D4.zip` | `8a886d9cc4bf5523b2c3eedaaa4cc02811173303bb814d5a6beffbc2ef022e0b` |
+| `Footprint_Lens_D5.zip` | `ee36c8e2e1b6c1cd28116315cb14a734380e646c2be8bd1cbd2d536abbd35b32` |
+| `Footprint_Lens_D6.zip` | `2863974a687b7dcc41c5f5b4ef3f961d7374c7c683aaf50055ebf0c748c5c5df` |
 
 Extract the ZIP in full and open a terminal inside its `Footprint-Lens-D4`, `Footprint-Lens-D5` or `Footprint-Lens-D6` folder. The desktop launchers use Java 21 and the bundled JavaFX modules. Their Java executable comes from `JAVA_HOME` if it is set, otherwise from `PATH`. Use an x64 JVM on x64 Windows, and a JVM that matches `uname -m` on the Mac. Maven and an internet connection are unnecessary for the packaged run.
 

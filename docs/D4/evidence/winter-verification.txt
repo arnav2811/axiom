@@ -1,0 +1,24 @@
+D4 archive verification · 2026-12-13T05:20:54+00:00
+Source revision: 84bde46ec390d9636eaf55556fdfe4809f634042
+Archive SHA-256: 8a886d9cc4bf5523b2c3eedaaa4cc02811173303bb814d5a6beffbc2ef022e0b
+Host: Linux 6.18.64, x86_64; JavaFX classifier: linux
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1
+openjdk version "21.0.13" 2026-10-20
+OpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, emulated-client, sharing)
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1
+PASS: compiled the shipped source probes against the packaged application and JavaFX.
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1
+Footprint Lens core smoke: PASS (10 checks)
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1
+PASS D4 navigation — Ctrl/Command shortcuts focused the workflows and F1/Escape preserved focus and the empty store
+PASS T1.1 / AT01 — Blank quantity showed inline feedback, restored focus and wrote no record
+PASS T1.1 / T1.7 — Tab/Space surfaced inline validation, restored input focus and wrote no record
+PASS T1.2 / T1.4 — Household preview reported 98.40 kg CO2e and full illustrative provenance; editing retained the draft
+PASS T1.3 — Keyboard action inspection explained protection while retaining the physical estimate
+PASS T1.4 — User-supplied factor stayed distinct from the illustrative fixture in preview, CSV and inspector
+PASS T1.6 / AT04 — Blocked file replacement retained the draft and left both earlier records intact
+PASS T1.5 — Repair/reuse was recorded descriptively without numeric credit
+PASS T1.6 / T1.8 — A new app instance reopened the isolated CSV and preserved estimate, provenance and protection
+D4 desktop acceptance: PASS (synthetic fixture, automated keyboard, isolated CSV)
+PASS: D4 packaged KeyboardAcceptance completed on an isolated synthetic store.

@@ -1,4 +1,4 @@
-# Field status, 5 December 2026
+# Field status, 13 December 2026
 
 The team confirmed that the D7 in-person sessions are still to run. The
 submitted D3 contains an earlier report of verbal interest. Attendance,
@@ -6,10 +6,9 @@ eligibility checks, consent and observations are all to be recorded
 individually during the approved D7 process.
 
 The [accessibility trajectory](../experience/trajectory.md#d7--confirm-the-candidate-before-the-lab)
-documents the choice available before data collection. The current protocol
-and launcher continue to identify the original frozen desktop ZIP. A
-replacement requires a dated candidate decision, a new digest and a check
-of all seven original routes before the first participant session.
+records the 13 December switch to the desktop release at `84bde46`.
+The [fixture replay](evidence/winter-readiness.txt) verifies all seven routes.
+The browser viewer stays outside the timed study.
 
 Before inviting or scheduling, agree the storage location, retention,
 withdrawal route and deadline, permitted reporting and contact details

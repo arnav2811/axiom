@@ -66,10 +66,10 @@ scripted checks use only fictional data.
 
 The [pre-session protocol](../D7/COMP2300_D7_PreSession.pdf) and
 [lab runbook](../D7/lab/README.md) identify the frozen D6 ZIP already
-verified for T1–T7. Use it for the study unless the team agrees to adopt
-the new desktop candidate before collecting data. To adopt a replacement,
-record its source revision, archive digest, launch settings, fixtures and
-changes before the first session. Replay all seven existing task paths on
+verified for T1–T7. On 13 December, before fieldwork, the protocol switched
+to `84bde46` so the study includes the guidance and display tools offered
+in the packaged app. [Scripted replay and scoring checks](../D7/evidence/winter-readiness.txt)
+cover this version. Replay all seven existing task paths on
 the lab workstation. Confirm that the T6 preset timing still starts at
 preset activation and T7 still operates on an unsaved draft. Update the
 instructions and report version where controls changed. Use the same

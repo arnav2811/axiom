@@ -51,13 +51,13 @@
 \textbf{Module} & COMP2300 — Software Design and Development Project\\
 \textbf{Authors} & Arnav Mishra (\href{mailto:am31g25@soton.ac.uk}{am31g25@soton.ac.uk})\\
  & Keshav Singhal (\href{mailto:ks3e25@soton.ac.uk}{ks3e25@soton.ac.uk})\\
-\textbf{Version and date} & 1.1, 5 December 2026\\
+\textbf{Version and date} & 1.3, 13 December 2026\\
 \textbf{Assessment repository} & \url{https://git.soton.ac.uk/am31g25/comp2300carbon}\\
 \textbf{Application archive} & \texttt{Footprint\_Lens\_D6.zip}\\
 \textbf{Disclosure} & \texttt{genai.txt}, supplied separately\\
 \end{tabularx}
 \vfill
-\textbf{Evidence cutoff.} The release candidate was verified on 5 December 2026 using synthetic data. Sprint 3 is forecast for 8–19 March 2027. Dated in-sprint progress, actual hours and teammate acceptance remain to be recorded.
+\textbf{Evidence cutoff.} The 5 December baseline is followed by desktop and browser checks on 13 December. Sprint 3 is forecast for 8–19 March 2027. Dated in-sprint progress, actual hours and teammate acceptance remain to be recorded.
 \end{titlepage}
 \hypersetup{pageanchor=true}
 
@@ -151,7 +151,7 @@ The export dialog identifies one month, scope and record count before creating a
 % Page 5 — test trace, objective assertions and run scope.
 \clearpage
 \section{Automated acceptance and regression}
-\textbf{Verified source.} \texttt{\testedrevision}. Clean Java 21 verification passed 73 JUnit tests, including 24 new D6 cases, and 10 core smoke checks. JaCoCo measured \corecoverage\ for the JUnit suite. Display-backed checks separately exercised D4, D5 and D6.
+\textbf{Baseline.} \texttt{\testedrevision}. Clean Java 21 verification passed 73 JUnit tests, including 24 new D6 cases, and 10 core smoke checks. JaCoCo measured \corecoverage\ for the JUnit suite. Display-backed checks separately exercised D4, D5 and D6.
 \begin{verbatim}
 Tests run: 73, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
@@ -168,7 +168,7 @@ US-08 / AT08 & Three distinct outcomes, protected guard, one candidate, restart.
 \end{tabularx}
 
 \band{Release checks and limits}
-The \dlink{docs/D6/evidence/archive-verification.txt}{extracted archive} opened in ordinary and demo modes and passed the full D6 scenario against the packaged JAR. Linux tracing observed no IPv4 or IPv6 connect calls during that run. A separate \dlink{docs/D6/evidence/keyboard-release/verification.txt}{keyboard replay} on the exact ZIP used Tab, Shift+Tab, arrows, Space and Escape at 1080 $\times$ 790 and 780 $\times$ 670. It verified focus visibility, comparison, own-use grant and revocation, and cancelling a scoped export without a write. Windows, macOS, screen readers and keyboard export saving remain outside these checks. See \dlink{docs/D6/evidence/build-verification.txt}{build results}, \dlink{docs/D6/evidence/desktop-scenarios.txt}{D6 desktop scenarios}, \dlink{docs/D6/evidence/d4-regression.txt}{D4 regression} and \dlink{docs/D6/evidence/d5-regression.txt}{D5 regression} and the \dlink{docs/D6/evidence/packaged-rerun.txt}{reproduced checks on the exact ZIP}.
+The \dlink{docs/D6/evidence/archive-verification.txt}{baseline archive} opened in ordinary and demo modes and passed the full D6 scenario against the packaged JAR. Linux tracing observed no IPv4 or IPv6 connect calls during that run. A separate \dlink{docs/D6/evidence/keyboard-release/verification.txt}{keyboard replay} on the exact ZIP used Tab, Shift+Tab, arrows, Space and Escape at 1080 $\times$ 790 and 780 $\times$ 670. It verified focus visibility, comparison, own-use grant and revocation, and cancelling a scoped export without a write. Windows, macOS, screen readers and keyboard export saving remain outside these checks. See \dlink{docs/D6/evidence/build-verification.txt}{build results}, \dlink{docs/D6/evidence/desktop-scenarios.txt}{D6 desktop scenarios}, \dlink{docs/D6/evidence/d4-regression.txt}{D4 regression} and \dlink{docs/D6/evidence/d5-regression.txt}{D5 regression} and the \dlink{docs/D6/evidence/packaged-rerun.txt}{reproduced checks on the exact ZIP}.
 
 % Page 6 — honest dated progress, task summary and gates.
 \clearpage
@@ -222,7 +222,47 @@ Check your review month and scope. Choose Review CSV export and verify the recor
 \band{Keyboard and recovery}
 Use Tab or Shift+Tab to reach controls, arrows in lists and the slider, or Space to activate a focused button. The default file is \texttt{\detokenize{~/.footprint-lens/d6-records.csv}}. If the file fails to load or save, preserve it and check file access. The \dlink{docs/D6/user-guide.md}{bundled guide} explains how to try a copy of existing data with the store option.
 
-% Page 8 — references and assessment repository sources.
+% Page 8 — current release and evidence.
+\clearpage
+\section{Moving through a monthly review}
+Select Display to enlarge text or increase contrast. F1 opens Guide. Use Ctrl or Command with 1 for Log activity, 2 for Saved records or 3 for Monthly review. Choose a month and scope, then jump to a section instead of traversing each intervening field.
+
+\begin{center}
+\evidimage{winter-month.png}{.72\linewidth}
+
+March household example in the packaged desktop build.
+\end{center}
+
+\band{Focus and privacy}
+The compact navigation check moved focus into the comparison control. The keyboard run verified larger fields, contrast, focus return and reflow. GTK emitted two resize warnings under the virtual display. Both layout checks passed. Changing context must also clear a temporary measured quantity. Otherwise an unrelated household entry could appear to have a personal reading attached.
+
+\band{Engineering reflection}
+A jump button reduces traversal but can also skip explanatory text. Keep units beside the field, and check the spoken label, reading order and return path on the intended assistive technology before drawing conclusions about access.
+
+\band{Release check, 13 December 2026}
+\texttt{84bde46} supplies shared source across the three increments. The D6 launcher selects this report's scope. All 73 shared JUnit tests passed. The \dlink{docs/D6/evidence/winter-verification.txt}{extracted D6 archive} passed ten core checks and its JavaFX scenarios on Linux x64, JDK 21. Windows and macOS still require native checks.
+
+ZIP SHA-256\quad \texttt{2863974a687b7dcc41c5f5b4ef3f961d}\\
+\phantom{ZIP SHA-256\quad }\texttt{7374c7c683aaf50055ebf0c748c5c5df}
+
+% Page 9 — companion and privacy boundary.
+\clearpage
+\section{Reading an export on another screen}
+Open \texttt{companion/index.html} with its adjacent files in a browser. Start with the fictional example. To inspect an authorised export, select the CSV saved from Monthly review. Use search and filters, expand a row to inspect its source and select Clear review when finished. Clearing the view leaves the original file on the device.
+
+\begin{center}
+\evidimage{winter-browser.png}{.52\linewidth}
+
+Browser review of fictional records, captured in Chromium.
+\end{center}
+
+\band{CR-08 / access boundary}
+The desktop creates one selected month and scope. The browser reads that snapshot locally. It has no connection to the live store. This allows inspection on a smaller screen without creating an account or transferring a whole history. Copies may become stale. Check the date and scope, transfer only authorised files and remove temporary copies from shared devices.
+
+\band{Verification and limits}
+The \dlink{docs/D6/evidence/winter-browser.txt}{browser checks} exercised 320, 768 and 1440 pixel widths, keyboard navigation, offline filtering and mixed-scope rejection. The narrow views used emulated touch. No external requests or browser storage were observed. Eight parser tests passed. Real touch devices and assistive technology still require direct evaluation.
+
+% Page 10 — references.
 \clearpage
 \begin{thebibliography}{9}
 \bibitem{d2} COMP2300 project team. 2026. \emph{Footprint Lens D2 conceptual design submission}. University of Southampton Delhi. \dlink{Submitted\%20D2/COMP2300\_D2\_Report.pdf}{Submitted D2}.

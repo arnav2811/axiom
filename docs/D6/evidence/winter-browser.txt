@@ -1,0 +1,21 @@
+13 December 2026 · exported by the D6 archive at 84bde46, synthetic data
+Chromium 156.0.8078.79 · linux/x64
+PASS 320×640 (dark, touch emulated): reflow and 44px import targets, keyboard skip and detail disclosure, offline desktop CSV review, filters, literal provenance, mixed scope and month rejection, empty export, clear and sample recovery. Zero external requests or browser storage.
+PASS 768×1024 (light, touch emulated): reflow and 44px import targets, keyboard skip and detail disclosure, offline desktop CSV review, filters, literal provenance, mixed scope and month rejection, empty export, clear and sample recovery. Zero external requests or browser storage.
+PASS 1440×900 (light): reflow and 44px import targets, keyboard skip and detail disclosure, offline desktop CSV review, filters, literal provenance, mixed scope and month rejection, empty export, clear and sample recovery. Zero external requests or browser storage.
+✔ the March sample distinguishes measured zero and an unavailable estimate (22.798431ms)
+✔ reads UTF-8 BOM, quoted commas, escaped quotes and line breaks (5.711657ms)
+✔ a header-only export has no scope, month or numerical totals (13.634834ms)
+✔ opens a Personal export, but rejects mixed month or scope (6.600604ms)
+✔ rejects private store schema and corrupt rows (1.167098ms)
+✔ keeps a known zero cost even where electricity emissions are missing (0.4813ms)
+✔ uses exact decimal aggregation and keeps tiny non-zero estimates recognizable (2.356798ms)
+✔ enforces both byte-scale and row limits (260.296117ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1499.3033

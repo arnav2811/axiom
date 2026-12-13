@@ -23,3 +23,9 @@ regenerated the test evidence at the refreshed D4 source revision.
 A 5 December follow-up used Codex to improve the report traceability and
 reproduce engineering checks on the original frozen ZIP. Teammate, native
 laptop and sprint evidence retain their separately observed status.
+
+13 December 2026 update
+OpenAI Codex (GPT-6 family, exact build unavailable) assisted with
+desktop guidance, visual styling, package configuration, synthetic
+regression checks, report editing, evidence selection and PDF assembly.
+This work does not establish teammate approval, hours or user findings.

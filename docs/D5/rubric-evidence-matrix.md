@@ -43,3 +43,10 @@ The accessibility follow-up extends CR-04 with bilingual guidance,
 view settings and a reflowing entry layout. Replay draft preservation
 and the CR-03 two-action route on the updated candidate.
 [D5 follow-up and acceptance gates](../experience/trajectory.md#d5--use-a-familiar-language-and-a-comfortable-view)
+
+## Release check on 13 December 2026
+
+[Packaged checks](evidence/winter-verification.txt) use the D5 launcher scope
+and the shared [Java 21 build](../experience/evidence/winter-build.txt) at
+`84bde46`. Earlier archive checks describe the earlier builds. Engineering
+checks do not close the planned sprint or count towards accepted points.

@@ -47,8 +47,8 @@
 \textbf{Module} & COMP2300 — Software Design and Development Project\\
 \textbf{Authors} & Arnav Mishra (\href{mailto:am31g25@soton.ac.uk}{am31g25@soton.ac.uk})\\
  & Keshav Singhal (\href{mailto:ks3e25@soton.ac.uk}{ks3e25@soton.ac.uk})\\
-\textbf{Version and date} & Pre-session version 0.9, 5 December 2026\\
-\textbf{Prototype} & D6 final increment, tested source \texttt{c26ed47}\\
+\textbf{Version and date} & Pre-session version 0.10, 13 December 2026\\
+\textbf{Prototype} & D6 final increment, tested source \texttt{84bde46}\\
 \textbf{Assessment repository} & \url{https://git.soton.ac.uk/am31g25/comp2300carbon}\\
 \textbf{Disclosure} & \texttt{genai.txt}, supplied separately\\
 \end{tabularx}
@@ -121,7 +121,7 @@ Triangulate each finding across behaviour, explain-back, rating and debrief evid
 % Page 5 — participant results remain unobserved.
 \clearpage
 \section{Conduct and results record}
-As of 5 December 2026, field sessions were still to run. The results below will use actual retained observations only. The engineering dry run uses fictional data and confirms that scripted routes are available. It is recorded separately from study measures.
+As of 13 December 2026, field sessions were still to run. The results below will use actual retained observations only. The engineering dry run uses fictional data and confirms that scripted routes are available. It is recorded separately from study measures.
 
 \begin{tabularx}{\linewidth}{@{}P{4.5cm}YY@{}}\toprule
 \textbf{Record} & \textbf{Current status} & \textbf{Evidence for final report}\\\midrule
@@ -134,7 +134,7 @@ Critical-event count & Unobserved. & Observed incidents, scope, decisions, and r
 \end{tabularx}
 
 \band{Technical readiness}
-The frozen archive passed the scripted T1--T7 routes on Java 21 and Linux. See the \dlink{docs/D7/evidence/engineering-readiness.txt}{technical transcript}. Prototype SHA-256 and fixture configuration are in the \dlink{docs/D7/lab/README.md}{lab instructions}. The D6 demo's multi-record file is unsuitable for the primary 98.40 kg CO$_2$e household oracle, so each primary session starts with a dedicated isolated fixture. Reconfirm the exact technical path on the lab device before the first peer session. No questionnaires, responses, timing estimates or participant quotations come from the dry run.
+The frozen archive passed the scripted T1--T7 routes on Java 21 and Linux. See the \dlink{docs/D7/evidence/winter-readiness.txt}{technical transcript}. Prototype SHA-256 and fixture configuration are in the \dlink{docs/D7/lab/README.md}{lab instructions}. The D6 demo's multi-record file is unsuitable for the primary 98.40 kg CO$_2$e household oracle, so each primary session starts with a dedicated isolated fixture. Reconfirm the exact technical path on the lab device before the first peer session. No questionnaires, responses, timing estimates or participant quotations come from the dry run.
 
 % Page 6 — link discussion to evidence after the study.
 \clearpage
@@ -153,7 +153,27 @@ The convenience sample and fixed task order constrain inference. Concurrent thin
 
 The \dlink{docs/D7/analysis/issue-register-template.csv}{issue register} records findings, counterexamples, the affected component, proposed target release and acceptance retest. Rank by criticality, recurrence and remediation effort. Critical faults require prompt action. Preserve actual outcomes and limitations in the final PDF. Separate technical regression after a change from repeated participant evaluation.
 
-% Page 7 — references, followed by printable materials.
+% Page 7 — current release and evidence.
+\clearpage
+\section{Study build and inclusive moderation}
+\band{Protocol amendment, 13 December 2026}
+Before field sessions, the study build moved to the desktop release from \texttt{84bde46}. It includes keyboard guidance, adjustable presentation and shortcuts for monthly review. Using the same interface that people will receive avoids measuring navigation through a superseded screen. The \dlink{docs/D7/lab/launch.py}{launcher} checks the full ZIP digest before opening a fixture.
+
+\band{Hold the comparison steady}
+Keep D3's seven task goals, time limits, questionnaires and independent success rules. Exclude the browser companion from the primary tasks. It reads an export and cannot exercise recording, cancellation or consent. Mixing entry on a desktop with inspection on another device would change the task and the available cues.
+
+\begin{tabularx}{\linewidth}{@{}P{3.5cm}Y@{}}\toprule
+\textbf{Decision point} & \textbf{Moderator and observer action}\\\midrule
+Before the clock & Offer a comfortable text size, contrast and input method privately. Record the setting, without asking for a diagnosis. Restore it after a fixture reset. Check language and focus before handing over.\\
+During a task & Allow self-discovered help. Record the route and elapsed time. If a moderator names a control or points to a destination, log assistance and score under the original help rule.\\
+Interrupted attempt & Record the reason and the last visible state. Do not silently restart a timer. Separate a fixture fault from a user error and flag any non-comparable time.\\
+After the scales & Ask which part, if any, made it difficult to find or interpret a value. Check the explanation against the observed action. Retain contradictory cases.\\\bottomrule
+\end{tabularx}
+
+\band{Readiness and limits}
+The Linux rehearsal covered T1--T7 with fictional inputs. Eleven automated analysis checks exercised the scoring software. A correct scripted journey cannot establish whether a peer can discover it independently. Repeat the rehearsal in the room, confirm the approved wording and record deviations before interpreting results.
+
+% Page 8 — references.
 \clearpage
 \begin{thebibliography}{9}
 \bibitem{d3} Arnav Mishra and Keshav Singhal. 2026. \emph{Footprint Lens: From Concept to Development Plan}, section 2 and Appendix C. University of Southampton Delhi. \dlink{Submitted\%20D3/COMP2300\_D3.pdf}{Submitted D3}.
