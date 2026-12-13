@@ -1,5 +1,7 @@
 # Footprint Lens application downloads
 
+[Download the complete working collection](./COMP2300_Winter.zip) for the D4–D6 reports, apps, disclosures and D7 pre-session pack. Extract it and read START-HERE.txt first.
+
 These are the exact application archives used for the packaged checks. Download
 the ZIP for your increment, extract it fully, and open the extracted folder.
 Use Java 21 on a graphical desktop. On Windows, run the matching `Run-D*.cmd`.
