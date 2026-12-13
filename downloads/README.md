@@ -1,6 +1,6 @@
 # Footprint Lens application downloads
 
-[Download the complete working collection](./COMP2300_Winter.zip) for the D4–D6 reports, apps, disclosures and D7 pre-session pack. Extract it and read START-HERE.txt first.
+[Download the winter collection, second edition](./COMP2300_Winter.zip) for the D4–D6 reports, apps, disclosures and D7 pre-session pack. Extract it and read START-HERE.txt first.
 
 These are the exact application archives used for the packaged checks. Download
 the ZIP for your increment, extract it fully, and open the extracted folder.
@@ -9,9 +9,9 @@ On macOS or Linux, run the matching `Run-D*.sh` with `sh`.
 
 | Application ZIP | Tested source | SHA-256 |
 | --- | --- | --- |
-| [Footprint_Lens_D4.zip](./Footprint_Lens_D4.zip) | [84bde46](https://github.com/arnav2811/axiom/commit/84bde46ec390d9636eaf55556fdfe4809f634042) | `8a886d9cc4bf5523b2c3eedaaa4cc02811173303bb814d5a6beffbc2ef022e0b` |
-| [Footprint_Lens_D5.zip](./Footprint_Lens_D5.zip) | [84bde46](https://github.com/arnav2811/axiom/commit/84bde46ec390d9636eaf55556fdfe4809f634042) | `ee36c8e2e1b6c1cd28116315cb14a734380e646c2be8bd1cbd2d536abbd35b32` |
-| [Footprint_Lens_D6.zip](./Footprint_Lens_D6.zip) | [84bde46](https://github.com/arnav2811/axiom/commit/84bde46ec390d9636eaf55556fdfe4809f634042) | `2863974a687b7dcc41c5f5b4ef3f961d7374c7c683aaf50055ebf0c748c5c5df` |
+| [Footprint_Lens_D4.zip](./Footprint_Lens_D4.zip) | [3f262d9](https://github.com/arnav2811/axiom/commit/3f262d95712f60663495d7df84058a83244a3a09) | `6fd99eafb3d2b76fa0e3eae2219ed02b7ebb250cff5552dc69425604fc76b1a5` |
+| [Footprint_Lens_D5.zip](./Footprint_Lens_D5.zip) | [3f262d9](https://github.com/arnav2811/axiom/commit/3f262d95712f60663495d7df84058a83244a3a09) | `310ee0ea2703a928191ffceb5a905d38d1a852844ec4d3749ec2aeafcdd296f7` |
+| [Footprint_Lens_D6.zip](./Footprint_Lens_D6.zip) | [3f262d9](https://github.com/arnav2811/axiom/commit/3f262d95712f60663495d7df84058a83244a3a09) | `20313d7239c621e6b16419c07e8b44b7dead0023684070dd9828c0df0dbf9bf6` |
 
 See the [verification guide](https://github.com/arnav2811/axiom/blob/deliverable/d4-d7-accessible-experience/docs/release-verification.md)
 for the platform steps and evidence. D7 uses this exact D6 ZIP.
