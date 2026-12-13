@@ -29,6 +29,12 @@ links below open the 13 December report versions.
 | D6 — Increment 3 | [docs/D6](https://github.com/arnav2811/axiom/tree/6cc41095f6f8ca86b5c9a133ff9bb31f208e9e47/docs/D6) | [PDF](https://github.com/arnav2811/axiom/blob/6cc41095f6f8ca86b5c9a133ff9bb31f208e9e47/docs/D6/COMP2300_D6.pdf) | Monthly review, privacy and browser viewer |
 | D7 — Evaluation | [docs/D7](https://github.com/arnav2811/axiom/tree/6cc41095f6f8ca86b5c9a133ff9bb31f208e9e47/docs/D7) | [PDF](https://github.com/arnav2811/axiom/blob/6cc41095f6f8ca86b5c9a133ff9bb31f208e9e47/docs/D7/COMP2300_D7_PreSession.pdf) | Pre-session only. Fieldwork pending |
 
+### Development journey
+
+[Illustrated D3–D7 retrospective](https://github.com/arnav2811/axiom/blob/1335069701e1b56e3eb119b6f45408e5a8bcbb8c/docs/reflections/Development_Journey.pdf) · [Editable source and individual drafts](https://github.com/arnav2811/axiom/tree/1335069701e1b56e3eb119b6f45408e5a8bcbb8c/docs/reflections)
+
+The individual drafts are separate from the winter group reports. They need personal workshop examples and review before submission.
+
 ### Winter collection · Second edition · 13 December 2026
 
 [Download D4–D7 together](https://github.com/arnav2811/axiom/raw/7114c4eddaad06c777e2d82df8e3184b41a8db6e/downloads/COMP2300_Winter.zip)
